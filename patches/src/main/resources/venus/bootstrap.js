@@ -1821,7 +1821,7 @@
              section("Avatars", [option("piHideMobile", "Hide the phone badge", "Avatars show a plain status dot, since the icons already show mobile.", "VENUS_PLATFORMINDICATORS")])]}));
         toggle("people", "validUser", "Fix unknown mentions", "Shows names instead of @unknown-user.");
         toggle("people", "copyBios", "Copy profile bios", "Hold a bio to select and copy it.");
-        toggle("servers", "cloneExpressions", "Clone emojis and stickers", "Tap a custom emoji or sticker in chat to add it to one of your servers.");
+        toggle("servers", "cloneExpressions", "Clone emojis and stickers", "Tap a custom emoji or sticker in chat to add it to one of your servers, copy its link or code, or save it.");
         toggle("people", "timeoutDuration", "Show timeout duration", "A tag next to timed-out people says how long until they can talk again.");
         withOptions("people", "hypeSquad", "VENUS_HYPESQUAD", "HypeSquad house", "Join or leave a HypeSquad house from here.", "HypeSquad", HypeSquadSettings);
         withOptions("people", "customIdle", "VENUS_CUSTOMIDLE", "Custom idle time", "Choose when Discord sets you to Idle, or never.", "Idle time", CustomIdleSettings);
@@ -20282,13 +20282,38 @@
     }
     // The button at the bottom of Discord's sheet, in its own secondary style.
     // A component of its own, so it follows Venus's language inside Discord's sheet.
+    // Under it, the same kind of buttons copy the link (the same address "send as links" uses), copy an emoji's code, or save the
+    // picture. Saving goes through Discord's own saver (MediaSourceUtil 8666, the one behind the full-screen viewer's Save), which
+    // puts it in the gallery and shows Discord's own "saved" message, so Venus asks for no storage permission of its own.
+    // MediaType (1107) says whether it is a picture or an animation. Discord has no folder picker to borrow, so a sticker is
+    // saved to the gallery like an emoji, never to a folder you choose.
+    const cloneSaving = new Set();
+    function cloneSave(item) {
+        const ui = reviewUI(), icon = venusIcon(5143, "DownloadIcon"), key = "venus-clone-save";
+        const save = inspectedExport(8666, "downloadMediaAssetWithContentType"), types = inspectedExport(1107, "MediaType");
+        if (typeof save !== "function" || !types || types.IMAGE == null) { showToast(ui, key, tr("Saving isn't available in this version of Discord."), icon); return; }
+        if (cloneSaving.has(item.id)) return;
+        cloneSaving.add(item.id);
+        haptic("IMPACT_LIGHT");
+        Promise.resolve().then(() => save(item.saveUrl, item.animated ? types.GIF : types.IMAGE, item.saveType))
+            .then(() => { cloneSaving.delete(item.id); }, () => {
+                cloneSaving.delete(item.id);
+                showToast(ui, key, tr("Couldn't save it. Check your connection, and allow Discord to save files if your phone asks."), icon);
+            });
+    }
+    function cloneCopy(text, toast) { haptic("SELECTION"); roleCopy(text, toast); }
     function CloneButton({item}) {
         useLanguage();
         const Button = inspectedExport(5479, "Button");
-        return el(RN.View, {style:{paddingHorizontal:16, paddingTop:12, paddingBottom:8}},
-            // No icon: Discord's Button only draws an asset source or an element there, so a component left an empty slot
-            // that pushed the text off center.
-            Button ? el(Button, {text:tr("Add to a server"), variant:"secondary", size:"md", grow:true, onPress:() => cloneOpen(item)}) : null);
+        // No icon: Discord's Button only draws an asset source or an element there, so a component left an empty slot
+        // that pushed the text off center.
+        const button = (key, text, onPress) => Button ? el(Button, {key, text:tr(text), variant:"secondary", size:"md", grow:true, onPress}) : null;
+        const emoji = item.kind === "emoji";
+        return el(RN.View, {style:{paddingHorizontal:16, paddingTop:12, paddingBottom:8, gap:8}},
+            item.noAdd ? null : button("add", "Add to a server", () => cloneOpen(item)),
+            item.link ? button("url", "Copy Url", () => cloneCopy(item.link, "URL copied")) : null,
+            emoji && item.code ? button("code", "Copy Emoji Code", () => cloneCopy(item.code, "Emoji code copied")) : null,
+            item.saveUrl ? button("save", emoji ? "Save Emoji" : "Save Sticker", () => cloneSave(item)) : null);
     }
     function cloneButton(item) { return el(CloneButton, {key:"venus-clone", item}); }
     function cloneIntoSheet(tree, item, inner) {
@@ -20334,8 +20359,13 @@
         let custom = null;
         try { custom = store && typeof store.getCustomEmojiById === "function" ? store.getCustomEmojiById(String(node.id)) : null; } catch (_) {}
         const animated = !!(custom && custom.animated) || /\.gif|animated=true/.test(String(node.src || ""));
+        const raw = String(custom && custom.name || node.alt || "").replace(/^:|:$/g, "").replace(/[^\w]/g, "");
+        // link: what "send as links" posts for an emoji; save: a bigger copy in a format every gallery opens.
         return cloneIntoSheet(tree, {kind:"emoji", id:String(node.id), animated, name:cloneName(custom && custom.name || node.alt || "emoji"),
-            url:"https://cdn.discordapp.com/emojis/" + node.id + (animated ? ".gif" : ".png")});
+            url:"https://cdn.discordapp.com/emojis/" + node.id + (animated ? ".gif" : ".png"),
+            link:"https://cdn.discordapp.com/emojis/" + node.id + (animated ? ".gif" : ".webp") + "?size=48&quality=lossless",
+            code:raw.length >= 2 ? "<" + (animated ? "a" : "") + ":" + raw + ":" + node.id + ">" : "",
+            saveUrl:"https://cdn.discordapp.com/emojis/" + node.id + (animated ? ".gif" : ".png") + "?size=512&quality=lossless", saveType:animated ? "image/gif" : "image/png"});
     }
     function cloneStickerSheet(orig, self, args) {
         const tree = orig.apply(self, args), props = args[0], shown = props && (props.renderableSticker || props.sticker);
@@ -20345,10 +20375,14 @@
         try { sticker = store && typeof store.getStickerById === "function" && store.getStickerById(String(shown.id)) || shown; } catch (_) {}
         const format = Number(sticker.format_type != null ? sticker.format_type : sticker.formatType);
         // Lottie stickers (3) only exist in Discord's own packs; servers can't upload them.
-        if (format === 3 || !sticker.guild_id && sticker.pack_id) return tree;
+        if (format === 3) return tree;
+        // Discord's own pack stickers can be copied and saved here, just not added to a server.
+        const noAdd = !sticker.guild_id && !!sticker.pack_id;
         const gif = format === 4;
         return cloneIntoSheet(tree, {kind:"sticker", id:String(sticker.id), name:cloneName(sticker.name, true), tags:sticker.tags || "", description:sticker.description || "",
-            mimeType:gif ? "image/gif" : "image/png", url:(gif ? "https://media.discordapp.net/stickers/" : "https://cdn.discordapp.com/stickers/") + sticker.id + (gif ? ".gif" : ".png")});
+            mimeType:gif ? "image/gif" : "image/png", url:(gif ? "https://media.discordapp.net/stickers/" : "https://cdn.discordapp.com/stickers/") + sticker.id + (gif ? ".gif" : ".png"),
+            noAdd, animated:gif, link:/^\d+$/.test(String(sticker.id)) && [1, 2, 4].includes(format) ? "https://media.discordapp.net/stickers/" + sticker.id + (gif ? ".gif" : ".png") + "?size=160" : "",
+            saveUrl:[1, 2, 4].includes(format) ? (gif ? "https://media.discordapp.net/stickers/" : "https://cdn.discordapp.com/stickers/") + sticker.id + (gif ? ".gif" : ".png") + "?size=512" : "", saveType:gif ? "image/gif" : "image/png"});
     }
     function AlwaysTrustSettings() {
         useSettings("alwaysTrust");
