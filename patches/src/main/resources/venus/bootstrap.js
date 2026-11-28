@@ -22366,7 +22366,7 @@
     function crpcTick() {
         if (crpcTicking) return;
         crpcTicking = true;
-        const loop = () => later(() => { if (enabled("customRpc") && crpcList().some(p => p.on && crpcHasVars(p))) crpcApply(); loop(); }, 60000);
+        const loop = () => later(() => { if (enabled("customRpc") && crpcList().some(p => p.on && crpcHasVars(p))) crpcApply(); loop(); }, 61000 - Date.now() % 60000);
         loop();
     }
     // Where do the RPCs get lost? Counts what Venus sent, what Discord's LocalActivityStore holds, what your presence (what others get)
