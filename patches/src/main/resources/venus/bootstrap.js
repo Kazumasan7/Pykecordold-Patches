@@ -67,6 +67,8 @@
     if (features.customStatusPresets) selectModules([10842]);
     if (features.textReplace) selectModules([7445, 8013]);
     if (features.customRpc) selectModules([10974]);
+    if (features.quickReplies) selectModules([7445, 12337, 12848]);
+    if (features.channelPermissions) selectModules([10596]);
     if (features.radialStatus) selectModules([15194, 5207]);
     if (features.chatExport) selectModules([10596, 17245, 10780]);
     if (features.dmCategories) selectModules([17165, 2068, 1392, 10596, 17174, 17160]);
@@ -108,7 +110,7 @@
         accountSwitcher:false, accountSwitcherYouBar:true, accountSwitcherShare:false, accountSwitcherNotify:true, appIcons:false, nitroThemes:false, customThemes:false, customThemesBackground:true, materialYou:false, materialYouColor:"wallpaper", materialYouTint:"balanced",
         iconPacks:false, iconPacksTheme:true,
         messageHighlight:false, messageHighlightThickness:2, messageHighlightBrightness:50, messageHighlightPingColor:"default", serverInfo:false, serverInfoFriends:true, serverEdit:false,
-        fixEmbeds:false, fixEmbedsSites:"", fixEmbedsOptions:"", tenorGifs:false, tenorGifsSource:"both", hideBlocked:false, hideBlockedBlocked:true, hideBlockedIgnored:true, hideBlockedReplies:false, hideBlockedCloseDms:false, bulkDelete:false, bulkDeleteConfirm:true, bulkDeleteIncludeCached:true, experiments:false, noHandsfree:false, voiceOptions:false, voiceOptionsVolume:false, voiceOptionsVolumeLevel:50, voiceOptionsOutput:"default", voiceOptionsJoinSound:true, voiceOptionsLeaveSound:true, voiceOptionsSoundVolume:100, voiceOptionsExit:false, voiceOptionsExitSound:"", cleanChannels:false, cleanChannelsEmoji:true, cleanChannelsSymbols:true, cleanChannelsFonts:true, cleanChannelsSpaces:false, anonFiles:false, staffTag:false, staffTagOwner:true, staffTagAdmin:true, staffTagManager:true, staffTagMod:true, staffTagCrown:true, removedAlerts:false, removedAlertsFriends:true, removedAlertsServers:true, removedAlertsClosed:true, removedAlertsPush:false, fullImages:false, fullImagesChat:true, fullImagesViewer:true, fullImagesGifs:false, fullImagesAvatars:true, alwaysTrust:false, alwaysTrustLinks:true, alwaysTrustFiles:true, noConfirmPin:false, clickableMentions:false, expandBar:false, expandBarSending:true, expandBarChats:true, silentLeave:false, silentEdit:false, silentEditNotice:true, silentDelete:false, localEdit:false, localEditMark:true, guildLurk:false, guildLurkIds:"", quietReplies:false, viewRaw:false, viewRawMessages:true, viewRawChannels:true, viewRawServers:true, viewRawPeople:true, viewRawRoles:true, viewRawHideContact:true, viewRawWrap:true, timeoutDuration:false, dndBanners:false, voiceDownload:false, cloneExpressions:false, listenAlong:false, listenAlongOffset:0, backgroundMedia:false, backgroundMediaAudio:true, backgroundMediaVideo:true, backgroundMediaSkip:10, landscapeFull:false, quietRepliesGuilds:true, quietRepliesGroups:true, quietRepliesMentioned:false, compressUploads:false, compressUploadsPhotos:true, compressUploadsVideos:true, compressUploadsAudio:true, hideAnything:false, hideAnythingSpots:"", fakeDeafen:false, fakeDeafenMuteMic:true, showPerms:false, showPermsInvert:false, showPermsOnlyAdmin:false, showPermsAdminAll:true, showPermsDot:true, showPermsCount:true, showPermsOnlyKey:false, markdownBar:false, showMeYourName:false, betterRoleContext:false, customStatusPresets:false, customStatusPresetsList:"[]", textReplace:false, textReplaceRules:"[]", customRpc:false, customRpcList:"[]", textReplaceCode:true, chatExport:false, chatExportPrefs:"{}", radialStatus:false, radialStatusColors:"{}", radialStatusOffline:true, radialStatusChat:true, radialStatusGap:true, radialStatusThick:false, restartButton:false, restartButtonConfirm:true, showToken:false, showTokenConfirm:true, dmCategories:false, dmCategoriesList:"[]", dmCategoriesChip:false, dmCategoriesHeaders:false, showMeYourNameOrder:"custom,friend,server,display,username", showMeYourNameCustom:"{}", showMeYourNameUseCustom:true, showMeYourNameMode:"all", showMeYourNameUseServer:true, showMeYourNameUseFriend:true, showMeYourNameUseDisplay:true, showMeYourNameUseUsername:true, showMeYourNameMessages:true, showMeYourNameReplies:true, showMeYourNameMembers:true, showMeYourNameMentions:true, showMeYourNameTyping:true, showMeYourNameOther:true, language:"auto", hiddenFeatures:"",
+        fixEmbeds:false, fixEmbedsSites:"", fixEmbedsOptions:"", tenorGifs:false, tenorGifsSource:"both", hideBlocked:false, hideBlockedBlocked:true, hideBlockedIgnored:true, hideBlockedReplies:false, hideBlockedCloseDms:false, bulkDelete:false, bulkDeleteConfirm:true, bulkDeleteIncludeCached:true, experiments:false, noHandsfree:false, voiceOptions:false, voiceOptionsVolume:false, voiceOptionsVolumeLevel:50, voiceOptionsOutput:"default", voiceOptionsJoinSound:true, voiceOptionsLeaveSound:true, voiceOptionsSoundVolume:100, voiceOptionsExit:false, voiceOptionsExitSound:"", cleanChannels:false, cleanChannelsEmoji:true, cleanChannelsSymbols:true, cleanChannelsFonts:true, cleanChannelsSpaces:false, anonFiles:false, staffTag:false, staffTagOwner:true, staffTagAdmin:true, staffTagManager:true, staffTagMod:true, staffTagCrown:true, removedAlerts:false, removedAlertsFriends:true, removedAlertsServers:true, removedAlertsClosed:true, removedAlertsPush:false, fullImages:false, fullImagesChat:true, fullImagesViewer:true, fullImagesGifs:false, fullImagesAvatars:true, alwaysTrust:false, alwaysTrustLinks:true, alwaysTrustFiles:true, noConfirmPin:false, clickableMentions:false, expandBar:false, expandBarSending:true, expandBarChats:true, silentLeave:false, silentEdit:false, silentEditNotice:true, silentDelete:false, localEdit:false, localEditMark:true, guildLurk:false, guildLurkIds:"", quietReplies:false, viewRaw:false, viewRawMessages:true, viewRawChannels:true, viewRawServers:true, viewRawPeople:true, viewRawRoles:true, viewRawHideContact:true, viewRawWrap:true, timeoutDuration:false, dndBanners:false, voiceDownload:false, cloneExpressions:false, listenAlong:false, listenAlongOffset:0, backgroundMedia:false, backgroundMediaAudio:true, backgroundMediaVideo:true, backgroundMediaSkip:10, landscapeFull:false, quietRepliesGuilds:true, quietRepliesGroups:true, quietRepliesMentioned:false, compressUploads:false, compressUploadsPhotos:true, compressUploadsVideos:true, compressUploadsAudio:true, hideAnything:false, hideAnythingSpots:"", fakeDeafen:false, fakeDeafenMuteMic:true, showPerms:false, showPermsInvert:false, showPermsOnlyAdmin:false, showPermsAdminAll:true, showPermsDot:true, showPermsCount:true, showPermsOnlyKey:false, markdownBar:false, showMeYourName:false, betterRoleContext:false, customStatusPresets:false, customStatusPresetsList:"[]", textReplace:false, textReplaceRules:"[]", customRpc:false, customRpcList:"[]", quickReplies:false, quickRepliesList:"[]", channelPermissions:false, channelPermissionsVoice:true, channelPermissionsRaw:false, textReplaceCode:true, chatExport:false, chatExportPrefs:"{}", radialStatus:false, radialStatusColors:"{}", radialStatusOffline:true, radialStatusChat:true, radialStatusGap:true, radialStatusThick:false, restartButton:false, restartButtonConfirm:true, showToken:false, showTokenConfirm:true, dmCategories:false, dmCategoriesList:"[]", dmCategoriesChip:false, dmCategoriesHeaders:false, showMeYourNameOrder:"custom,friend,server,display,username", showMeYourNameCustom:"{}", showMeYourNameUseCustom:true, showMeYourNameMode:"all", showMeYourNameUseServer:true, showMeYourNameUseFriend:true, showMeYourNameUseDisplay:true, showMeYourNameUseUsername:true, showMeYourNameMessages:true, showMeYourNameReplies:true, showMeYourNameMembers:true, showMeYourNameMentions:true, showMeYourNameTyping:true, showMeYourNameOther:true, language:"auto", hiddenFeatures:"",
         hypeSquad:false, customIdle:false, customIdleMinutes:10, pauseInvites:false, fastDeleteChannels:false, fastDeleteChannelsConfirm:true, fastDeleteChannelsMenu:true, mutualGroupDMs:false, platformSpoof:false, platformSpoofDevice:"desktop" };
     // The settings every feature starts from, for Reset to defaults on the Backup page.
     let DEFAULT_SETTINGS = null;
@@ -126,7 +128,7 @@
             accountSwitcher: false, accountSwitcherYouBar: true, accountSwitcherShare: false, accountSwitcherNotify: true, appIcons: false, nitroThemes: false, customThemes: false, customThemesBackground: true, materialYou: false, materialYouColor: "wallpaper", materialYouTint: "balanced",
             iconPacks: false, iconPacksTheme: true,
             messageHighlight: false, messageHighlightThickness: 2, messageHighlightBrightness: 50, messageHighlightPingColor: "default", serverInfo: false, serverInfoFriends: true, serverEdit: false,
-            fixEmbeds: false, fixEmbedsSites: "", fixEmbedsOptions: "", tenorGifs: false, tenorGifsSource: "both", hideBlocked: false, hideBlockedBlocked: true, hideBlockedIgnored: true, hideBlockedReplies: false, hideBlockedCloseDms: false, bulkDelete: false, bulkDeleteConfirm: true, bulkDeleteIncludeCached: true, experiments: false, noHandsfree: false, voiceOptions: false, voiceOptionsVolume: false, voiceOptionsVolumeLevel: 50, voiceOptionsOutput: "default", voiceOptionsJoinSound: true, voiceOptionsLeaveSound: true, voiceOptionsSoundVolume: 100, voiceOptionsExit: false, voiceOptionsExitSound: "", cleanChannels: false, cleanChannelsEmoji: true, cleanChannelsSymbols: true, cleanChannelsFonts: true, cleanChannelsSpaces: false, anonFiles: false, staffTag: false, staffTagOwner: true, staffTagAdmin: true, staffTagManager: true, staffTagMod: true, staffTagCrown: true, removedAlerts: false, removedAlertsFriends: true, removedAlertsServers: true, removedAlertsClosed: true, removedAlertsPush: false, fullImages: false, fullImagesChat: true, fullImagesViewer: true, fullImagesGifs: false, fullImagesAvatars: true, alwaysTrust: false, alwaysTrustLinks: true, alwaysTrustFiles: true, noConfirmPin: false, clickableMentions: false, expandBar: false, expandBarSending: true, expandBarChats: true, silentLeave: false, silentEdit: false, silentEditNotice: true, silentDelete: false, localEdit: false, localEditMark: true, guildLurk: false, guildLurkIds: "", quietReplies: false, viewRaw: false, viewRawMessages: true, viewRawChannels: true, viewRawServers: true, viewRawPeople: true, viewRawRoles: true, viewRawHideContact: true, viewRawWrap: true, timeoutDuration: false, dndBanners: false, voiceDownload: false, cloneExpressions: false, listenAlong: false, listenAlongOffset: 0, backgroundMedia: false, backgroundMediaAudio: true, backgroundMediaVideo: true, backgroundMediaSkip: 10, landscapeFull: false, quietRepliesGuilds: true, quietRepliesGroups: true, quietRepliesMentioned: false, compressUploads: false, compressUploadsPhotos: true, compressUploadsVideos: true, compressUploadsAudio: true, hideAnything: false, hideAnythingSpots: "", fakeDeafen: false, fakeDeafenMuteMic: true, showPerms: false, showPermsInvert: false, showPermsOnlyAdmin: false, showPermsAdminAll: true, showPermsDot: true, showPermsCount: true, showPermsOnlyKey: false, markdownBar: false, showMeYourName: false, betterRoleContext: false, customStatusPresets: false, customStatusPresetsList: "[]", textReplace: false, textReplaceRules: "[]", customRpc: false, customRpcList: "[]", textReplaceCode: true, chatExport: false, chatExportPrefs: "{}", radialStatus: false, radialStatusColors: "{}", radialStatusOffline: true, radialStatusChat: true, radialStatusGap: true, radialStatusThick: false, restartButton: false, restartButtonConfirm: true, showToken: false, showTokenConfirm: true, dmCategories: false, dmCategoriesList: "[]", dmCategoriesChip: false, dmCategoriesHeaders: false, showMeYourNameOrder: "custom,friend,server,display,username", showMeYourNameCustom: "{}", showMeYourNameUseCustom: true, showMeYourNameMode: "all", showMeYourNameUseServer: true, showMeYourNameUseFriend: true, showMeYourNameUseDisplay: true, showMeYourNameUseUsername: true, showMeYourNameMessages: true, showMeYourNameReplies: true, showMeYourNameMembers: true, showMeYourNameMentions: true, showMeYourNameTyping: true, showMeYourNameOther: true, language: "auto", hiddenFeatures: "",
+            fixEmbeds: false, fixEmbedsSites: "", fixEmbedsOptions: "", tenorGifs: false, tenorGifsSource: "both", hideBlocked: false, hideBlockedBlocked: true, hideBlockedIgnored: true, hideBlockedReplies: false, hideBlockedCloseDms: false, bulkDelete: false, bulkDeleteConfirm: true, bulkDeleteIncludeCached: true, experiments: false, noHandsfree: false, voiceOptions: false, voiceOptionsVolume: false, voiceOptionsVolumeLevel: 50, voiceOptionsOutput: "default", voiceOptionsJoinSound: true, voiceOptionsLeaveSound: true, voiceOptionsSoundVolume: 100, voiceOptionsExit: false, voiceOptionsExitSound: "", cleanChannels: false, cleanChannelsEmoji: true, cleanChannelsSymbols: true, cleanChannelsFonts: true, cleanChannelsSpaces: false, anonFiles: false, staffTag: false, staffTagOwner: true, staffTagAdmin: true, staffTagManager: true, staffTagMod: true, staffTagCrown: true, removedAlerts: false, removedAlertsFriends: true, removedAlertsServers: true, removedAlertsClosed: true, removedAlertsPush: false, fullImages: false, fullImagesChat: true, fullImagesViewer: true, fullImagesGifs: false, fullImagesAvatars: true, alwaysTrust: false, alwaysTrustLinks: true, alwaysTrustFiles: true, noConfirmPin: false, clickableMentions: false, expandBar: false, expandBarSending: true, expandBarChats: true, silentLeave: false, silentEdit: false, silentEditNotice: true, silentDelete: false, localEdit: false, localEditMark: true, guildLurk: false, guildLurkIds: "", quietReplies: false, viewRaw: false, viewRawMessages: true, viewRawChannels: true, viewRawServers: true, viewRawPeople: true, viewRawRoles: true, viewRawHideContact: true, viewRawWrap: true, timeoutDuration: false, dndBanners: false, voiceDownload: false, cloneExpressions: false, listenAlong: false, listenAlongOffset: 0, backgroundMedia: false, backgroundMediaAudio: true, backgroundMediaVideo: true, backgroundMediaSkip: 10, landscapeFull: false, quietRepliesGuilds: true, quietRepliesGroups: true, quietRepliesMentioned: false, compressUploads: false, compressUploadsPhotos: true, compressUploadsVideos: true, compressUploadsAudio: true, hideAnything: false, hideAnythingSpots: "", fakeDeafen: false, fakeDeafenMuteMic: true, showPerms: false, showPermsInvert: false, showPermsOnlyAdmin: false, showPermsAdminAll: true, showPermsDot: true, showPermsCount: true, showPermsOnlyKey: false, markdownBar: false, showMeYourName: false, betterRoleContext: false, customStatusPresets: false, customStatusPresetsList: "[]", textReplace: false, textReplaceRules: "[]", customRpc: false, customRpcList: "[]", quickReplies: false, quickRepliesList: "[]", channelPermissions: false, channelPermissionsVoice: true, channelPermissionsRaw: false, textReplaceCode: true, chatExport: false, chatExportPrefs: "{}", radialStatus: false, radialStatusColors: "{}", radialStatusOffline: true, radialStatusChat: true, radialStatusGap: true, radialStatusThick: false, restartButton: false, restartButtonConfirm: true, showToken: false, showTokenConfirm: true, dmCategories: false, dmCategoriesList: "[]", dmCategoriesChip: false, dmCategoriesHeaders: false, showMeYourNameOrder: "custom,friend,server,display,username", showMeYourNameCustom: "{}", showMeYourNameUseCustom: true, showMeYourNameMode: "all", showMeYourNameUseServer: true, showMeYourNameUseFriend: true, showMeYourNameUseDisplay: true, showMeYourNameUseUsername: true, showMeYourNameMessages: true, showMeYourNameReplies: true, showMeYourNameMembers: true, showMeYourNameMentions: true, showMeYourNameTyping: true, showMeYourNameOther: true, language: "auto", hiddenFeatures: "",
             hypeSquad: false, customIdle: false, customIdleMinutes: 10, pauseInvites: false, fastDeleteChannels: false, fastDeleteChannelsConfirm: true, fastDeleteChannelsMenu: true, mutualGroupDMs: false, platformSpoof: false, platformSpoofDevice: "desktop"
         }));
     }
@@ -481,6 +483,7 @@
         if (key === "customStatusPresetsList") return cspText(value);
         if (key === "textReplaceRules") return rtrText(value);
         if (key === "customRpcList") return crpcText(value);
+        if (key === "quickRepliesList") return qrText(value);
         if (key === "radialStatusColors") return rsColorsText(value);
         if (key === "chatExportPrefs") return cexPrefsText(value);
         if (key === "dmCategoriesList") return dmcText(value);
@@ -529,7 +532,7 @@
             settings.readAllMode = value; dirty.add(key); save(); notify(key); return true;
         }
         // Showmeyourname: the order of the four names and how many to show are text settings, not switches.
-        if (key === "showMeYourNameOrder" || key === "showMeYourNameMode" || key === "showMeYourNameCustom" || key === "customStatusPresetsList" || key === "dmCategoriesList" || key === "textReplaceRules" || key === "radialStatusColors" || key === "chatExportPrefs" || key === "customRpcList") {
+        if (key === "showMeYourNameOrder" || key === "showMeYourNameMode" || key === "showMeYourNameCustom" || key === "customStatusPresetsList" || key === "dmCategoriesList" || key === "textReplaceRules" || key === "radialStatusColors" || key === "chatExportPrefs" || key === "customRpcList" || key === "quickRepliesList") {
             const clean = acceptedSetting(key, value);
             if (clean === undefined) return false;
             if (settings[key] === clean && status.storage !== "loading" && status.storage !== "waiting") return true;
@@ -1208,7 +1211,7 @@
     const featureFor = key => {
         const cached = featureTable[key];
         if (cached !== undefined) return cached;
-        return featureTable[key] = key === "reviewWarning" ? "reviewDB" : key === "emojis" || key === "stickers" || key === "hyperlinks" ? "freeNitro" : /^noDelete[A-Z]/.test(key) ? "noDelete" : /^pi[A-Z]/.test(key) ? "platformIndicators" : key === "pastelAll" || key === "pastelContent" ? "pastelize" : key === "readAllMode" ? "readAll" : /^compressUploads[A-Z]/.test(key) ? "compressUploads" : /^quests[A-Z]/.test(key) ? "quests" : /^badges[A-Z]/.test(key) ? "badges" : /^gesture[A-Z]/.test(key) ? "gestures" : /^translate[A-Z]/.test(key) ? "translate" : /^removedAlerts[A-Z]/.test(key) ? "removedAlerts" : /^userNotif[A-Z]/.test(key) ? "userNotif" : /^accountSwitcher[A-Z]/.test(key) ? "accountSwitcher" : /^hiddenChannels[A-Z]/.test(key) ? "hiddenChannels" : /^customThemes[A-Z]/.test(key) ? "customThemes" : /^materialYou[A-Z]/.test(key) ? "materialYou" : /^iconPacks[A-Z]/.test(key) ? "iconPacks" : /^messageHighlight[A-Z]/.test(key) ? "messageHighlight" : /^serverInfo[A-Z]/.test(key) ? "serverInfo" : /^fixEmbeds[A-Z]/.test(key) ? "fixEmbeds" : /^tenorGifs[A-Z]/.test(key) ? "tenorGifs" : /^hideBlocked[A-Z]/.test(key) ? "hideBlocked" : /^bulkDelete[A-Z]/.test(key) ? "bulkDelete" : /^expandBar[A-Z]/.test(key) ? "expandBar" : key === "systemFontSource" ? "systemFont" : key === "systemEmojiSource" ? "systemEmoji" : /^cleanChannels[A-Z]/.test(key) ? "cleanChannels" : /^voiceOptions[A-Z]/.test(key) ? "voiceOptions" : /^anonFiles[A-Z]/.test(key) ? "anonFiles" : /^staffTag[A-Z]/.test(key) ? "staffTag" : /^fullImages[A-Z]/.test(key) ? "fullImages" : /^alwaysTrust[A-Z]/.test(key) ? "alwaysTrust" : /^quietReplies[A-Z]/.test(key) ? "quietReplies" : /^viewRaw[A-Z]/.test(key) ? "viewRaw" : /^hideAnything[A-Z]/.test(key) ? "hideAnything" : /^guildLurk[A-Z]/.test(key) ? "guildLurk" : /^customIdle[A-Z]/.test(key) ? "customIdle" : /^fastDeleteChannels[A-Z]/.test(key) ? "fastDeleteChannels" : /^platformSpoof[A-Z]/.test(key) ? "platformSpoof" : /^silentEdit[A-Z]/.test(key) ? "silentEdit" : /^localEdit[A-Z]/.test(key) ? "localEdit" : /^listenAlong[A-Z]/.test(key) ? "listenAlong" : /^backgroundMedia[A-Z]/.test(key) ? "backgroundMedia" : /^fakeDeafen[A-Z]/.test(key) ? "fakeDeafen" : /^showMeYourName[A-Z]/.test(key) ? "showMeYourName" : /^customStatusPresets[A-Z]/.test(key) ? "customStatusPresets" : /^restartButton[A-Z]/.test(key) ? "restartButton" : /^showToken[A-Z]/.test(key) ? "showToken" : /^dmCategories[A-Z]/.test(key) ? "dmCategories" : /^showPerms[A-Z]/.test(key) ? "showPerms" : /^textReplace[A-Z]/.test(key) ? "textReplace" : /^customRpc[A-Z]/.test(key) ? "customRpc" : /^radialStatus[A-Z]/.test(key) ? "radialStatus" : key;
+        return featureTable[key] = key === "reviewWarning" ? "reviewDB" : key === "emojis" || key === "stickers" || key === "hyperlinks" ? "freeNitro" : /^noDelete[A-Z]/.test(key) ? "noDelete" : /^pi[A-Z]/.test(key) ? "platformIndicators" : key === "pastelAll" || key === "pastelContent" ? "pastelize" : key === "readAllMode" ? "readAll" : /^compressUploads[A-Z]/.test(key) ? "compressUploads" : /^quests[A-Z]/.test(key) ? "quests" : /^badges[A-Z]/.test(key) ? "badges" : /^gesture[A-Z]/.test(key) ? "gestures" : /^translate[A-Z]/.test(key) ? "translate" : /^removedAlerts[A-Z]/.test(key) ? "removedAlerts" : /^userNotif[A-Z]/.test(key) ? "userNotif" : /^accountSwitcher[A-Z]/.test(key) ? "accountSwitcher" : /^hiddenChannels[A-Z]/.test(key) ? "hiddenChannels" : /^customThemes[A-Z]/.test(key) ? "customThemes" : /^materialYou[A-Z]/.test(key) ? "materialYou" : /^iconPacks[A-Z]/.test(key) ? "iconPacks" : /^messageHighlight[A-Z]/.test(key) ? "messageHighlight" : /^serverInfo[A-Z]/.test(key) ? "serverInfo" : /^fixEmbeds[A-Z]/.test(key) ? "fixEmbeds" : /^tenorGifs[A-Z]/.test(key) ? "tenorGifs" : /^hideBlocked[A-Z]/.test(key) ? "hideBlocked" : /^bulkDelete[A-Z]/.test(key) ? "bulkDelete" : /^expandBar[A-Z]/.test(key) ? "expandBar" : key === "systemFontSource" ? "systemFont" : key === "systemEmojiSource" ? "systemEmoji" : /^cleanChannels[A-Z]/.test(key) ? "cleanChannels" : /^voiceOptions[A-Z]/.test(key) ? "voiceOptions" : /^anonFiles[A-Z]/.test(key) ? "anonFiles" : /^staffTag[A-Z]/.test(key) ? "staffTag" : /^fullImages[A-Z]/.test(key) ? "fullImages" : /^alwaysTrust[A-Z]/.test(key) ? "alwaysTrust" : /^quietReplies[A-Z]/.test(key) ? "quietReplies" : /^viewRaw[A-Z]/.test(key) ? "viewRaw" : /^hideAnything[A-Z]/.test(key) ? "hideAnything" : /^guildLurk[A-Z]/.test(key) ? "guildLurk" : /^customIdle[A-Z]/.test(key) ? "customIdle" : /^fastDeleteChannels[A-Z]/.test(key) ? "fastDeleteChannels" : /^platformSpoof[A-Z]/.test(key) ? "platformSpoof" : /^silentEdit[A-Z]/.test(key) ? "silentEdit" : /^localEdit[A-Z]/.test(key) ? "localEdit" : /^listenAlong[A-Z]/.test(key) ? "listenAlong" : /^backgroundMedia[A-Z]/.test(key) ? "backgroundMedia" : /^fakeDeafen[A-Z]/.test(key) ? "fakeDeafen" : /^showMeYourName[A-Z]/.test(key) ? "showMeYourName" : /^customStatusPresets[A-Z]/.test(key) ? "customStatusPresets" : /^restartButton[A-Z]/.test(key) ? "restartButton" : /^showToken[A-Z]/.test(key) ? "showToken" : /^dmCategories[A-Z]/.test(key) ? "dmCategories" : /^showPerms[A-Z]/.test(key) ? "showPerms" : /^textReplace[A-Z]/.test(key) ? "textReplace" : /^customRpc[A-Z]/.test(key) ? "customRpc" : /^quickReplies[A-Z]/.test(key) ? "quickReplies" : /^channelPermissions[A-Z]/.test(key) ? "channelPermissions" : /^radialStatus[A-Z]/.test(key) ? "radialStatus" : key;
     };
     // Section titles are read whenever Discord draws the list, so they follow the language too. "Venus" is a name.
     function section(label, keys) {
@@ -1244,7 +1247,7 @@
         youBarSettings:[7368, "SettingsIcon"], quests:[13929, "QuestsIcon"],
         badges:[9211, "TrophyIcon"], userNotif:[9045, "BellIcon"], accountSwitcher:[8489, "GroupIcon"], appIcons:[8506, "AppsIcon"],
         compressUploads:[11636, "FileUpIcon"], customThemes:[16412, "EyeDropperIcon"], iconPacks:[11449, "ImageSparkleIcon"], messageHighlight:[17627, "PaintbrushThinIcon"], serverInfo:[5145, "CircleInformationIcon"], serverEdit:[10023, "PencilIcon"], fixEmbeds:[13836, "EmbedIcon"], tenorGifs:[10051, "GifIcon"], nitroThemes:[11733, "SparklesIcon"], materialYou:[16320, "PaintPaletteIcon"], hideBlocked:[11619, "ChatShieldIcon"], bulkDelete:[7144, "CircleCheckIcon"], experiments:[16650, "BeakerIcon"], cleanChannels:[12158, "MagicWandIcon"], noHandsfree:[13214, "HeadphonesIcon"], voiceOptions:[8501, "VoiceNormalIcon"], staffTag:[10563, "CrownIcon"], removedAlerts:[5135, "UserMinusIcon"], hideAnything:[10561, "XLargeIcon"], fullImages:[12328, "ImagesIcon"], alwaysTrust:[10733, "ShieldIcon"], noConfirmPin:[10641, "PinIcon"], clickableMentions:[8490, "AtIcon"], expandBar:[16089, "FullscreenEnterIcon"], quietReplies:[10654, "BellSlashIcon"], viewRaw:[12003, "FileIcon"], timeoutDuration:[5150, "ClockIcon"], dndBanners:[13603, "BellZIcon"], voiceDownload:[5143, "DownloadIcon"], cloneExpressions:[11657, "ImagePlusIcon"], listenAlong:[13214, "HeadphonesIcon"], backgroundMedia:[8674, "PlayIcon"], landscapeFull:[16089, "FullscreenEnterIcon"], silentLeave:[11384, "DoorExitIcon"], guildLurk:[6929, "EyeIcon"], silentEdit:[13745, "PencilSparkleIcon"], silentDelete:[5148, "TrashIcon"], localEdit:[10023, "PencilIcon"],
-        hypeSquad:[18747, "HomeIcon"], customIdle:[14205, "UserClockIcon"], pauseInvites:[8676, "PauseIcon"], fastDeleteChannels:[18679, "ChannelListIcon"], mutualGroupDMs:[8489, "GroupIcon"], showPerms:[10733, "ShieldIcon"], markdownBar:[8480, "TextIcon"], showMeYourName:[8640, "UserIcon"], betterRoleContext:[8895, "ShieldUserIcon"], customStatusPresets:[9252, "ReactionIcon"], textReplace:[18573, "ArrowsLeftRightIcon"], customRpc:[9514, "GameControllerIcon"], radialStatus:[7144, "CircleCheckIcon"], chatExport:[12367, "SaveIcon"], platformSpoof:[5133, "UserPlatformIcon"], restartButton:[11632, "RetryIcon"], showToken:[8495, "LockIcon"], dmCategories:[9365, "TagIcon"]};
+        hypeSquad:[18747, "HomeIcon"], customIdle:[14205, "UserClockIcon"], pauseInvites:[8676, "PauseIcon"], fastDeleteChannels:[18679, "ChannelListIcon"], mutualGroupDMs:[8489, "GroupIcon"], showPerms:[10733, "ShieldIcon"], markdownBar:[8480, "TextIcon"], showMeYourName:[8640, "UserIcon"], betterRoleContext:[8895, "ShieldUserIcon"], customStatusPresets:[9252, "ReactionIcon"], textReplace:[18573, "ArrowsLeftRightIcon"], customRpc:[9514, "GameControllerIcon"], quickReplies:[5141, "CopyIcon"], channelPermissions:[10733, "ShieldIcon"], radialStatus:[7144, "CircleCheckIcon"], chatExport:[12367, "SaveIcon"], platformSpoof:[5133, "UserPlatformIcon"], restartButton:[11632, "RetryIcon"], showToken:[8495, "LockIcon"], dmCategories:[9365, "TagIcon"]};
     const venusIcons = new Map();
     function venusIcon(id, name, fallback) {
         const slot = id + ":" + name;
@@ -1306,6 +1309,8 @@
         chatExport:["Chat export", "Export", "Save chat", "Backup messages", "Transcript", "History", "Download", "Archive", "TXT", "JSON"],
         radialStatus:["Radial status", "Status ring", "Avatar ring", "Online", "Idle", "Do not disturb", "Presence", "Circle"],
         customRpc:["Custom RPC", "RPC", "Rich presence", "Activity", "Playing", "Watching", "Listening", "Game", "Status"],
+        quickReplies:["Quick replies", "Replies", "Tags", "Message tags", "Templates", "Shortcuts", "Canned", "Snippets", "Saved messages", "ردود", "رد سريع"],
+        channelPermissions:["Channel permissions", "Permissions", "Perms", "Overwrites", "Channel", "Who can see", "Who can send", "Roles", "Voice", "Stage", "Access", "صلاحيات"],
         textReplace:["Text replace", "Replace", "Find and replace", "Words", "Autocorrect", "Regex", "Links", "Swap"],
         customStatusPresets:["Custom status presets", "Status", "Custom status", "Presets", "Emoji status", "Saved statuses"],
         restartButton:["Restart button", "Restart", "Reload", "Reopen", "Close app", "Refresh"],
@@ -1827,6 +1832,8 @@
         withOptions("messages", "chatExport", "VENUS_CHATEXPORT", "Chat export", "Save a chat or channel as a text or JSON file, for a date range you choose. It reads slowly on purpose to keep your account safe.", "Chat export", ChatExportSettings);
         withOptions("people", "radialStatus", "VENUS_RADIALSTATUS", "Radial status", "Shows a person's status as a colored ring around their avatar instead of a dot.", "Radial status", RadialStatusSettings);
         withOptions("people", "customRpc", "VENUS_CUSTOMRPC", "Custom RPC", "Show your own activity on your profile, and run several at the same time.", "Custom RPC", CustomRpcSettings);
+        withOptions("sending", "quickReplies", "VENUS_QUICKREPLIES", "Quick replies", "Save messages under short triggers like /hi, and type the trigger to use them.", "Quick replies", QuickRepliesSettings);
+        withOptions("people", "channelPermissions", "VENUS_CHANNELPERMISSIONS", "Channel permissions", "Hold a channel to see who can view it, send in it and, in voice channels, connect and speak.", "Channel permissions", ChannelPermissionsSettings);
         withOptions("messages", "textReplace", "VENUS_TEXTREPLACE", "Text replace", "Swap words or links for others automatically, in messages you send and in messages you read.", "Text replace", TextReplaceSettings);
         withOptions("people", "customStatusPresets", "VENUS_STATUSPRESETS", "Custom status presets", "Save custom statuses as presets and set one with a single tap.", "Custom status presets", CustomStatusPresetsSettings);
         withOptions("people", "dmCategories", "VENUS_DMCATEGORIES", "DM categories", "Sort your DMs into your own categories: hold a chat and tap Set Category.", "DM categories", DmCategoriesSettings);
@@ -22515,6 +22522,389 @@
             footnote("many", "Every RPC that is on shows at the same time, up to 5. Discord shows the first few on your profile."),
             footnote("privacy", "Your activity is only shared if \"Display current activity\" is on in Discord's Activity Privacy settings.")]);
     }
+    // Quick replies: save a message under a short trigger such as /رد1 or !info, then type the trigger to use it.
+    //  - "send": the trigger turns into the saved text when the message is sent (hooked on sendMessage, like Text replace).
+    //  - "insert": the trigger turns into the saved text in the message box as soon as a space is typed after it. The box is a
+    //    native view, so it's read through ChatInputNativeComponent's onSelectionOrTextChange (12337) and edited with the chat
+    //    input's replaceRange (12848), the same two pieces the Markdown bar uses.
+    // A trigger counts only at the very start of the message and only as a whole word (followed by a space, a new line or the
+    // end), so normal sentences, links and code are never touched. Whatever follows the trigger fills {args} in the saved text,
+    // or is added after it when the text has no {args}.
+    const QR_MAX = 200, QR_TRIGGER = 32, QR_CONTENT = 4000;
+    function qrId() { return Math.random().toString(36).slice(2, 8); }
+    function qrText(value) {
+        let raw = null;
+        try { raw = typeof value === "string" ? JSON.parse(value) : null; } catch (_) {}
+        if (!Array.isArray(raw)) return undefined;
+        const out = [], seenIds = new Set(), seenTriggers = new Set();
+        raw.forEach(item => {
+            if (out.length >= QR_MAX || !item || typeof item !== "object") return;
+            const trigger = typeof item.trigger === "string" ? item.trigger.replace(/\s+/g, "").slice(0, QR_TRIGGER) : "";
+            const content = typeof item.content === "string" ? item.content.slice(0, QR_CONTENT) : "";
+            if (!trigger || !content.trim()) return;
+            const key = trigger.toLowerCase();
+            if (seenTriggers.has(key)) return;
+            seenTriggers.add(key);
+            let id = typeof item.id === "string" && /^[a-z0-9]{4,12}$/.test(item.id) ? item.id : "";
+            while (!id || seenIds.has(id)) id = qrId();
+            seenIds.add(id);
+            out.push({id, trigger, content, mode:item.mode === "insert" ? "insert" : "send", on:item.on !== false});
+        });
+        return JSON.stringify(out);
+    }
+    const qrCache = {text:null, list:[]};
+    function qrList() {
+        if (qrCache.text === settings.quickRepliesList) return qrCache.list;
+        let list = [];
+        try { const parsed = JSON.parse(settings.quickRepliesList); if (Array.isArray(parsed)) list = parsed; } catch (_) {}
+        qrCache.text = settings.quickRepliesList; qrCache.list = list;
+        return list;
+    }
+    function qrSave(list) { return setSetting("quickRepliesList", JSON.stringify(list)); }
+    // The saved text with {args} filled: every {args} becomes the extra text, and without any {args} the extra text goes after it.
+    function qrFill(content, args) {
+        if (content.indexOf("{args}") >= 0) return content.split("{args}").join(args);
+        return args ? content.replace(/\s+$/, "") + " " + args : content;
+    }
+    // [reply, extra text] when the message starts with a trigger of that mode, else null. Code blocks and links never match.
+    function qrFind(text, mode) {
+        if (typeof text !== "string" || !text || text.charAt(0) === "`" || /^[a-z][a-z0-9+.-]*:\/\//i.test(text)) return null;
+        const stop = text.search(/\s/), token = stop < 0 ? text : text.slice(0, stop);
+        const hit = qrList().find(item => item.on && item.mode === mode && item.trigger.toLowerCase() === token.toLowerCase());
+        return hit ? [hit, stop < 0 ? "" : text.slice(stop + 1).trim()] : null;
+    }
+    // text as it would be sent, with a "send" trigger expanded; the same text when there is none.
+    function qrExpand(text) {
+        const found = qrFind(text, "send");
+        if (!found) return text;
+        const out = qrFill(found[0].content, found[1]).replace(/\s+$/, "");
+        return out ? out : text;
+    }
+    function qrSend(orig, self, args) {
+        const message = args[1];
+        if (!message || typeof message.content !== "string" || !message.content || !enabled("quickReplies")) return orig.apply(self, args);
+        const content = qrExpand(message.content);
+        if (content === message.content) return orig.apply(self, args);
+        const next = Array.from(args); next[1] = Object.assign({}, message, {content});
+        return orig.apply(self, next);
+    }
+    const qrLive = {last:"", at:0};
+    function qrSelection(event) {
+        const e = event && event.nativeEvent;
+        if (!e || typeof e.text !== "string" || !enabled("quickReplies")) return;
+        const text = e.text, start = typeof e.start === "number" ? e.start : text.length;
+        // Our own edit comes back as a text change; it is ignored.
+        if (text === qrLive.last && Date.now() - qrLive.at < 1500) return;
+        if (start < 2 || start > text.length || text.charAt(start - 1) !== " " || /\s/.test(text.slice(0, start - 1))) return;
+        const found = qrFind(text.slice(0, start - 1) + " ", "insert");
+        const api = mdBar.api;
+        if (!found || !api || typeof api.replaceRange !== "function") return;
+        const reply = found[0], rest = text.slice(start).trim();
+        const content = qrFill(reply.content, rest);
+        // With no extra text and an {args} in the saved text, the cursor waits where {args} is.
+        const spot = !rest && reply.content.indexOf("{args}") >= 0 ? reply.content.indexOf("{args}") : -1;
+        const result = spot >= 0 ? reply.content.split("{args}").join("") : content;
+        if (!result) return;
+        qrLive.last = result; qrLive.at = Date.now();
+        try {
+            api.replaceRange({location:0, length:text.length, text:result});
+            const at = spot >= 0 ? spot : result.length;
+            if (typeof api.setSelectedRange === "function") later(() => { try { api.setSelectedRange(at, 0); } catch (_) {} }, 60);
+        } catch (_) {}
+    }
+    function quickRepliesProps(props) {
+        if (!props || !enabled("quickReplies")) return props;
+        return Object.assign({}, props, {onSelectionOrTextChange:mdBarWrap(props.onSelectionOrTextChange, qrSelection, "quickReplies")});
+    }
+    function qrNew() { return {id:qrId(), trigger:"", content:"", mode:"send", on:true}; }
+    function qrShort(text, max) { const one = String(text).replace(/\s+/g, " "); return one.length > max ? one.slice(0, max - 1) + "…" : one; }
+    const QR_SHEET = "VenusQuickReplies", QR_MODE_LABEL = {send:"When sent", insert:"While typing"};
+    function qrOpen(id) {
+        const ui = reviewUI();
+        if (!enabled("quickReplies") || !React || !RN || typeof ui.showSheet !== "function") return;
+        try { ui.showSheet({key:QR_SHEET, content:el(QuickRepliesSheet, {id}), stackingBehavior:"stack"}); } catch (_) {}
+    }
+    // The editor of one quick reply: the trigger, the text, and when it turns into the text.
+    function QuickRepliesSheet(props) {
+        useSettings("quickReplies");
+        const ui = reviewUI(), Group = ui.TableRowGroup || RN.View, Row = ui.TableRow, Switch = ui.TableSwitchRow;
+        const old = qrList().find(item => item.id === props.id) || null;
+        const [reply, setReply] = React.useState(() => old ? Object.assign({}, old) : qrNew());
+        if (!React || !RN) return null;
+        const close = () => hideReviewSheet(ui, QR_SHEET), set = patch => setReply(Object.assign({}, reply, patch));
+        const trigger = reply.trigger.replace(/\s+/g, "");
+        const taken = !!trigger && qrList().some(item => item.id !== reply.id && item.trigger.toLowerCase() === trigger.toLowerCase());
+        const ready = !!trigger && !!reply.content.trim() && !taken;
+        const save = () => {
+            if (!ready) return;
+            haptic("SELECTION");
+            const next = Object.assign({}, reply, {trigger}), list = qrList().slice(), at = list.findIndex(item => item.id === next.id);
+            if (at >= 0) list[at] = next; else if (list.length >= QR_MAX) { reviewToast(ui, "You can have up to 200 quick replies.", venusIcon(6573, "CircleXIcon")); return; } else list.push(next);
+            reviewToast(ui, qrSave(list) ? "Quick reply saved" : "Couldn't save the quick reply", venusIcon(7144, "CircleCheckIcon"));
+            close();
+        };
+        const remove = () => { haptic("IMPACT_LIGHT"); qrSave(qrList().filter(item => item.id !== reply.id)); close(); };
+        const duplicate = () => {
+            const list = qrList().slice();
+            if (!old || list.length >= QR_MAX) return;
+            let copy = old.trigger + "2", n = 2;
+            while (list.some(item => item.trigger.toLowerCase() === copy.toLowerCase())) { n += 1; copy = old.trigger + n; }
+            haptic("SELECTION"); list.push(Object.assign({}, old, {id:qrId(), trigger:copy.slice(0, QR_TRIGGER)}));
+            qrSave(list); reviewToast(ui, "Quick reply duplicated", venusIcon(7144, "CircleCheckIcon")); close();
+        };
+        const header = ui.Header ? el(ui.Header, {title:tr(old ? "Edit quick reply" : "New quick reply"), trailing:ui.Close ? el(ui.Close, {onPress:close}) : undefined}) : null;
+        const body = ui.TextInput ? el(ui.TextInput, {key:"content", value:reply.content, onChange:value => set({content:String(value == null ? "" : value)}), multiline:true, numberOfLines:6, maxLength:QR_CONTENT, placeholder:tr("The text to send"), accessibilityLabel:tr("The text to send")}) :
+            el(RN.TextInput, {key:"content", value:reply.content, onChangeText:content => set({content}), multiline:true, maxLength:QR_CONTENT, placeholder:tr("The text to send"), style:{fontSize:16, padding:12, minHeight:120, color:"#f2f3f5"}});
+        const preview = reply.content.trim() ? qrShort(qrFill(reply.content, tr("(extra text)")), 120) : "";
+        const content = el(RN.View, {style:{paddingHorizontal:12, paddingBottom:24, gap:12}},
+            el(RN.View, {style:{gap:8}}, rtrField(ui, "trigger", reply.trigger, value => set({trigger:value.replace(/\s+/g, "")}), tr("Trigger, like /hi or !info"), QR_TRIGGER), body),
+            taken ? footnote("taken", "Another quick reply already uses this trigger.") : null,
+            Switch ? el(Group, {key:"on"}, el(Switch, {key:"onRow", label:tr("Quick reply is on"), value:!!reply.on, onValueChange:value => set({on:!!value})})) : null,
+            Row ? el(Group, {key:"mode"}, el(Row, {key:"modeRow", label:tr("Turns into the text"), subLabel:tr(QR_MODE_LABEL[reply.mode] || "When sent"), onPress:() => { haptic("SELECTION"); set({mode:reply.mode === "insert" ? "send" : "insert"}); }})) : null,
+            footnote("modeNote", reply.mode === "insert" ? "While typing: type the trigger and a space, and the text appears in the message box so you can change it before sending." : "When sent: the trigger turns into the text as you send the message."),
+            footnote("argsNote", "Write {args} where extra text should go. Typing \"/hi @Ali\" puts @Ali there. Without {args}, the extra text is added after the text."),
+            preview ? footnote("preview", tr("Example: {text}", {text:preview})) : null,
+            Row ? el(Group, {key:"actions"}, el(Row, {key:"save", label:tr("Save"), icon:rowIcon(7144, "CircleCheckIcon"), disabled:!ready, onPress:save}),
+                old ? el(Row, {key:"duplicate", label:tr("Duplicate quick reply"), icon:rowIcon(5141, "CopyIcon"), onPress:duplicate}) : null,
+                old ? el(Row, {key:"remove", label:tr("Delete quick reply"), icon:rowIcon(5148, "TrashIcon"), variant:"danger", onPress:remove}) : null) : null);
+        return serverEditScroll(ui, header, content);
+    }
+    function qrImport() {
+        const ui = reviewUI(), clip = ui.clipboard || RN && RN.Clipboard;
+        if (!clip || typeof clip.getString !== "function") return;
+        Promise.resolve().then(() => clip.getString()).then(text => {
+            const parsed = typeof text === "string" ? qrText(text.trim()) : undefined, add = parsed ? JSON.parse(parsed) : [];
+            if (!add.length) { showProblem("Couldn't import", tr("Your clipboard has no quick replies. Copy some first.")); return; }
+            const list = qrList().slice(), ids = new Set(list.map(item => item.id)), triggers = new Set(list.map(item => item.trigger.toLowerCase()));
+            let added = 0;
+            add.forEach(item => {
+                if (list.length >= QR_MAX || triggers.has(item.trigger.toLowerCase())) return;
+                while (ids.has(item.id)) item.id = qrId();
+                ids.add(item.id); triggers.add(item.trigger.toLowerCase()); list.push(item); added += 1;
+            });
+            if (!added) { showProblem("Couldn't import", tr("Those quick replies are already here.")); return; }
+            qrSave(list);
+            reviewToast(ui, "Quick replies imported", venusIcon(7144, "CircleCheckIcon"));
+        }).catch(() => showProblem("Couldn't import", tr("Your clipboard has no quick replies. Copy some first.")));
+    }
+    function qrExport() {
+        const ui = reviewUI(), clip = ui.clipboard || RN && RN.Clipboard;
+        try { clip.setString(JSON.stringify(qrList(), null, 2)); } catch (_) { return; }
+        reviewToast(ui, "Quick replies copied", venusIcon(7144, "CircleCheckIcon"));
+    }
+    function QuickRepliesSettings() {
+        useSettings("quickReplies");
+        useSettings("quickRepliesList");
+        const ui = reviewUI();
+        const [search, setSearch] = React.useState(""), [sample, setSample] = React.useState("");
+        if (!React || !RN) return null;
+        const on = enabled("quickReplies"), Group = ui.TableRowGroup || RN.View, Row = ui.TableRow, Text = inspectedExport(5187, "Text");
+        const list = qrList(), needle = search.trim().toLowerCase();
+        const shown = needle ? list.filter(item => item.trigger.toLowerCase().indexOf(needle) >= 0 || item.content.toLowerCase().indexOf(needle) >= 0) : list;
+        const rows = Row ? shown.map(item => el(Row, {key:item.id, label:item.trigger, subLabel:qrShort(item.content, 60) + "\n" + (item.on ? tr(QR_MODE_LABEL[item.mode]) : tr("Off")),
+            icon:rowIcon(5141, "CopyIcon"), onPress:() => { haptic("SELECTION"); qrOpen(item.id); }})) : [];
+        const result = sample ? qrExpand(sample) : "";
+        return settingsBody(ui, [
+            !on ? offCard("status", venusIcon(5141, "CopyIcon"), "quickReplies") : null,
+            list.length > 4 ? rtrField(ui, "search", search, setSearch, tr("Search quick replies"), 60) : null,
+            rows.length ? el(Group, {key:"replies", title:tr("Quick replies")}, rows) : footnote("none", list.length ? "Nothing matches your search." : "No quick replies yet. Add one to start."),
+            Row ? el(Group, {key:"actions"}, el(Row, {key:"add", label:tr("Add quick reply"), icon:rowIcon(10621, "PlusLargeIcon"), disabled:list.length >= QR_MAX, onPress:() => { haptic("SELECTION"); qrOpen(null); }}),
+                el(Row, {key:"import", label:tr("Import from clipboard"), subLabel:tr("Quick replies copied from here, as a backup or from a friend."), icon:rowIcon(5141, "CopyIcon"), onPress:qrImport}),
+                list.length ? el(Row, {key:"export", label:tr("Copy quick replies"), icon:rowIcon(5141, "CopyIcon"), onPress:qrExport}) : null) : null,
+            el(RN.View, {key:"try", style:{gap:8}}, groupTitle("tryTitle", "Try it"),
+                el(RN.View, {style:{paddingHorizontal:16, gap:8}}, rtrField(ui, "sample", sample, setSample, tr("Type a message to test"), 300),
+                    sample ? (Text ? el(Text, {variant:"text-md/medium", color:"text-default"}, result || "​") : el(RN.Text, {style:{color:"#dbdee1", fontSize:15}}, result || "​")) : null)),
+            footnote("how", "Type a trigger at the start of a message. It only counts as a whole word, so it never changes the middle of a sentence, a link or a code block."),
+            footnote("tryNote", "\"Try it\" shows what a message would become when sent. Replies that turn into text while typing are not shown here.")]);
+    }
+    // Channel permissions: hold a server channel and tap Channel permissions to see who can see it, who can send in it and, for a
+    // voice or stage channel, who can connect and speak. It reads what Discord already has on this phone (the channel's overwrites,
+    // the server's roles, and your own roles), so it sends nothing and needs no permission. Roles come first, then people who have
+    // a rule of their own. A role is judged as a person who has only @everyone and that role, so someone with several roles can
+    // end up with more access than that row shows. Long lists are cut after 40 rows, with a button for more, and search looks in all.
+    const CP_TYPES = [0, 2, 4, 5, 13, 15], CP_PAGE = 40, CP_SHEET = "VenusChannelPermissions";
+    const CP_PERMS = [{key:"view", name:"VIEW_CHANNEL", label:"View channel", shift:10}, {key:"send", name:"SEND_MESSAGES", label:"Send messages", shift:11},
+        {key:"connect", name:"CONNECT", label:"Connect", shift:20, voice:true}, {key:"speak", name:"SPEAK", label:"Speak", shift:21, voice:true}];
+    const CP_FILTERS = [["all", "All"], ["view", "Can view"], ["send", "Can send"], ["denied", "Denied"]];
+    const cpStores = {guilds:null, roles:null, members:null};
+    function cpBit(shift) { return BigInt(1) << BigInt(shift); }
+    function cpHas(bits, bit) { return bits != null && (bits & bit) !== BigInt(0); }
+    // The permissions to show for this channel: the settings and the channel's type decide.
+    function cpPerms(channel) {
+        const voice = channel && (channel.type === 2 || channel.type === 13);
+        return CP_PERMS.filter(perm => !perm.voice || voice && settings.channelPermissionsVoice !== false);
+    }
+    function cpOverwrites(channel) {
+        const raw = channel && channel.permissionOverwrites, out = new Map();
+        const list = Array.isArray(raw) ? raw : raw && typeof raw === "object" ? Object.keys(raw).map(key => raw[key]) : [];
+        list.forEach(item => {
+            if (!item || item.id == null) return;
+            const member = item.type === 1 || item.type === "member";
+            out.set(String(item.id), {member, allow:staffTagBits(item.allow) || BigInt(0), deny:staffTagBits(item.deny) || BigInt(0)});
+        });
+        return out;
+    }
+    // What one person (a member's role ids, or just one role) can do, the way Discord works it out: the roles' permissions, then
+    // the @everyone overwrite, then the roles' overwrites (every deny, then every allow), then the person's own overwrite.
+    function cpEffective(ctx, roleIds, userId, perms) {
+        const zero = BigInt(0), out = {};
+        let base = ctx.everyoneBits;
+        roleIds.forEach(id => { const bits = ctx.roleBits.get(id); if (bits != null) base |= bits; });
+        const everyone = userId && String(ctx.guild.ownerId) === String(userId);
+        const admin = cpHas(base, cpBit(3));
+        let value = base;
+        const every = ctx.overwrites.get(ctx.guildId);
+        if (every) value = (value & ~every.deny) | every.allow;
+        let deny = zero, allow = zero;
+        roleIds.forEach(id => { const item = ctx.overwrites.get(id); if (item && !item.member) { deny |= item.deny; allow |= item.allow; } });
+        value = (value & ~deny) | allow;
+        const own = userId && ctx.overwrites.get(String(userId));
+        if (own && own.member) value = (value & ~own.deny) | own.allow;
+        perms.forEach(perm => { out[perm.key] = everyone || admin || cpHas(value, cpBit(perm.shift)); });
+        return {eff:out, admin:admin || !!everyone};
+    }
+    function cpStates(overwrite, perms) {
+        const out = {};
+        perms.forEach(perm => { const bit = cpBit(perm.shift); out[perm.key] = overwrite && cpHas(overwrite.allow, bit) ? "allow" : overwrite && cpHas(overwrite.deny, bit) ? "deny" : "inherit"; });
+        return out;
+    }
+    // Every row of the sheet for one channel, or null when Discord's stores aren't ready.
+    function cpData(channelId) {
+        const channels = inspectedExport(2068, "default");
+        let channel = null;
+        try { channel = channels && channels.getChannel(String(channelId)); } catch (_) {}
+        if (!channel) return null;
+        const guildId = String(channel.guild_id || channel.guildId || "");
+        cpStores.guilds = cpStores.guilds || inspectedExport(2090, "default");
+        cpStores.roles = cpStores.roles || inspectedExport(2122, "default");
+        cpStores.members = cpStores.members || inspectedExport(2128, "default");
+        const guild = guildId && cpStores.guilds && typeof cpStores.guilds.getGuild === "function" ? cpStores.guilds.getGuild(guildId) : null;
+        if (!guild || !cpStores.roles || typeof cpStores.roles.getRole !== "function") return null;
+        let roles = [];
+        try { roles = typeof cpStores.roles.getSortedRoles === "function" ? cpStores.roles.getSortedRoles(guildId) : Object.keys(guild.roles || {}).map(id => guild.roles[id]); } catch (_) { roles = []; }
+        if (!Array.isArray(roles)) roles = Object.keys(roles || {}).map(id => roles[id]);
+        const everyoneRole = cpStores.roles.getRole(guildId, guildId);
+        const ctx = {guild, guildId, overwrites:cpOverwrites(channel), roleBits:new Map(), everyoneBits:everyoneRole && staffTagBits(everyoneRole.permissions) || BigInt(0)};
+        roles.forEach(role => { if (role && role.id != null) ctx.roleBits.set(String(role.id), staffTagBits(role.permissions) || BigInt(0)); });
+        const perms = cpPerms(channel), items = [];
+        roles.slice().sort((a, b) => (b.position || 0) - (a.position || 0)).forEach(role => {
+            const id = String(role.id), own = ctx.overwrites.get(id), isEveryone = id === guildId;
+            const result = cpEffective(ctx, isEveryone ? [] : [id], null, perms);
+            items.push({key:"r" + id, id, kind:"role", name:isEveryone ? "@everyone" : String(role.name || id), color:role.color || 0, states:cpStates(own && !own.member ? own : null, perms), eff:result.eff, admin:result.admin, own:own && !own.member ? own : null});
+        });
+        const meId = (currentUser() || {}).id, seen = new Set(), users = [];
+        const addMember = (id, own, kind) => {
+            if (seen.has(id) || users.length >= 100) return;
+            seen.add(id);
+            let user = null, member = null;
+            try { user = userStore && userStore.getUser(id); } catch (_) {}
+            try { member = cpStores.members && cpStores.members.getMember(guildId, id); } catch (_) {}
+            const roleIds = member && Array.isArray(member.roles) ? member.roles.map(String) : [];
+            const result = cpEffective(ctx, roleIds, id, perms);
+            users.push({key:"u" + id, id, kind, name:String(member && member.nick || user && (user.globalName || user.username) || id), color:0, states:cpStates(own, perms), eff:result.eff, admin:result.admin, own});
+        };
+        ctx.overwrites.forEach((own, id) => { if (own.member) addMember(id, own, "member"); });
+        users.sort((a, b) => a.name.localeCompare(b.name));
+        const me = meId ? (() => { addMember(String(meId), ctx.overwrites.get(String(meId)) || null, "me"); return users.find(item => item.id === String(meId)); })() : null;
+        const people = users.filter(item => item.kind === "member");
+        return {channel, perms, roles:items, people, me, ctx};
+    }
+    // One row's group: any rule that says no, then any rule that says yes, otherwise it is only what the roles give.
+    function cpGroup(item) {
+        const states = Object.keys(item.states).map(key => item.states[key]);
+        return states.indexOf("deny") >= 0 ? "denied" : states.indexOf("allow") >= 0 ? "allowed" : "inherited";
+    }
+    function cpPass(item, filter, perms) {
+        if (filter === "view") return !!item.eff.view;
+        if (filter === "send") return !!item.eff.send;
+        if (filter === "denied") return perms.some(perm => !item.eff[perm.key]) || cpGroup(item) === "denied";
+        return true;
+    }
+    function cpLine(item, perm) {
+        const state = item.states[perm.key], yes = item.eff[perm.key];
+        const word = state === "allow" ? "Allowed" : state === "deny" ? "Denied" : yes ? "Default: can" : "Default: can't";
+        return tr(perm.label) + ": " + tr(word) + (settings.channelPermissionsRaw ? " (" + perm.name + ")" : "");
+    }
+    function cpRaw(item) {
+        return item.own ? "allow " + item.own.allow.toString() + " · deny " + item.own.deny.toString() : tr("No rule of its own");
+    }
+    function cpOpen(channelId) {
+        const ui = reviewUI();
+        if (!enabled("channelPermissions") || !React || !RN || typeof ui.showSheet !== "function") return;
+        try { ui.showSheet({key:CP_SHEET, content:el(ChannelPermissionsSheet, {channelId}), stackingBehavior:"stack"}); } catch (_) {}
+    }
+    const cpSheet = sheetInnerHook(function (tree, props) {
+        if (!enabled("channelPermissions") || !React || !tree || !props) return tree;
+        const given = props.channel || props.thread || props.post, channelId = props.channelId || given && given.id;
+        if (!channelId) return tree;
+        let channel = null, store = inspectedExport(2068, "default");
+        try { channel = store && store.getChannel(String(channelId)); } catch (_) {}
+        if (!channel || !channel.guild_id || CP_TYPES.indexOf(channel.type) < 0) return tree;
+        return sheetAddRow(tree, props, "venus-channel-permissions", tr("Channel permissions"), venusIcon(10733, "ShieldIcon"), () => cpOpen(String(channel.id)), "ChannelLongPress-" + channelId);
+    });
+    const CP_CHIP_DARK = {row:{flexDirection:"row", flexWrap:"wrap", gap:8, paddingHorizontal:4}, chip:{paddingHorizontal:14, paddingVertical:8, borderRadius:16, backgroundColor:"#4e50584d"},
+        on:{backgroundColor:"#5865f2"}, text:{color:"#dbdee1", fontSize:14}, onText:{color:"#ffffff", fontSize:14}};
+    function ChannelPermissionsSheet(props) {
+        useSettings("channelPermissions");
+        useSettings("channelPermissionsVoice");
+        useSettings("channelPermissionsRaw");
+        const ui = reviewUI(), Group = ui.TableRowGroup || RN.View, Row = ui.TableRow;
+        const [search, setSearch] = React.useState(""), [filter, setFilter] = React.useState("all"), [more, setMore] = React.useState(1);
+        const s = useThemed("channelPermissionsChips", c => ({row:CP_CHIP_DARK.row, chip:Object.assign({}, CP_CHIP_DARK.chip, {backgroundColor:c.BACKGROUND_MOD_SUBTLE}), on:CP_CHIP_DARK.on, text:Object.assign({}, CP_CHIP_DARK.text, {color:c.TEXT_DEFAULT || CP_CHIP_DARK.text.color}), onText:CP_CHIP_DARK.onText}), CP_CHIP_DARK);
+        if (!React || !RN) return null;
+        const close = () => hideReviewSheet(ui, CP_SHEET);
+        let data = null;
+        try { data = cpData(props.channelId); } catch (_) { data = null; }
+        const name = data && data.channel && data.channel.name ? (data.channel.type === 2 || data.channel.type === 13 ? "" : "#") + data.channel.name : "";
+        const header = ui.Header ? el(ui.Header, {title:tr("Channel permissions") + (name ? " · " + name : ""), trailing:ui.Close ? el(ui.Close, {onPress:close}) : undefined}) : null;
+        if (!data) return serverEditScroll(ui, header, el(RN.View, {style:{paddingHorizontal:12, paddingBottom:24, gap:12}}, footnote("noData", "Discord hasn't loaded this server's roles yet. Open the server for a moment and try again.")));
+        const needle = search.trim().toLowerCase(), perms = data.perms;
+        const keep = item => (!needle || item.name.toLowerCase().indexOf(needle) >= 0) && cpPass(item, filter, perms);
+        const all = data.roles.concat(data.people).filter(keep);
+        const groups = {allowed:[], denied:[], inherited:[]};
+        all.forEach(item => groups[cpGroup(item)].push(item));
+        const limit = CP_PAGE * more, shownKeys = new Set();
+        let budget = limit;
+        const order = ["allowed", "denied", "inherited"];
+        order.forEach(g => groups[g].forEach(item => { if (budget > 0) { shownKeys.add(item.key); budget -= 1; } }));
+        const rowFor = item => Row ? el(Row, {key:item.key, label:item.name + (item.admin && item.kind !== "me" ? " · " + tr("Administrator") : ""),
+            subLabel:perms.map(perm => cpLine(item, perm)).join("\n") + (settings.channelPermissionsRaw ? "\n" + cpRaw(item) : ""),
+            icon:rowIcon(item.kind === "role" ? 10733 : 4910, item.kind === "role" ? "ShieldIcon" : "FriendsIcon"),
+            onPress:() => { haptic("SELECTION"); roleCopy(item.id, "ID copied"); }}) : null;
+        const sections = order.map(g => {
+            const rows = groups[g].filter(item => shownKeys.has(item.key));
+            if (!groups[g].length) return null;
+            return el(Group, {key:g, title:tr(g === "allowed" ? "Allowed" : g === "denied" ? "Denied" : "Inherited / Default") + " (" + groups[g].length + ")"}, rows.map(rowFor));
+        });
+        const hidden = all.length - shownKeys.size;
+        const chip = ([key, label]) => el(RN.Pressable, {key, onPress:() => { haptic("SELECTION"); setFilter(key); setMore(1); }, accessibilityRole:"button", accessibilityState:{selected:filter === key}, style:[s.chip, filter === key ? s.on : null]},
+            el(RN.Text, {style:filter === key ? s.onText : s.text}, tr(label)));
+        const me = data.me, mine = me ? perms.map(perm => tr(perm.label) + ": " + tr(me.eff[perm.key] ? "Yes" : "No")).join(" · ") : "";
+        const people = data.people.length;
+        const content = el(RN.View, {style:{paddingHorizontal:12, paddingBottom:24, gap:12}},
+            me && Row ? el(Group, {key:"me", title:tr("You")}, el(Row, {key:"meRow", label:tr(me.admin ? "Administrator or owner: everything is allowed" : "What you can do here"), subLabel:mine, icon:rowIcon(4910, "FriendsIcon")})) : null,
+            rtrField(ui, "search", search, value => { setSearch(value); setMore(1); }, tr("Search roles and people"), 60),
+            el(RN.View, {key:"chips", style:s.row}, CP_FILTERS.map(chip)),
+            all.length ? sections : footnote("none", needle || filter !== "all" ? "Nothing matches." : "This channel has no rules of its own."),
+            hidden > 0 && Row ? el(Group, {key:"more"}, el(Row, {key:"moreRow", label:tr("Show more"), subLabel:pl(hidden, "{n} more row", "{n} more rows"), icon:rowIcon(10621, "PlusLargeIcon"), onPress:() => { haptic("SELECTION"); setMore(more + 1); }})) : null,
+            footnote("scope", pl(people, "{n} person has a rule of their own in this channel. Roles come first.", "{n} people have a rule of their own in this channel. Roles come first.")),
+            footnote("how", "A role is shown as a person who has only @everyone and that role. Someone with several roles can have more access. Tap a row to copy its ID."));
+        return serverEditScroll(ui, header, content);
+    }
+    function ChannelPermissionsSettings() {
+        useSettings("channelPermissions");
+        useSettings("channelPermissionsVoice");
+        useSettings("channelPermissionsRaw");
+        const ui = reviewUI();
+        if (!React || !RN) return null;
+        const on = enabled("channelPermissions"), Switch = ui.TableSwitchRow;
+        return settingsBody(ui, [
+            !on ? offCard("status", venusIcon(10733, "ShieldIcon"), "channelPermissions") : null,
+            footnote("how", "Hold a channel in a server and tap Channel permissions."),
+            Switch ? el(RN.View, {key:"options", style:{gap:12}}, switchRow(Switch, "channelPermissionsVoice", "Voice and stage permissions", "For voice and stage channels, also show who can connect and speak."),
+                switchRow(Switch, "channelPermissionsRaw", "Technical details", "Show each permission's name and the numbers of the channel's rule.")) : null,
+            footnote("note", "It only reads what Discord already has on your phone, so nothing is sent. Roles and people you can't see in a server may be missing.")]);
+    }
     // Radial status (an idea from the RadialStatus theme by DiscordStyles): the status dot on an avatar becomes a colored ring around it.
     // Discord's Avatar (15194) takes status, streaming, isMobileOnline and size ("small", "normal", ...). The hook draws the avatar without
     // its dot and without the notch the dot cuts out, shrinks it a little, and draws the ring in the room that leaves. The component keeps
@@ -22676,6 +23066,8 @@
         if (typeof raw.keyword === "string") out.keyword = raw.keyword.slice(0, 60);
         if (raw.partSize === "normal" || raw.partSize === "large" || raw.partSize === "one") out.partSize = raw.partSize;
         if (raw.author === "all" || raw.author === "me" || raw.author === "others") out.author = raw.author;
+        if (raw.videoMode === "links" || raw.videoMode === "keep") out.videoMode = raw.videoMode;
+        if ([8, 25, 50].indexOf(raw.videoCap) >= 0) out.videoCap = raw.videoCap;
         ["text", "images", "videos", "files", "links", "embeds", "reactions", "embedImages", "embedVideos"].forEach(k => { if (typeof raw[k] === "boolean") out[k] = raw[k]; });
         return JSON.stringify(out);
     }
@@ -22684,6 +23076,9 @@
         cex.loaded = true;
         try { const saved = JSON.parse(settings.chatExportPrefs); if (saved && typeof saved === "object") Object.assign(cex.prefs, saved); } catch (_) {}
     }
+    // HTML files: videos stay as links (they stop working after a while) or are saved inside the file (up to a size you pick).
+    function cexKeepVideos() { return cex.prefs.videoMode === "keep" || (cex.prefs.videoMode === undefined && cex.prefs.embedVideos === true); }
+    function cexVideoCap() { return (cex.prefs.videoCap || 25) * 1048576; }
     function cexSavePrefs() { try { setSetting("chatExportPrefs", JSON.stringify(cex.prefs)); } catch (_) {} }
     const CEX_RANGES = ["all", "day", "week", "month", "custom"], CEX_LIMITS = [1000, 5000, 20000, 0];
     const CEX_RANGE_LABEL = {all:"All time", day:"Last 24 hours", week:"Last 7 days", month:"Last 30 days", custom:"Custom range"};
@@ -22862,11 +23257,11 @@
     async function cexEmbed(item) {
         for (let i = 0; i < item.attachments.length; i++) {
             const file = item.attachments[i];
-            const video = file.kind === "videos" && cex.prefs.embedVideos === true;
+            const video = file.kind === "videos" && cexKeepVideos();
             if ((file.kind !== "images" && !video) || cex.stop || cex.cancel) continue;
             cex.phase = "images"; notify("chatExport");
             let data = null;
-            try { data = await cexFetchData(file.url, file.name, video ? CEX_VIDEO_CAP : CEX_IMAGE_CAP); } catch (_) { data = null; }
+            try { data = await cexFetchData(file.url, file.name, video ? cexVideoCap() : CEX_IMAGE_CAP); } catch (_) { data = null; }
             if (data) { file.data = data; cex.images++; } else cex.imageFailed++;
             await cexSleep(250 + Math.floor(Math.random() * 200));
         }
@@ -22939,7 +23334,7 @@
         return cex.prefs.limit || Infinity;
     }
     async function cexRun(channelId) {
-        const prefs = Object.assign({}, cex.prefs), me = currentUser(), mine = me && me.id && prefs.author !== "all" ? me.id : null, embed = cex.prefs.format === "html" && cex.prefs.embedImages !== false, partSize = (embed ? (cex.prefs.embedVideos === true ? CEX_PART_IMAGES * 2 : CEX_PART_IMAGES) : CEX_PART) * (prefs.partSize === "one" ? 30 : prefs.partSize === "large" ? 4 : 1), keyword = String(cex.prefs.keyword || "").trim().toLowerCase(), names = inspectedExport(2068, "default"), span = cexSpan(prefs), info = Object.assign({id:channelId}, cexName(channelId)), limit = cexLimits();
+        const prefs = Object.assign({}, cex.prefs), me = currentUser(), mine = me && me.id && prefs.author !== "all" ? me.id : null, embed = cex.prefs.format === "html" && cex.prefs.embedImages !== false, partSize = (embed ? (cexKeepVideos() ? CEX_PART_IMAGES * 2 : CEX_PART_IMAGES) : CEX_PART) * (prefs.partSize === "one" ? 30 : prefs.partSize === "large" ? 4 : 1), keyword = String(cex.prefs.keyword || "").trim().toLowerCase(), names = inspectedExport(2068, "default"), span = cexSpan(prefs), info = Object.assign({id:channelId}, cexName(channelId)), limit = cexLimits();
         cex.running = true; cex.stop = false; cex.cancel = false; cex.error = ""; cex.count = 0; cex.images = 0; cex.imageFailed = 0; cex.avatars = new Map(); cex.last = ""; cex.at = 0; cex.span = span; cex.parts = []; cex.saved = 0; cex.channelId = channelId; cex.phase = "reading";
         notify("chatExport");
         const buffer = {items:[], size:0};
@@ -23070,6 +23465,11 @@
             if (!span) { showProblem("Check the dates", tr("Write dates like 2026-11-23, with From before To.")); return; }
             haptic("SELECTION");
             if (!prefs.text && !prefs.images && !prefs.videos && !prefs.files && !prefs.links && !prefs.embeds) { showProblem("Nothing to export", tr("Turn on at least one thing to include.")); return; }
+            if (prefs.format === "html" && prefs.embedImages !== false && (prefs.images || prefs.videos)) {
+                const videos = cexKeepVideos() && prefs.videos;
+                confirmAction("This can be a big file", tr(videos ? "Saving images and videos inside the file takes a long time, uses a lot of data and storage, and makes the file very big (up to {n} MB per video). Keep Discord open until it finishes." : "Saving images inside the file takes longer and makes the file bigger. Keep Discord open until it finishes.", {n:prefs.videoCap || 25}), "Export", () => cexStart(props.channelId));
+                return;
+            }
             cexStart(props.channelId);
         };
         const content = el(RN.View, {style:{paddingHorizontal:12, paddingBottom:24, gap:12}},
@@ -23082,7 +23482,7 @@
             prefs.range === "custom" ? el(RN.View, {key:"custom", style:{gap:8}}, rtrField(ui, "from", prefs.from, v => set({from:v}), tr("From (YYYY-MM-DD)"), 10), rtrField(ui, "to", prefs.to, v => set({to:v}), tr("To (YYYY-MM-DD)"), 10)) : null,
             rtrField(ui, "keyword", prefs.keyword || "", v => set({keyword:v}), tr("Only messages containing (optional)"), 60),
             Row ? el(Row, {key:"partSize", label:tr("File size"), subLabel:tr(CEX_PART_LABEL[prefs.partSize || "normal"]), disabled:busy, onPress:() => { haptic("SELECTION"); set({partSize:cexCycle(CEX_PART_SIZES, prefs.partSize || "normal")}); }}) : null,
-            prefs.format === "html" && Switch ? el(Group, {key:"keep"}, el(Switch, {key:"embedVideos", label:tr("Keep small videos"), subLabel:tr("Saves videos under 8 MB inside the HTML too. Bigger videos stay as links."), value:prefs.embedVideos === true, disabled:busy || prefs.embedImages === false, onValueChange:value => set({embedVideos:!!value})}), el(Switch, {key:"embedImages", label:tr("Keep images in the file"), subLabel:tr("Saves each image inside the HTML so it never expires. Takes longer and makes the file bigger."), value:prefs.embedImages !== false, disabled:busy, onValueChange:value => set({embedImages:!!value})})) : null,
+            prefs.format === "html" && Switch ? el(Group, {key:"keep"}, Row ? el(Row, {key:"videoMode", label:tr("Videos in the file"), subLabel:cexKeepVideos() ? tr("Saved inside the file, so they never disappear. The file gets much bigger.") : tr("Links only. Discord removes them after a while, so they stop playing."), disabled:busy || prefs.embedImages === false, onPress:() => { haptic("SELECTION"); set({videoMode:cexKeepVideos() ? "links" : "keep"}); }}) : null, cexKeepVideos() && prefs.embedImages !== false && Row ? el(Row, {key:"videoCap", label:tr("Biggest video to save"), subLabel:tr("{n} MB", {n:prefs.videoCap || 25}) + " · " + tr("Bigger videos stay as links."), disabled:busy, onPress:() => { haptic("SELECTION"); set({videoCap:cexCycle([8, 25, 50], prefs.videoCap || 25)}); }}) : null, el(Switch, {key:"embedImages", label:tr("Keep images in the file"), subLabel:tr("Saves each image inside the HTML so it never expires. Takes longer and makes the file bigger."), value:prefs.embedImages !== false, disabled:busy, onValueChange:value => set({embedImages:!!value})})) : null,
             Switch ? el(Group, {key:"what", title:tr("Include")}, toggle("text", "Message text"), toggle("images", "Images"), toggle("videos", "Videos"), toggle("files", "Files"), toggle("links", "Links"), toggle("embeds", "Embeds"), toggle("reactions", "Reactions")) : null,
             busy && mine && cex.span && cex.span.from > 0 && cex.at ? cexBar() : null,
             status ? el(RN.Text, {key:"status", style:{color:cex.error && !busy ? "#f23f43" : "#b5bac1", fontSize:15, paddingHorizontal:4}}, status) : null,
@@ -23104,7 +23504,7 @@
             footnote("how", "Hold a chat in your DM list, or a text channel in a server, and tap Export chat."),
             footnote("what", "You choose TXT or JSON, the dates, how many messages, and what to include. It goes slowly and you can stop it at any time."),
             footnote("limits", "Reading many messages from your own account is not something Discord allows in bulk, so keep exports small and rare. Use it at your own risk."),
-            footnote("parts", "Long chats are saved as several files, each named with the dates it covers. In an HTML file, images are saved inside it (up to 3 MB each); videos and other files stay as links that stop working after a while.")]);
+            footnote("parts", "Long chats are saved as several files, each named with the dates it covers. In an HTML file, images are saved inside it (up to 3 MB each). Videos stay as links that stop working after a while, unless you choose to save them inside the file. Other files stay as links.")]);
     }
     // Better role menu's page: a little profile that plays what the feature does (hold a role, tap Copy Role Color).
     const ROLE_PREVIEW_COLOR = "#e67e22";
@@ -23694,7 +24094,7 @@
             onBeginFocus:mdBarWrap(props.onBeginFocus, mdBarFocus, "begin"),
             onEndBlur:mdBarWrap(props.onEndBlur, mdBarBlur, "end")});
     }
-    function chatInputProps(props) { return markdownBarProps(clickableMentionsProps(props)); }
+    function chatInputProps(props) { return quickRepliesProps(markdownBarProps(clickableMentionsProps(props))); }
     // The chat input's ref (replaceRange and friends) is made by Discord's useChatInputRefs hook (12848) and handed on inside
     // ChatInput, so it's taken from that hook's result.
     function markdownBarRefs(orig, self, args) {
@@ -25667,6 +26067,7 @@
                 if (features.fastDeleteChannels) exports = hookComponent(exports, fastDeleteSheet);
                 if (features.dmCategories) exports = hookComponent(exports, dmcSheet);
                 if (features.chatExport) exports = hookComponent(exports, cexSheet);
+                if (features.channelPermissions) exports = hookComponent(exports, cpSheet);
                 return features.viewRaw ? hookComponent(exports, viewRawChannelMenu) : exports;
             case 17245: {
                 const menu = features.chatExport ? hookComponent(exports, cexThreadSheet) : exports;
@@ -25716,12 +26117,12 @@
             case 13422: return features.guildLurk ? hookComponent(exports, invitePreviewDetails) : exports;
             case 7290: return features.silentLeave && exports && exports.default ? replaceValue(exports, "default", hookExport(exports.default, "closePrivateChannel", silentLeaveClose)) : exports;
             case 12337: {
-                if ((features.clickableMentions || features.markdownBar) && exports && exports.default) exports = replaceValue(exports, "default", propsComponent(exports.default, chatInputProps));
+                if ((features.clickableMentions || features.markdownBar || features.quickReplies) && exports && exports.default) exports = replaceValue(exports, "default", propsComponent(exports.default, chatInputProps));
                 return features.expandBar && exports && typeof exports.default === "function" ? replaceValue(exports, "default", expandBarWrap(exports.default)) : exports;
             }
             case 12338: return features.expandBar ? expandBarHeights(exports) : exports;
             case 12887: return features.expandBar ? hookExport(exports, "default", expandBarHeightHook) : exports;
-            case 12848: return features.markdownBar ? hookExport(exports, "default", markdownBarRefs) : exports;
+            case 12848: return features.markdownBar || features.quickReplies ? hookExport(exports, "default", markdownBarRefs) : exports;
             case 12818:
                 if (features.expandBar) exports = hookComponent(exports, expandBarPill);
                 return features.markdownBar ? hookComponent(exports, markdownBarChatInput) : exports;
@@ -25837,6 +26238,7 @@
                     actions = hookExport(actions, "sendMessage", rtrSend);
                     actions = hookExport(actions, "editMessage", rtrEdit);
                 }
+                if (features.quickReplies) actions = hookExport(actions, "sendMessage", qrSend);
                 msgActions = actions;
                 return replaceValue(exports, "default", actions);
             }
