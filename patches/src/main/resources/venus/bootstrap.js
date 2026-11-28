@@ -22294,7 +22294,18 @@
     }
     // Discord treats RPCs with the same application as one, so an RPC without an application ID gets an ID of its own.
     function crpcFakeApp(id) { let h = 7, out = "1"; for (let i = 0; out.length < 18; i++) { h = (h * 31 + id.charCodeAt(i % id.length) + i) % 1000003; out += String(h % 10); } return out; }
+    // {time} 14:05, {time12} 2:05 PM, {date} 2026-11-27, {day} Friday: refreshed every minute while an RPC on uses one.
+    const CRPC_DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+    function crpcVars(text, now) {
+        if (!text || text.indexOf("{") < 0) return text;
+        const d = new Date(now), two = n => (n < 10 ? "0" : "") + n, h12 = d.getHours() % 12 || 12;
+        return String(text).replace(/\{(time|time12|date|day)\}/g, (all, key) => key === "time" ? two(d.getHours()) + ":" + two(d.getMinutes()) :
+            key === "time12" ? h12 + ":" + two(d.getMinutes()) + (d.getHours() < 12 ? " AM" : " PM") : key === "date" ? d.getFullYear() + "-" + two(d.getMonth() + 1) + "-" + two(d.getDate()) : CRPC_DAYS[d.getDay()]);
+    }
+    function crpcHasVars(p) { return /\{(time|time12|date|day)\}/.test([p.name, p.details, p.state, p.largeText, p.smallText].join("|")); }
     function crpcActivity(p, now) {
+        const raw = p;
+        p = Object.assign({}, raw, {name:crpcVars(raw.name, now), details:crpcVars(raw.details, now), state:crpcVars(raw.state, now), largeText:crpcVars(raw.largeText, now), smallText:crpcVars(raw.smallText, now)});
         const appId = p.appId || null, a = {name:p.name || "Custom RPC", type:p.type, flags:1, created_at:p.started || now, application_id:appId || crpcFakeApp(p.id)};
         if (p.details) a.details = p.details;
         if (p.state) a.state = p.state;
@@ -22350,12 +22361,62 @@
     }
     function crpcSoon() { if (crpcTimer) clearTimeout(crpcTimer); crpcTimer = setTimeout(() => { crpcTimer = null; crpcApply(); }, 300); }
     // Once the store is up (a few seconds after launch), retrying while Discord's dispatcher isn't ready yet.
-    function crpcBoot(tries) { later(() => { if (!crpcApply() && tries < 6) crpcBoot(tries + 1); }, 3000); }
+    function crpcBoot(tries) { later(() => { if (!crpcApply()) { if (tries < 6) crpcBoot(tries + 1); } else crpcTick(); }, 3000); }
+    let crpcTicking = false;
+    function crpcTick() {
+        if (crpcTicking) return;
+        crpcTicking = true;
+        const loop = () => later(() => { if (enabled("customRpc") && crpcList().some(p => p.on && crpcHasVars(p))) crpcApply(); loop(); }, 60000);
+        loop();
+    }
+    // Where do the RPCs get lost? Counts what Venus sent, what Discord's LocalActivityStore holds, what your presence (what others get)
+    // holds, and what Discord hides (your "Display current activity" setting).
+    function crpcCheck() {
+        const names = list => Array.isArray(list) ? list.map(item => item && (item.name || "?") + (item.application_id ? "" : " (no app)")).join(", ") || "-" : "?";
+        let local, own, hidden;
+        try { const store = inspectedExport(10974, "default"); local = store && typeof store.getActivities === "function" ? store.getActivities() : null; } catch (_) {}
+        try { const store = inspectedExport(6015, "default"); own = store && typeof store.getActivities === "function" ? store.getActivities() : null; hidden = store && typeof store.getHiddenActivities === "function" ? store.getHiddenActivities() : null; } catch (_) {}
+        const sentNow = enabled("customRpc") ? crpcList().filter(p => p.on).length : 0;
+        showProblem("Custom RPC check", tr("RPCs turned on") + ": " + sentNow + "\n" + tr("Sent to Discord") + ": " + crpcLast.size + "\n" +
+            tr("Held by Discord") + ": " + (Array.isArray(local) ? local.length : "?") + " (" + names(local) + ")\n" +
+            tr("In your presence") + ": " + (Array.isArray(own) ? own.length : "?") + " (" + names(own) + ")\n" +
+            tr("Hidden by Discord") + ": " + (Array.isArray(hidden) ? hidden.length : "?") + " (" + names(hidden) + ")");
+    }
     const CRPC_SHEET = "VenusCustomRpc";
     function crpcOpen(id) {
         const ui = reviewUI();
         if (!enabled("customRpc") || !React || !RN || typeof ui.showSheet !== "function") return;
         try { ui.showSheet({key:CRPC_SHEET, content:el(CustomRpcSheet, {id}), stackingBehavior:"stack"}); } catch (_) {}
+    }
+    const CRPC_TEMPLATES = [
+        {label:"Playing a game", type:0, name:"My game", details:"Level 1", state:"In a match", ts:"since"},
+        {label:"Listening to music", type:2, name:"Music", details:"Song title", state:"by Artist", ts:"since"},
+        {label:"Watching a show", type:3, name:"My show", details:"Show name", state:"Episode 1", ts:"since"},
+        {label:"Clock", type:0, name:"My clock", details:"{time}", state:"{day}, {date}", ts:"off"},
+        {label:"Competing", type:5, name:"Tournament", details:"Round 1", state:"Good luck!", ts:"since"}];
+    function crpcFromTemplate(t) {
+        const item = Object.assign(crpcNew(), {type:t.type, name:t.name, details:t.details, state:t.state, ts:t.ts, on:false});
+        const list = crpcList().slice();
+        if (list.length >= CRPC_MAX) { reviewToast(reviewUI(), "You can have up to 5 RPCs.", venusIcon(6573, "CircleXIcon")); return; }
+        list.push(item);
+        if (crpcSave(list)) crpcOpen(item.id);
+    }
+    function crpcImport() {
+        const ui = reviewUI(), clip = ui.clipboard || RN && RN.Clipboard;
+        if (!clip || typeof clip.getString !== "function") return;
+        Promise.resolve().then(() => clip.getString()).then(text => {
+            const parsed = typeof text === "string" ? crpcText(text.trim()) : undefined, add = parsed ? JSON.parse(parsed) : [];
+            if (!add.length) { showProblem("Couldn't import", tr("Your clipboard has no RPCs. Copy some first.")); return; }
+            const list = crpcList().slice(), ids = new Set(list.map(item => item.id));
+            add.forEach(item => { if (list.length >= CRPC_MAX) return; while (ids.has(item.id)) item.id = Math.random().toString(36).slice(2, 8); ids.add(item.id); item.on = false; list.push(item); });
+            crpcSave(list);
+            reviewToast(ui, "RPCs imported", venusIcon(7144, "CircleCheckIcon"));
+        }).catch(() => showProblem("Couldn't import", tr("Your clipboard has no RPCs. Copy some first.")));
+    }
+    function crpcExport() {
+        const ui = reviewUI(), clip = ui.clipboard || RN && RN.Clipboard;
+        try { clip.setString(JSON.stringify(crpcList())); } catch (_) { return; }
+        reviewToast(ui, "RPCs copied", venusIcon(7144, "CircleCheckIcon"));
     }
     function crpcLabel(p) { return p.name || tr("Untitled RPC"); }
     function CustomRpcSheet(props) {
@@ -22391,23 +22452,39 @@
         const header = ui.Header ? el(ui.Header, {title:tr(old ? "Edit RPC" : "New RPC"), trailing:ui.Close ? el(ui.Close, {onPress:close}) : undefined}) : null;
         const field = (key, placeholder, max) => rtrField(ui, key, String(rpc[key] == null ? "" : rpc[key]), value => set({[key]:value}), tr(placeholder), max || CRPC_TEXT);
         const rpcBlock = (key, title, ...fields) => el(RN.View, {key, style:{gap:8}}, groupTitle(key + "T", title), el(RN.View, {style:{paddingHorizontal:4, gap:8}}, ...fields));
+        const move = step => {
+            const list = crpcList().slice(), at = list.findIndex(item => item.id === rpc.id), to = at + step;
+            if (at < 0 || to < 0 || to >= list.length) return;
+            list.splice(to, 0, list.splice(at, 1)[0]); haptic("SELECTION");
+            reviewToast(ui, crpcSave(list) ? "RPC moved" : "Couldn't save the RPC", venusIcon(7144, "CircleCheckIcon"));
+        };
+        const now = Date.now(), line = crpcVars([rpc.details, rpc.state].filter(Boolean).join(" · "), now);
+        const timerText = rpc.ts === "off" ? "" : tr(CRPC_TS_LABEL[rpc.ts] || "Since turned on");
+        const badApp = !!rpc.appId && !/^\d{17,20}$/.test(rpc.appId);
+        const badButton = (!!rpc.b1l !== !!rpc.b1u) || (!!rpc.b2l !== !!rpc.b2u) || (!!rpc.b1u && !crpcWebUrl(rpc.b1u)) || (!!rpc.b2u && !crpcWebUrl(rpc.b2u));
         const content = el(RN.View, {style:{paddingHorizontal:12, paddingBottom:24, gap:14}},
+            Row ? el(Group, {key:"preview", title:tr("Preview")}, el(Row, {key:"previewRow", label:tr(CRPC_TYPE_LABEL[rpc.type] || "Playing") + " " + (crpcVars(rpc.name, now) || "Custom RPC"), subLabel:[line, timerText].filter(Boolean).join("\n") || undefined, icon:rowIcon(9514, "GameControllerIcon")})) : null,
             Switch ? el(Group, {key:"on"}, el(Switch, {key:"onRow", label:tr("RPC is on"), value:!!rpc.on, onValueChange:value => set({on:!!value})})) : null,
             Row ? el(Group, {key:"type"}, el(Row, {key:"typeRow", label:tr("Type"), subLabel:tr(CRPC_TYPE_LABEL[rpc.type] || "Playing"), onPress:() => { haptic("SELECTION"); set({type:CRPC_TYPES[(CRPC_TYPES.indexOf(rpc.type) + 1) % CRPC_TYPES.length]}); }})) : null,
             rpcBlock("main", "Text", field("name", "Name (what you are playing)"), field("details", "Details"), field("detailsUrl", "Details link (optional)", CRPC_URL), field("state", "State"), field("stateUrl", "State link (optional)", CRPC_URL),
+                footnote("varNote", "Use {time}, {time12}, {date} or {day} to show a live clock. It refreshes every minute."),
                 footnote("uniNote", "Fancy letters (𝖑𝖎𝖐𝖊 𝖙𝖍𝖎𝖘) can stop the activity from showing. Use normal letters.")),
             rpc.type === 1 ? rpcBlock("stream", "Stream link", field("stream", "Twitch or YouTube link", CRPC_URL), footnote("streamNote", "Discord shows Streaming only for Twitch and YouTube links.")) : null,
-            rpcBlock("app", "Application ID", field("appId", "Application ID (17 to 20 digits)", 20), footnote("appNote", "Needed for images from links and for buttons. Create an application at discord.com/developers and copy its ID.")),
+            rpcBlock("app", "Application ID", field("appId", "Application ID (17 to 20 digits)", 20), badApp ? footnote("appBad", "The application ID must be 17 to 20 digits. It is ignored until it is.") : null,
+                footnote("appNote", "Needed for images from links and for buttons. Create an application at discord.com/developers and copy its ID.")),
             rpcBlock("images", "Images", field("large", "Large image (link or asset name)", CRPC_URL), field("largeText", "Large image text"), field("largeUrl", "Large image click link (optional)", CRPC_URL),
                 field("small", "Small image (link or asset name)", CRPC_URL), field("smallText", "Small image text"), field("smallUrl", "Small image click link (optional)", CRPC_URL),
                 footnote("imgNote", "The small image shows only on top of a large one."),
                 badImage(rpc.large) || badImage(rpc.small) ? footnote("imgBad", "Discord links and Imgur pages don't work. Upload the image to a host like Imgur and use the direct image link (i.imgur.com/...).") : null),
             rpcBlock("buttons", "Buttons", field("b1l", "Button 1 label", 32), field("b1u", "Button 1 link", CRPC_URL), field("b2l", "Button 2 label", 32), field("b2u", "Button 2 link", CRPC_URL),
+                badButton ? footnote("btnBad", "Each button needs a label and a link that starts with https://. Buttons that don't are left out.") : null,
                 footnote("btnNote", "Buttons need an application ID. Other people can see them; you can't see yours.")),
             Row ? el(Group, {key:"time", title:tr("Time")}, el(Row, {key:"tsRow", label:tr("Timer"), subLabel:tr(CRPC_TS_LABEL[rpc.ts] || "Since turned on"), onPress:() => { haptic("SELECTION"); set({ts:CRPC_TS[(CRPC_TS.indexOf(rpc.ts) + 1) % CRPC_TS.length]}); }})) : null,
             rpc.ts === "elapsed" || rpc.ts === "remaining" ? el(RN.View, {key:"dur", style:{paddingHorizontal:4, gap:8}}, field("tsText", "Duration, like 1h 30m or 1:30", 20), wrongTime ? footnote("durBad", "That isn't a duration. Try 1h 30m, 90 or 1:30.") : null) : null,
             rpcBlock("party", "Party", field("partySize", "Current size", 6), field("partyMax", "Maximum size", 6), footnote("partyNote", "Both numbers show \"(2 of 4)\" after the state.")),
             Row ? el(Group, {key:"actions"}, el(Row, {key:"save", label:tr("Save"), icon:rowIcon(7144, "CircleCheckIcon"), disabled:wrongTime, onPress:save}),
+                old ? el(Row, {key:"up", label:tr("Move up"), icon:rowIcon(10796, "ArrowLargeUpIcon"), onPress:() => move(-1)}) : null,
+                old ? el(Row, {key:"down", label:tr("Move down"), onPress:() => move(1)}) : null,
                 old ? el(Row, {key:"duplicate", label:tr("Duplicate RPC"), icon:rowIcon(5141, "CopyIcon"), onPress:duplicate}) : null,
                 old ? el(Row, {key:"remove", label:tr("Delete RPC"), icon:rowIcon(5148, "TrashIcon"), variant:"danger", onPress:remove}) : null) : null);
         return serverEditScroll(ui, header, content);
@@ -22428,7 +22505,12 @@
             !on ? offCard("status", venusIcon(9514, "GameControllerIcon"), "customRpc") : null,
             rows.length ? el(RN.View, {key:"list", style:{gap:12}}, rows) : footnote("none", "No RPCs yet. Add one to start."),
             Row ? el(Group, {key:"actions"}, el(Row, {key:"add", label:tr("Add RPC"), icon:rowIcon(10621, "PlusLargeIcon"), disabled:list.length >= CRPC_MAX, onPress:() => { haptic("SELECTION"); crpcOpen(null); }}),
+                el(Row, {key:"import", label:tr("Import from clipboard"), subLabel:tr("RPCs copied from here. They come in turned off."), icon:rowIcon(5141, "CopyIcon"), onPress:crpcImport}),
+                list.length ? el(Row, {key:"export", label:tr("Copy RPCs"), icon:rowIcon(5141, "CopyIcon"), onPress:crpcExport}) : null,
+                shown < list.length ? el(Row, {key:"allOn", label:tr("Turn all on"), icon:rowIcon(7144, "CircleCheckIcon"), disabled:!on, onPress:() => { haptic("SELECTION"); crpcSave(crpcList().map(item => Object.assign({}, item, {on:true, started:item.on ? item.started : Date.now()}))); }}) : null,
+                shown ? el(Row, {key:"check", label:tr("Check my RPCs"), subLabel:tr("Shows where they get lost, if some don't show."), icon:rowIcon(7144, "CircleCheckIcon"), onPress:() => { haptic("SELECTION"); crpcCheck(); }}) : null,
                 shown ? el(Row, {key:"off", label:tr("Turn all off"), icon:rowIcon(6573, "CircleXIcon"), onPress:() => { haptic("SELECTION"); crpcSave(crpcList().map(item => Object.assign({}, item, {on:false}))); }}) : null) : null,
+            Row && list.length < CRPC_MAX ? el(Group, {key:"templates", title:tr("Start from a template")}, CRPC_TEMPLATES.map(t => el(Row, {key:t.label, label:tr(t.label), icon:rowIcon(10621, "PlusLargeIcon"), disabled:!on, onPress:() => { haptic("SELECTION"); crpcFromTemplate(t); }}))) : null,
             clash ? footnote("clash", "Two RPCs that are on share an application ID or a name. Discord may show them as one. Give each its own.") : null,
             footnote("many", "Every RPC that is on shows at the same time, up to 5. Discord shows the first few on your profile."),
             footnote("privacy", "Your activity is only shared if \"Display current activity\" is on in Discord's Activity Privacy settings.")]);
