@@ -69,6 +69,7 @@
     if (features.customRpc) selectModules([10974]);
     if (features.quickReplies) selectModules([7445, 12337, 12848]);
     if (features.channelPermissions) selectModules([10596]);
+    if (features.quoteSelection) selectModules([9978, 12337, 12848]);
     if (features.radialStatus) selectModules([15194, 5207]);
     if (features.chatExport) selectModules([10596, 17245, 10780]);
     if (features.dmCategories) selectModules([17165, 2068, 1392, 10596, 17174, 17160]);
@@ -110,7 +111,7 @@
         accountSwitcher:false, accountSwitcherYouBar:true, accountSwitcherShare:false, accountSwitcherNotify:true, appIcons:false, nitroThemes:false, customThemes:false, customThemesBackground:true, materialYou:false, materialYouColor:"wallpaper", materialYouTint:"balanced",
         iconPacks:false, iconPacksTheme:true,
         messageHighlight:false, messageHighlightThickness:2, messageHighlightBrightness:50, messageHighlightPingColor:"default", serverInfo:false, serverInfoFriends:true, serverEdit:false,
-        fixEmbeds:false, fixEmbedsSites:"", fixEmbedsOptions:"", tenorGifs:false, tenorGifsSource:"both", hideBlocked:false, hideBlockedBlocked:true, hideBlockedIgnored:true, hideBlockedReplies:false, hideBlockedCloseDms:false, bulkDelete:false, bulkDeleteConfirm:true, bulkDeleteIncludeCached:true, experiments:false, noHandsfree:false, voiceOptions:false, voiceOptionsVolume:false, voiceOptionsVolumeLevel:50, voiceOptionsOutput:"default", voiceOptionsJoinSound:true, voiceOptionsLeaveSound:true, voiceOptionsSoundVolume:100, voiceOptionsExit:false, voiceOptionsExitSound:"", cleanChannels:false, cleanChannelsEmoji:true, cleanChannelsSymbols:true, cleanChannelsFonts:true, cleanChannelsSpaces:false, anonFiles:false, staffTag:false, staffTagOwner:true, staffTagAdmin:true, staffTagManager:true, staffTagMod:true, staffTagCrown:true, removedAlerts:false, removedAlertsFriends:true, removedAlertsServers:true, removedAlertsClosed:true, removedAlertsPush:false, fullImages:false, fullImagesChat:true, fullImagesViewer:true, fullImagesGifs:false, fullImagesAvatars:true, alwaysTrust:false, alwaysTrustLinks:true, alwaysTrustFiles:true, noConfirmPin:false, clickableMentions:false, expandBar:false, expandBarSending:true, expandBarChats:true, silentLeave:false, silentEdit:false, silentEditNotice:true, silentDelete:false, localEdit:false, localEditMark:true, guildLurk:false, guildLurkIds:"", quietReplies:false, viewRaw:false, viewRawMessages:true, viewRawChannels:true, viewRawServers:true, viewRawPeople:true, viewRawRoles:true, viewRawHideContact:true, viewRawWrap:true, timeoutDuration:false, dndBanners:false, voiceDownload:false, cloneExpressions:false, listenAlong:false, listenAlongOffset:0, backgroundMedia:false, backgroundMediaAudio:true, backgroundMediaVideo:true, backgroundMediaSkip:10, landscapeFull:false, quietRepliesGuilds:true, quietRepliesGroups:true, quietRepliesMentioned:false, compressUploads:false, compressUploadsPhotos:true, compressUploadsVideos:true, compressUploadsAudio:true, hideAnything:false, hideAnythingSpots:"", fakeDeafen:false, fakeDeafenMuteMic:true, showPerms:false, showPermsInvert:false, showPermsOnlyAdmin:false, showPermsAdminAll:true, showPermsDot:true, showPermsCount:true, showPermsOnlyKey:false, markdownBar:false, showMeYourName:false, betterRoleContext:false, customStatusPresets:false, customStatusPresetsList:"[]", textReplace:false, textReplaceRules:"[]", customRpc:false, customRpcList:"[]", quickReplies:false, quickRepliesList:"[]", channelPermissions:false, channelPermissionsVoice:true, channelPermissionsRaw:false, textReplaceCode:true, chatExport:false, chatExportPrefs:"{}", radialStatus:false, radialStatusColors:"{}", radialStatusOffline:true, radialStatusChat:true, radialStatusGap:true, radialStatusThick:false, restartButton:false, restartButtonConfirm:true, showToken:false, showTokenConfirm:true, dmCategories:false, dmCategoriesList:"[]", dmCategoriesChip:false, dmCategoriesHeaders:false, showMeYourNameOrder:"custom,friend,server,display,username", showMeYourNameCustom:"{}", showMeYourNameUseCustom:true, showMeYourNameMode:"all", showMeYourNameUseServer:true, showMeYourNameUseFriend:true, showMeYourNameUseDisplay:true, showMeYourNameUseUsername:true, showMeYourNameMessages:true, showMeYourNameReplies:true, showMeYourNameMembers:true, showMeYourNameMentions:true, showMeYourNameTyping:true, showMeYourNameOther:true, language:"auto", hiddenFeatures:"",
+        fixEmbeds:false, fixEmbedsSites:"", fixEmbedsOptions:"", tenorGifs:false, tenorGifsSource:"both", hideBlocked:false, hideBlockedBlocked:true, hideBlockedIgnored:true, hideBlockedReplies:false, hideBlockedCloseDms:false, bulkDelete:false, bulkDeleteConfirm:true, bulkDeleteIncludeCached:true, experiments:false, noHandsfree:false, voiceOptions:false, voiceOptionsVolume:false, voiceOptionsVolumeLevel:50, voiceOptionsOutput:"default", voiceOptionsJoinSound:true, voiceOptionsLeaveSound:true, voiceOptionsSoundVolume:100, voiceOptionsExit:false, voiceOptionsExitSound:"", cleanChannels:false, cleanChannelsEmoji:true, cleanChannelsSymbols:true, cleanChannelsFonts:true, cleanChannelsSpaces:false, anonFiles:false, staffTag:false, staffTagOwner:true, staffTagAdmin:true, staffTagManager:true, staffTagMod:true, staffTagCrown:true, removedAlerts:false, removedAlertsFriends:true, removedAlertsServers:true, removedAlertsClosed:true, removedAlertsPush:false, fullImages:false, fullImagesChat:true, fullImagesViewer:true, fullImagesGifs:false, fullImagesAvatars:true, alwaysTrust:false, alwaysTrustLinks:true, alwaysTrustFiles:true, noConfirmPin:false, clickableMentions:false, expandBar:false, expandBarSending:true, expandBarChats:true, silentLeave:false, silentEdit:false, silentEditNotice:true, silentDelete:false, localEdit:false, localEditMark:true, guildLurk:false, guildLurkIds:"", quietReplies:false, viewRaw:false, viewRawMessages:true, viewRawChannels:true, viewRawServers:true, viewRawPeople:true, viewRawRoles:true, viewRawHideContact:true, viewRawWrap:true, timeoutDuration:false, dndBanners:false, voiceDownload:false, cloneExpressions:false, listenAlong:false, listenAlongOffset:0, backgroundMedia:false, backgroundMediaAudio:true, backgroundMediaVideo:true, backgroundMediaSkip:10, landscapeFull:false, quietRepliesGuilds:true, quietRepliesGroups:true, quietRepliesMentioned:false, compressUploads:false, compressUploadsPhotos:true, compressUploadsVideos:true, compressUploadsAudio:true, hideAnything:false, hideAnythingSpots:"", fakeDeafen:false, fakeDeafenMuteMic:true, showPerms:false, showPermsInvert:false, showPermsOnlyAdmin:false, showPermsAdminAll:true, showPermsDot:true, showPermsCount:true, showPermsOnlyKey:false, markdownBar:false, showMeYourName:false, betterRoleContext:false, customStatusPresets:false, customStatusPresetsList:"[]", textReplace:false, textReplaceRules:"[]", customRpc:false, customRpcList:"[]", quickReplies:false, quickRepliesList:"[]", channelPermissions:false, channelPermissionsVoice:true, channelPermissionsRaw:false, quoteSelection:false, quoteSelectionAction:"ask", quoteSelectionKeepReply:true, quoteSelectionAddQuote:true, quoteSelectionAuthor:false, quoteSelectionStyle:"lines", textReplaceCode:true, chatExport:false, chatExportPrefs:"{}", radialStatus:false, radialStatusColors:"{}", radialStatusOffline:true, radialStatusChat:true, radialStatusGap:true, radialStatusThick:false, restartButton:false, restartButtonConfirm:true, showToken:false, showTokenConfirm:true, dmCategories:false, dmCategoriesList:"[]", dmCategoriesChip:false, dmCategoriesHeaders:false, showMeYourNameOrder:"custom,friend,server,display,username", showMeYourNameCustom:"{}", showMeYourNameUseCustom:true, showMeYourNameMode:"all", showMeYourNameUseServer:true, showMeYourNameUseFriend:true, showMeYourNameUseDisplay:true, showMeYourNameUseUsername:true, showMeYourNameMessages:true, showMeYourNameReplies:true, showMeYourNameMembers:true, showMeYourNameMentions:true, showMeYourNameTyping:true, showMeYourNameOther:true, language:"auto", hiddenFeatures:"",
         hypeSquad:false, customIdle:false, customIdleMinutes:10, pauseInvites:false, fastDeleteChannels:false, fastDeleteChannelsConfirm:true, fastDeleteChannelsMenu:true, mutualGroupDMs:false, platformSpoof:false, platformSpoofDevice:"desktop" };
     // The settings every feature starts from, for Reset to defaults on the Backup page.
     let DEFAULT_SETTINGS = null;
@@ -128,7 +129,7 @@
             accountSwitcher: false, accountSwitcherYouBar: true, accountSwitcherShare: false, accountSwitcherNotify: true, appIcons: false, nitroThemes: false, customThemes: false, customThemesBackground: true, materialYou: false, materialYouColor: "wallpaper", materialYouTint: "balanced",
             iconPacks: false, iconPacksTheme: true,
             messageHighlight: false, messageHighlightThickness: 2, messageHighlightBrightness: 50, messageHighlightPingColor: "default", serverInfo: false, serverInfoFriends: true, serverEdit: false,
-            fixEmbeds: false, fixEmbedsSites: "", fixEmbedsOptions: "", tenorGifs: false, tenorGifsSource: "both", hideBlocked: false, hideBlockedBlocked: true, hideBlockedIgnored: true, hideBlockedReplies: false, hideBlockedCloseDms: false, bulkDelete: false, bulkDeleteConfirm: true, bulkDeleteIncludeCached: true, experiments: false, noHandsfree: false, voiceOptions: false, voiceOptionsVolume: false, voiceOptionsVolumeLevel: 50, voiceOptionsOutput: "default", voiceOptionsJoinSound: true, voiceOptionsLeaveSound: true, voiceOptionsSoundVolume: 100, voiceOptionsExit: false, voiceOptionsExitSound: "", cleanChannels: false, cleanChannelsEmoji: true, cleanChannelsSymbols: true, cleanChannelsFonts: true, cleanChannelsSpaces: false, anonFiles: false, staffTag: false, staffTagOwner: true, staffTagAdmin: true, staffTagManager: true, staffTagMod: true, staffTagCrown: true, removedAlerts: false, removedAlertsFriends: true, removedAlertsServers: true, removedAlertsClosed: true, removedAlertsPush: false, fullImages: false, fullImagesChat: true, fullImagesViewer: true, fullImagesGifs: false, fullImagesAvatars: true, alwaysTrust: false, alwaysTrustLinks: true, alwaysTrustFiles: true, noConfirmPin: false, clickableMentions: false, expandBar: false, expandBarSending: true, expandBarChats: true, silentLeave: false, silentEdit: false, silentEditNotice: true, silentDelete: false, localEdit: false, localEditMark: true, guildLurk: false, guildLurkIds: "", quietReplies: false, viewRaw: false, viewRawMessages: true, viewRawChannels: true, viewRawServers: true, viewRawPeople: true, viewRawRoles: true, viewRawHideContact: true, viewRawWrap: true, timeoutDuration: false, dndBanners: false, voiceDownload: false, cloneExpressions: false, listenAlong: false, listenAlongOffset: 0, backgroundMedia: false, backgroundMediaAudio: true, backgroundMediaVideo: true, backgroundMediaSkip: 10, landscapeFull: false, quietRepliesGuilds: true, quietRepliesGroups: true, quietRepliesMentioned: false, compressUploads: false, compressUploadsPhotos: true, compressUploadsVideos: true, compressUploadsAudio: true, hideAnything: false, hideAnythingSpots: "", fakeDeafen: false, fakeDeafenMuteMic: true, showPerms: false, showPermsInvert: false, showPermsOnlyAdmin: false, showPermsAdminAll: true, showPermsDot: true, showPermsCount: true, showPermsOnlyKey: false, markdownBar: false, showMeYourName: false, betterRoleContext: false, customStatusPresets: false, customStatusPresetsList: "[]", textReplace: false, textReplaceRules: "[]", customRpc: false, customRpcList: "[]", quickReplies: false, quickRepliesList: "[]", channelPermissions: false, channelPermissionsVoice: true, channelPermissionsRaw: false, textReplaceCode: true, chatExport: false, chatExportPrefs: "{}", radialStatus: false, radialStatusColors: "{}", radialStatusOffline: true, radialStatusChat: true, radialStatusGap: true, radialStatusThick: false, restartButton: false, restartButtonConfirm: true, showToken: false, showTokenConfirm: true, dmCategories: false, dmCategoriesList: "[]", dmCategoriesChip: false, dmCategoriesHeaders: false, showMeYourNameOrder: "custom,friend,server,display,username", showMeYourNameCustom: "{}", showMeYourNameUseCustom: true, showMeYourNameMode: "all", showMeYourNameUseServer: true, showMeYourNameUseFriend: true, showMeYourNameUseDisplay: true, showMeYourNameUseUsername: true, showMeYourNameMessages: true, showMeYourNameReplies: true, showMeYourNameMembers: true, showMeYourNameMentions: true, showMeYourNameTyping: true, showMeYourNameOther: true, language: "auto", hiddenFeatures: "",
+            fixEmbeds: false, fixEmbedsSites: "", fixEmbedsOptions: "", tenorGifs: false, tenorGifsSource: "both", hideBlocked: false, hideBlockedBlocked: true, hideBlockedIgnored: true, hideBlockedReplies: false, hideBlockedCloseDms: false, bulkDelete: false, bulkDeleteConfirm: true, bulkDeleteIncludeCached: true, experiments: false, noHandsfree: false, voiceOptions: false, voiceOptionsVolume: false, voiceOptionsVolumeLevel: 50, voiceOptionsOutput: "default", voiceOptionsJoinSound: true, voiceOptionsLeaveSound: true, voiceOptionsSoundVolume: 100, voiceOptionsExit: false, voiceOptionsExitSound: "", cleanChannels: false, cleanChannelsEmoji: true, cleanChannelsSymbols: true, cleanChannelsFonts: true, cleanChannelsSpaces: false, anonFiles: false, staffTag: false, staffTagOwner: true, staffTagAdmin: true, staffTagManager: true, staffTagMod: true, staffTagCrown: true, removedAlerts: false, removedAlertsFriends: true, removedAlertsServers: true, removedAlertsClosed: true, removedAlertsPush: false, fullImages: false, fullImagesChat: true, fullImagesViewer: true, fullImagesGifs: false, fullImagesAvatars: true, alwaysTrust: false, alwaysTrustLinks: true, alwaysTrustFiles: true, noConfirmPin: false, clickableMentions: false, expandBar: false, expandBarSending: true, expandBarChats: true, silentLeave: false, silentEdit: false, silentEditNotice: true, silentDelete: false, localEdit: false, localEditMark: true, guildLurk: false, guildLurkIds: "", quietReplies: false, viewRaw: false, viewRawMessages: true, viewRawChannels: true, viewRawServers: true, viewRawPeople: true, viewRawRoles: true, viewRawHideContact: true, viewRawWrap: true, timeoutDuration: false, dndBanners: false, voiceDownload: false, cloneExpressions: false, listenAlong: false, listenAlongOffset: 0, backgroundMedia: false, backgroundMediaAudio: true, backgroundMediaVideo: true, backgroundMediaSkip: 10, landscapeFull: false, quietRepliesGuilds: true, quietRepliesGroups: true, quietRepliesMentioned: false, compressUploads: false, compressUploadsPhotos: true, compressUploadsVideos: true, compressUploadsAudio: true, hideAnything: false, hideAnythingSpots: "", fakeDeafen: false, fakeDeafenMuteMic: true, showPerms: false, showPermsInvert: false, showPermsOnlyAdmin: false, showPermsAdminAll: true, showPermsDot: true, showPermsCount: true, showPermsOnlyKey: false, markdownBar: false, showMeYourName: false, betterRoleContext: false, customStatusPresets: false, customStatusPresetsList: "[]", textReplace: false, textReplaceRules: "[]", customRpc: false, customRpcList: "[]", quickReplies: false, quickRepliesList: "[]", channelPermissions: false, channelPermissionsVoice: true, channelPermissionsRaw: false, quoteSelection: false, quoteSelectionAction: "ask", quoteSelectionKeepReply: true, quoteSelectionAddQuote: true, quoteSelectionAuthor: false, quoteSelectionStyle: "lines", textReplaceCode: true, chatExport: false, chatExportPrefs: "{}", radialStatus: false, radialStatusColors: "{}", radialStatusOffline: true, radialStatusChat: true, radialStatusGap: true, radialStatusThick: false, restartButton: false, restartButtonConfirm: true, showToken: false, showTokenConfirm: true, dmCategories: false, dmCategoriesList: "[]", dmCategoriesChip: false, dmCategoriesHeaders: false, showMeYourNameOrder: "custom,friend,server,display,username", showMeYourNameCustom: "{}", showMeYourNameUseCustom: true, showMeYourNameMode: "all", showMeYourNameUseServer: true, showMeYourNameUseFriend: true, showMeYourNameUseDisplay: true, showMeYourNameUseUsername: true, showMeYourNameMessages: true, showMeYourNameReplies: true, showMeYourNameMembers: true, showMeYourNameMentions: true, showMeYourNameTyping: true, showMeYourNameOther: true, language: "auto", hiddenFeatures: "",
             hypeSquad: false, customIdle: false, customIdleMinutes: 10, pauseInvites: false, fastDeleteChannels: false, fastDeleteChannelsConfirm: true, fastDeleteChannelsMenu: true, mutualGroupDMs: false, platformSpoof: false, platformSpoofDevice: "desktop"
         }));
     }
@@ -204,6 +205,7 @@
     const TRANSLATE_ASKS = ["both", "bar", "menu"];
     // Where the GIF picker's GIFs come from with Bring back Tenor GIFs on: Tenor first with Discord's own mixed in, or only Tenor.
     const TENOR_SOURCES = ["both", "tenor"];
+    const QS_ACTIONS = ["ask", "quote", "reply"], QS_STYLES = ["lines", "block"];
     // Where Use your phone's font / emojis get their look: the phone's own, or a font file you imported.
     const FONT_SOURCES = ["phone", "file"];
     // Left bar thickness multiplier (1x = 2dp default, 2x = 4dp, 3x = 6dp, 4x = 8dp) and highlight color presets (#60).
@@ -463,7 +465,7 @@
         if (key === "readAllMode" && !READ_ALL_MODES.includes(value) || key === "gestureOwn" && !GESTURE_OWN_MODES.includes(value) ||
             key === "translateTarget" && !TRANSLATE_TARGETS.includes(value) || key === "translateLanguage" && !TRANSLATE_LANGUAGES.includes(value) || key === "translateMode" && !TRANSLATE_MODES.includes(value) || key === "translateAsk" && !TRANSLATE_ASKS.includes(value) || key === "tenorGifsSource" && !TENOR_SOURCES.includes(value) || key === "voiceOptionsOutput" && !VOICE_OUTPUTS.includes(value) || key === "voiceOptionsExitSound" && !(value === "" || typeof value === "string" && VOICE_SOUND_ID.test(value)) ||
             (key === "systemFontSource" || key === "systemEmojiSource") && !FONT_SOURCES.includes(value) ||
-            key === "messageHighlightThickness" && !HIGHLIGHT_THICKNESSES.includes(value) || key === "language" && !isLanguage(value)) return undefined;
+            key === "messageHighlightThickness" && !HIGHLIGHT_THICKNESSES.includes(value) || key === "quoteSelectionAction" && !QS_ACTIONS.includes(value) || key === "quoteSelectionStyle" && !QS_STYLES.includes(value) || key === "language" && !isLanguage(value)) return undefined;
         if (key === "messageHighlightPingColor" || key === "noDeleteColor") return isHighlightColor(value) ? normalizeHighlightColor(value) : undefined;
         if (key === "messageHighlightBrightness" || key === "noDeleteBrightness") return brightness(value);
         if (key === "noDeleteLimit") return deleteLimit(value);
@@ -579,6 +581,11 @@
             const level = brightness(value);
             if (settings[key] === level && status.storage !== "loading" && status.storage !== "waiting") return true;
             settings[key] = level; dirty.add(key); save(); notify(key); return true;
+        }
+        if (key === "quoteSelectionAction" || key === "quoteSelectionStyle") {
+            if (!(key === "quoteSelectionAction" ? QS_ACTIONS : QS_STYLES).includes(value)) return false;
+            if (settings[key] === value && status.storage !== "loading" && status.storage !== "waiting") return true;
+            settings[key] = value; dirty.add(key); save(); notify(key); return true;
         }
         if (key === "tenorGifsSource") {
             if (!TENOR_SOURCES.includes(value)) return false;
@@ -1211,7 +1218,7 @@
     const featureFor = key => {
         const cached = featureTable[key];
         if (cached !== undefined) return cached;
-        return featureTable[key] = key === "reviewWarning" ? "reviewDB" : key === "emojis" || key === "stickers" || key === "hyperlinks" ? "freeNitro" : /^noDelete[A-Z]/.test(key) ? "noDelete" : /^pi[A-Z]/.test(key) ? "platformIndicators" : key === "pastelAll" || key === "pastelContent" ? "pastelize" : key === "readAllMode" ? "readAll" : /^compressUploads[A-Z]/.test(key) ? "compressUploads" : /^quests[A-Z]/.test(key) ? "quests" : /^badges[A-Z]/.test(key) ? "badges" : /^gesture[A-Z]/.test(key) ? "gestures" : /^translate[A-Z]/.test(key) ? "translate" : /^removedAlerts[A-Z]/.test(key) ? "removedAlerts" : /^userNotif[A-Z]/.test(key) ? "userNotif" : /^accountSwitcher[A-Z]/.test(key) ? "accountSwitcher" : /^hiddenChannels[A-Z]/.test(key) ? "hiddenChannels" : /^customThemes[A-Z]/.test(key) ? "customThemes" : /^materialYou[A-Z]/.test(key) ? "materialYou" : /^iconPacks[A-Z]/.test(key) ? "iconPacks" : /^messageHighlight[A-Z]/.test(key) ? "messageHighlight" : /^serverInfo[A-Z]/.test(key) ? "serverInfo" : /^fixEmbeds[A-Z]/.test(key) ? "fixEmbeds" : /^tenorGifs[A-Z]/.test(key) ? "tenorGifs" : /^hideBlocked[A-Z]/.test(key) ? "hideBlocked" : /^bulkDelete[A-Z]/.test(key) ? "bulkDelete" : /^expandBar[A-Z]/.test(key) ? "expandBar" : key === "systemFontSource" ? "systemFont" : key === "systemEmojiSource" ? "systemEmoji" : /^cleanChannels[A-Z]/.test(key) ? "cleanChannels" : /^voiceOptions[A-Z]/.test(key) ? "voiceOptions" : /^anonFiles[A-Z]/.test(key) ? "anonFiles" : /^staffTag[A-Z]/.test(key) ? "staffTag" : /^fullImages[A-Z]/.test(key) ? "fullImages" : /^alwaysTrust[A-Z]/.test(key) ? "alwaysTrust" : /^quietReplies[A-Z]/.test(key) ? "quietReplies" : /^viewRaw[A-Z]/.test(key) ? "viewRaw" : /^hideAnything[A-Z]/.test(key) ? "hideAnything" : /^guildLurk[A-Z]/.test(key) ? "guildLurk" : /^customIdle[A-Z]/.test(key) ? "customIdle" : /^fastDeleteChannels[A-Z]/.test(key) ? "fastDeleteChannels" : /^platformSpoof[A-Z]/.test(key) ? "platformSpoof" : /^silentEdit[A-Z]/.test(key) ? "silentEdit" : /^localEdit[A-Z]/.test(key) ? "localEdit" : /^listenAlong[A-Z]/.test(key) ? "listenAlong" : /^backgroundMedia[A-Z]/.test(key) ? "backgroundMedia" : /^fakeDeafen[A-Z]/.test(key) ? "fakeDeafen" : /^showMeYourName[A-Z]/.test(key) ? "showMeYourName" : /^customStatusPresets[A-Z]/.test(key) ? "customStatusPresets" : /^restartButton[A-Z]/.test(key) ? "restartButton" : /^showToken[A-Z]/.test(key) ? "showToken" : /^dmCategories[A-Z]/.test(key) ? "dmCategories" : /^showPerms[A-Z]/.test(key) ? "showPerms" : /^textReplace[A-Z]/.test(key) ? "textReplace" : /^customRpc[A-Z]/.test(key) ? "customRpc" : /^quickReplies[A-Z]/.test(key) ? "quickReplies" : /^channelPermissions[A-Z]/.test(key) ? "channelPermissions" : /^radialStatus[A-Z]/.test(key) ? "radialStatus" : key;
+        return featureTable[key] = key === "reviewWarning" ? "reviewDB" : key === "emojis" || key === "stickers" || key === "hyperlinks" ? "freeNitro" : /^noDelete[A-Z]/.test(key) ? "noDelete" : /^pi[A-Z]/.test(key) ? "platformIndicators" : key === "pastelAll" || key === "pastelContent" ? "pastelize" : key === "readAllMode" ? "readAll" : /^compressUploads[A-Z]/.test(key) ? "compressUploads" : /^quests[A-Z]/.test(key) ? "quests" : /^badges[A-Z]/.test(key) ? "badges" : /^gesture[A-Z]/.test(key) ? "gestures" : /^translate[A-Z]/.test(key) ? "translate" : /^removedAlerts[A-Z]/.test(key) ? "removedAlerts" : /^userNotif[A-Z]/.test(key) ? "userNotif" : /^accountSwitcher[A-Z]/.test(key) ? "accountSwitcher" : /^hiddenChannels[A-Z]/.test(key) ? "hiddenChannels" : /^customThemes[A-Z]/.test(key) ? "customThemes" : /^materialYou[A-Z]/.test(key) ? "materialYou" : /^iconPacks[A-Z]/.test(key) ? "iconPacks" : /^messageHighlight[A-Z]/.test(key) ? "messageHighlight" : /^serverInfo[A-Z]/.test(key) ? "serverInfo" : /^fixEmbeds[A-Z]/.test(key) ? "fixEmbeds" : /^tenorGifs[A-Z]/.test(key) ? "tenorGifs" : /^hideBlocked[A-Z]/.test(key) ? "hideBlocked" : /^bulkDelete[A-Z]/.test(key) ? "bulkDelete" : /^expandBar[A-Z]/.test(key) ? "expandBar" : key === "systemFontSource" ? "systemFont" : key === "systemEmojiSource" ? "systemEmoji" : /^cleanChannels[A-Z]/.test(key) ? "cleanChannels" : /^voiceOptions[A-Z]/.test(key) ? "voiceOptions" : /^anonFiles[A-Z]/.test(key) ? "anonFiles" : /^staffTag[A-Z]/.test(key) ? "staffTag" : /^fullImages[A-Z]/.test(key) ? "fullImages" : /^alwaysTrust[A-Z]/.test(key) ? "alwaysTrust" : /^quietReplies[A-Z]/.test(key) ? "quietReplies" : /^viewRaw[A-Z]/.test(key) ? "viewRaw" : /^hideAnything[A-Z]/.test(key) ? "hideAnything" : /^guildLurk[A-Z]/.test(key) ? "guildLurk" : /^customIdle[A-Z]/.test(key) ? "customIdle" : /^fastDeleteChannels[A-Z]/.test(key) ? "fastDeleteChannels" : /^platformSpoof[A-Z]/.test(key) ? "platformSpoof" : /^silentEdit[A-Z]/.test(key) ? "silentEdit" : /^localEdit[A-Z]/.test(key) ? "localEdit" : /^listenAlong[A-Z]/.test(key) ? "listenAlong" : /^backgroundMedia[A-Z]/.test(key) ? "backgroundMedia" : /^fakeDeafen[A-Z]/.test(key) ? "fakeDeafen" : /^showMeYourName[A-Z]/.test(key) ? "showMeYourName" : /^customStatusPresets[A-Z]/.test(key) ? "customStatusPresets" : /^restartButton[A-Z]/.test(key) ? "restartButton" : /^showToken[A-Z]/.test(key) ? "showToken" : /^dmCategories[A-Z]/.test(key) ? "dmCategories" : /^showPerms[A-Z]/.test(key) ? "showPerms" : /^textReplace[A-Z]/.test(key) ? "textReplace" : /^customRpc[A-Z]/.test(key) ? "customRpc" : /^quickReplies[A-Z]/.test(key) ? "quickReplies" : /^channelPermissions[A-Z]/.test(key) ? "channelPermissions" : /^quoteSelection[A-Z]/.test(key) ? "quoteSelection" : /^radialStatus[A-Z]/.test(key) ? "radialStatus" : key;
     };
     // Section titles are read whenever Discord draws the list, so they follow the language too. "Venus" is a name.
     function section(label, keys) {
@@ -1247,7 +1254,7 @@
         youBarSettings:[7368, "SettingsIcon"], quests:[13929, "QuestsIcon"],
         badges:[9211, "TrophyIcon"], userNotif:[9045, "BellIcon"], accountSwitcher:[8489, "GroupIcon"], appIcons:[8506, "AppsIcon"],
         compressUploads:[11636, "FileUpIcon"], customThemes:[16412, "EyeDropperIcon"], iconPacks:[11449, "ImageSparkleIcon"], messageHighlight:[17627, "PaintbrushThinIcon"], serverInfo:[5145, "CircleInformationIcon"], serverEdit:[10023, "PencilIcon"], fixEmbeds:[13836, "EmbedIcon"], tenorGifs:[10051, "GifIcon"], nitroThemes:[11733, "SparklesIcon"], materialYou:[16320, "PaintPaletteIcon"], hideBlocked:[11619, "ChatShieldIcon"], bulkDelete:[7144, "CircleCheckIcon"], experiments:[16650, "BeakerIcon"], cleanChannels:[12158, "MagicWandIcon"], noHandsfree:[13214, "HeadphonesIcon"], voiceOptions:[8501, "VoiceNormalIcon"], staffTag:[10563, "CrownIcon"], removedAlerts:[5135, "UserMinusIcon"], hideAnything:[10561, "XLargeIcon"], fullImages:[12328, "ImagesIcon"], alwaysTrust:[10733, "ShieldIcon"], noConfirmPin:[10641, "PinIcon"], clickableMentions:[8490, "AtIcon"], expandBar:[16089, "FullscreenEnterIcon"], quietReplies:[10654, "BellSlashIcon"], viewRaw:[12003, "FileIcon"], timeoutDuration:[5150, "ClockIcon"], dndBanners:[13603, "BellZIcon"], voiceDownload:[5143, "DownloadIcon"], cloneExpressions:[11657, "ImagePlusIcon"], listenAlong:[13214, "HeadphonesIcon"], backgroundMedia:[8674, "PlayIcon"], landscapeFull:[16089, "FullscreenEnterIcon"], silentLeave:[11384, "DoorExitIcon"], guildLurk:[6929, "EyeIcon"], silentEdit:[13745, "PencilSparkleIcon"], silentDelete:[5148, "TrashIcon"], localEdit:[10023, "PencilIcon"],
-        hypeSquad:[18747, "HomeIcon"], customIdle:[14205, "UserClockIcon"], pauseInvites:[8676, "PauseIcon"], fastDeleteChannels:[18679, "ChannelListIcon"], mutualGroupDMs:[8489, "GroupIcon"], showPerms:[10733, "ShieldIcon"], markdownBar:[8480, "TextIcon"], showMeYourName:[8640, "UserIcon"], betterRoleContext:[8895, "ShieldUserIcon"], customStatusPresets:[9252, "ReactionIcon"], textReplace:[18573, "ArrowsLeftRightIcon"], customRpc:[9514, "GameControllerIcon"], quickReplies:[5141, "CopyIcon"], channelPermissions:[10733, "ShieldIcon"], radialStatus:[7144, "CircleCheckIcon"], chatExport:[12367, "SaveIcon"], platformSpoof:[5133, "UserPlatformIcon"], restartButton:[11632, "RetryIcon"], showToken:[8495, "LockIcon"], dmCategories:[9365, "TagIcon"]};
+        hypeSquad:[18747, "HomeIcon"], customIdle:[14205, "UserClockIcon"], pauseInvites:[8676, "PauseIcon"], fastDeleteChannels:[18679, "ChannelListIcon"], mutualGroupDMs:[8489, "GroupIcon"], showPerms:[10733, "ShieldIcon"], markdownBar:[8480, "TextIcon"], showMeYourName:[8640, "UserIcon"], betterRoleContext:[8895, "ShieldUserIcon"], customStatusPresets:[9252, "ReactionIcon"], textReplace:[18573, "ArrowsLeftRightIcon"], customRpc:[9514, "GameControllerIcon"], quickReplies:[5141, "CopyIcon"], channelPermissions:[10733, "ShieldIcon"], quoteSelection:[5141, "CopyIcon"], radialStatus:[7144, "CircleCheckIcon"], chatExport:[12367, "SaveIcon"], platformSpoof:[5133, "UserPlatformIcon"], restartButton:[11632, "RetryIcon"], showToken:[8495, "LockIcon"], dmCategories:[9365, "TagIcon"]};
     const venusIcons = new Map();
     function venusIcon(id, name, fallback) {
         const slot = id + ":" + name;
@@ -1311,6 +1318,7 @@
         customRpc:["Custom RPC", "RPC", "Rich presence", "Activity", "Playing", "Watching", "Listening", "Game", "Status"],
         quickReplies:["Quick replies", "Replies", "Tags", "Message tags", "Templates", "Shortcuts", "Canned", "Snippets", "Saved messages", "ردود", "رد سريع"],
         channelPermissions:["Channel permissions", "Permissions", "Perms", "Overwrites", "Channel", "Who can see", "Who can send", "Roles", "Voice", "Stage", "Access", "صلاحيات"],
+        quoteSelection:["Quote selection", "Quote", "Reply", "Selection", "Select text", "Reply to part", "Snippet", "اقتباس", "رد"],
         textReplace:["Text replace", "Replace", "Find and replace", "Words", "Autocorrect", "Regex", "Links", "Swap"],
         customStatusPresets:["Custom status presets", "Status", "Custom status", "Presets", "Emoji status", "Saved statuses"],
         restartButton:["Restart button", "Restart", "Reload", "Reopen", "Close app", "Refresh"],
@@ -1834,6 +1842,7 @@
         withOptions("people", "customRpc", "VENUS_CUSTOMRPC", "Custom RPC", "Show your own activity on your profile, and run several at the same time.", "Custom RPC", CustomRpcSettings);
         withOptions("sending", "quickReplies", "VENUS_QUICKREPLIES", "Quick replies", "Save messages under short triggers like /hi, and type the trigger to use them.", "Quick replies", QuickRepliesSettings);
         withOptions("people", "channelPermissions", "VENUS_CHANNELPERMISSIONS", "Channel permissions", "Hold a channel to see who can view it, send in it and, in voice channels, connect and speak.", "Channel permissions", ChannelPermissionsSettings);
+        withOptions("sending", "quoteSelection", "VENUS_QUOTESELECTION", "Quote selection", "Hold a message, select part of its text, and quote it or reply with it.", "Quote selection", QuoteSelectionSettings);
         withOptions("messages", "textReplace", "VENUS_TEXTREPLACE", "Text replace", "Swap words or links for others automatically, in messages you send and in messages you read.", "Text replace", TextReplaceSettings);
         withOptions("people", "customStatusPresets", "VENUS_STATUSPRESETS", "Custom status presets", "Save custom statuses as presets and set one with a single tap.", "Custom status presets", CustomStatusPresetsSettings);
         withOptions("people", "dmCategories", "VENUS_DMCATEGORIES", "DM categories", "Sort your DMs into your own categories: hold a chat and tap Set Category.", "DM categories", DmCategoriesSettings);
@@ -22939,6 +22948,156 @@
                 switchRow(Switch, "channelPermissionsRaw", "Technical details", "Show each permission's name and the numbers of the channel's rule.")) : null,
             footnote("note", "It only reads what Discord already has on your phone, so nothing is sent. Roles and people you can't see in a server may be missing.")]);
     }
+    // Quote selection: Discord draws a message's text itself, so a selection inside the chat can't be read. Instead, a message's
+    // hold menu gets "Quote selection", which opens a sheet with the message's text. Select the part you want there, then:
+    //  - quote it in the message box ("> line" for each line, or one ">>>" block), so you can write under it, or
+    //  - reply with it: Discord's own reply to that message, with the quote already in the box.
+    // The box is reached the way Quick replies does (ChatInputNativeComponent 12337 tells what is typed, useChatInputRefs 12848
+    // can edit it); replying uses the same replyToMessage (11198) as swiping.
+    const QS_MAX = 1500, QS_SHEET = "VenusQuoteSelection";
+    const qs = {text:"", start:0};
+    function qsTrack(event) {
+        const e = event && event.nativeEvent;
+        if (!e || typeof e.text !== "string") return;
+        qs.text = e.text; qs.start = typeof e.start === "number" ? e.start : e.text.length;
+    }
+    function quoteSelectionProps(props) {
+        if (!props || !enabled("quoteSelection")) return props;
+        return Object.assign({}, props, {onSelectionOrTextChange:mdBarWrap(props.onSelectionOrTextChange, qsTrack, "quoteSelection")});
+    }
+    // The selected text as a quote, or "" when nothing is selected. Blank edges and runs of empty lines go; each line starts with
+    // "> " (an empty one with ">"), or, as a block, ">>> " once at the top.
+    function qsFormat(selected, author) {
+        let text = String(selected == null ? "" : selected).replace(/\r\n?/g, "\n").replace(/[ \t ]+$/gm, "").replace(/^\n+|\n+$/g, "").replace(/\n{3,}/g, "\n\n");
+        text = text.replace(/^[ \t]+(?=\S)/, "");
+        if (!text.trim()) return "";
+        if (text.length > QS_MAX) text = text.slice(0, QS_MAX).replace(/\s+$/, "") + "…";
+        const name = author ? String(author).replace(/[\r\n]+/g, " ").replace(/([\\*_`~|>])/g, "\\$1").trim() : "";
+        const lines = text.split("\n"), block = settings.quoteSelectionStyle === "block" && lines.length > 1;
+        const head = name ? "> **" + name + "**\n" : "";
+        return head + (block ? ">>> " + text : lines.map(line => line ? "> " + line : ">").join("\n"));
+    }
+    // Puts the quote at the start of the message box with a new line after it, and the cursor under it. Without the box (it isn't
+    // reachable), the quote is copied instead, so it is never lost.
+    function qsInsert(quote) {
+        const ui = reviewUI(), api = mdBar.api;
+        if (!quote) return false;
+        if (!api || typeof api.replaceRange !== "function") {
+            roleCopy(quote, "Quote copied. Paste it in the message box.");
+            return false;
+        }
+        const text = quote + "\n";
+        try {
+            api.replaceRange({location:0, length:0, text});
+            later(() => {
+                try { if (typeof api.focus === "function") api.focus(); } catch (_) {}
+                try { if (typeof api.setSelectedRange === "function") api.setSelectedRange(text.length, 0); } catch (_) {}
+            }, 220);
+        } catch (_) { roleCopy(quote, "Quote copied. Paste it in the message box."); return false; }
+        return true;
+    }
+    function qsSheetRow(orig, self, args) {
+        const tree = orig.apply(self, args), props = args[0], message = props && props.message;
+        if (!enabled("quoteSelection") || !React || !tree || !message || !message.id) return tree;
+        if (message.type !== 0 && message.type !== 19 || typeof message.content !== "string" || !message.content.trim()) return tree;
+        const channel = props.channel || null;
+        return sheetAddRow(tree, props, "venus-quote-selection", tr("Quote selection"), venusIcon(5141, "CopyIcon"), () => qsOpen(message, channel, props.chatInputRef));
+    }
+    function qsOpen(message, channel, chatInputRef) {
+        const ui = reviewUI();
+        if (!enabled("quoteSelection") || !React || !RN || typeof ui.showSheet !== "function") return;
+        try { ui.showSheet({key:QS_SHEET, content:el(QuoteSelectionSheet, {message, channel, chatInputRef}), stackingBehavior:"stack"}); } catch (_) {}
+    }
+    const QS_BOX_DARK = {box:{fontSize:16, padding:12, minHeight:140, maxHeight:300, borderRadius:12, color:"#f2f3f5", backgroundColor:"#4e50584d", textAlignVertical:"top"}};
+    function QuoteSelectionSheet(props) {
+        useSettings("quoteSelection");
+        useSettings("quoteSelectionAction");
+        useSettings("quoteSelectionStyle");
+        useSettings("quoteSelectionKeepReply");
+        useSettings("quoteSelectionAddQuote");
+        useSettings("quoteSelectionAuthor");
+        const ui = reviewUI(), Button = inspectedExport(5479, "Button");
+        const [range, setRange] = React.useState({start:0, end:0}), box = React.useRef(null);
+        const s = useThemed("quoteSelectionBox", c => ({box:Object.assign({}, QS_BOX_DARK.box, {color:c.TEXT_DEFAULT || QS_BOX_DARK.box.color, backgroundColor:c.BACKGROUND_MOD_SUBTLE || QS_BOX_DARK.box.backgroundColor})}), QS_BOX_DARK);
+        if (!React || !RN) return null;
+        const message = props.message, full = String(message.content || "");
+        const text = full.length > 4000 ? full.slice(0, 4000) : full;
+        const from = Math.min(range.start, range.end), to = Math.max(range.start, range.end);
+        const picked = text.slice(from, to), has = picked.trim().length > 0;
+        const author = settings.quoteSelectionAuthor ? message.author && (message.author.globalName || message.author.username) || "" : "";
+        const close = () => hideReviewSheet(ui, QS_SHEET);
+        const chosen = () => {
+            const quote = qsFormat(picked, author);
+            if (!quote) { reviewToast(ui, "Select some text first.", venusIcon(6573, "CircleXIcon")); return ""; }
+            return quote;
+        };
+        const quoteOnly = () => {
+            const quote = chosen();
+            if (!quote) return;
+            haptic("IMPACT_LIGHT"); close();
+            later(() => { qsInsert(quote); }, 180);
+        };
+        const replyWith = () => {
+            const quote = chosen();
+            if (!quote) return;
+            haptic("IMPACT_LIGHT"); close();
+            const keep = settings.quoteSelectionKeepReply !== false, add = settings.quoteSelectionAddQuote !== false || !keep;
+            later(() => {
+                let replied = false;
+                if (keep) {
+                    replied = gestureReply(message, props.channel, props.chatInputRef || null);
+                    if (!replied) reviewToast(ui, "Couldn't reply to this message.", venusIcon(6573, "CircleXIcon"));
+                }
+                if (add) later(() => { qsInsert(quote); }, replied ? 250 : 0);
+            }, 180);
+        };
+        const button = (id, label, onPress, variant) => Button ? el(Button, {key:id, text:tr(label), variant, size:"lg", grow:true, disabled:!has, onPress}) : null;
+        const action = settings.quoteSelectionAction;
+        const buttons = [
+            action !== "reply" ? button("quote", "Quote in message box", quoteOnly, action === "quote" ? "primary" : "secondary") : null,
+            action !== "quote" ? button("reply", "Reply with selection", replyWith, "primary") : null];
+        const header = ui.Header ? el(ui.Header, {title:tr("Quote selection"), trailing:ui.Close ? el(ui.Close, {onPress:close}) : undefined}) : null;
+        const input = el(RN.TextInput, {key:"text", ref:box, value:text, multiline:true, onChangeText:() => {}, showSoftInputOnFocus:false, autoCorrect:false, spellCheck:false,
+            onSelectionChange:event => { const sel = event && event.nativeEvent && event.nativeEvent.selection; if (sel) setRange({start:sel.start, end:sel.end}); },
+            accessibilityLabel:tr("Message"), style:s.box});
+        const selectAll = () => { haptic("SELECTION"); try { if (box.current && typeof box.current.focus === "function") box.current.focus(); if (box.current && typeof box.current.setSelection === "function") box.current.setSelection(0, text.length); } catch (_) {} };
+        const Row = ui.TableRow, Group = ui.TableRowGroup || RN.View;
+        const preview = has ? qsFormat(picked, author) : "";
+        const body = [input,
+            Row ? el(Group, {key:"all"}, el(Row, {key:"allRow", label:tr("Select all"), icon:rowIcon(5141, "CopyIcon"), onPress:selectAll})) : null,
+            footnote("how", "Hold and drag in the box to select the part you want."),
+            preview ? el(RN.View, {key:"preview", style:{gap:6}}, groupTitle("previewTitle", tr("Preview")), el(RN.Text, {style:{color:s.box.color, fontSize:14, paddingHorizontal:16}}, qsShort(preview, 300))) : null,
+            el(RN.View, {key:"buttons", style:{gap:10, paddingTop:4}}, buttons)];
+        return serverEditScroll(ui, header, el(RN.View, {style:{paddingHorizontal:12, paddingBottom:24, gap:14}}, body.filter(Boolean)));
+    }
+    function QuoteSelectionSettings() {
+        useSettings("quoteSelection");
+        useSettings("quoteSelectionAction");
+        useSettings("quoteSelectionStyle");
+        const ui = reviewUI();
+        const [sample, setSample] = React.useState("");
+        if (!React || !RN) return null;
+        const on = enabled("quoteSelection"), Switch = ui.TableSwitchRow, Text = inspectedExport(5187, "Text");
+        const result = sample.trim() ? qsFormat(sample, settings.quoteSelectionAuthor ? tr("Name") : "") : "";
+        return settingsBody(ui, [
+            !on ? offCard("status", venusIcon(5141, "CopyIcon"), "quoteSelection") : null,
+            footnote("how", "Hold a message and tap Quote selection, then select the part you want."),
+            radioGroup(ui, "action", "When I choose a part", "quoteSelectionAction", on, [
+                ["ask", "Ask me each time", "Shows both buttons: quote in the message box, or reply with the selection.", rowIcon(5141, "CopyIcon")],
+                ["quote", "Quote in the message box", "Only puts the quote in the box, so you can write under it.", rowIcon(5141, "CopyIcon")],
+                ["reply", "Reply with the selection", "Replies to the message and puts the quote in the box.", rowIcon(5141, "CopyIcon")]]),
+            radioGroup(ui, "style", "Quote style", "quoteSelectionStyle", on, [
+                ["lines", "A > on every line", "Each line of the selection starts with > .", rowIcon(5141, "CopyIcon")],
+                ["block", "One block (>>>)", "A selection with several lines becomes one >>> block.", rowIcon(5141, "CopyIcon")]]),
+            Switch ? el(RN.View, {key:"options", style:{gap:12}},
+                switchRow(Switch, "quoteSelectionKeepReply", "Attach Discord's reply", "When replying with a selection, also reply to the message the usual way."),
+                switchRow(Switch, "quoteSelectionAddQuote", "Add the quote when replying", "When replying with a selection, also put the quote in the message box."),
+                switchRow(Switch, "quoteSelectionAuthor", "Add the author's name", "Writes who said it on the line above the quote.")) : null,
+            el(RN.View, {key:"try", style:{gap:8}}, groupTitle("tryTitle", "Try it"),
+                el(RN.View, {style:{paddingHorizontal:16, gap:8}}, rtrField(ui, "sample", sample, setSample, tr("Type a few lines to test"), 300),
+                    result ? (Text ? el(Text, {variant:"text-md/medium", color:"text-default"}, result) : el(RN.Text, {style:{color:"#dbdee1", fontSize:15}}, result)) : null)),
+            footnote("note", "Text is quoted as written, so mentions and emoji look the way they do when you send them. A quote is cut after 1500 characters.")]);
+    }
     // Radial status (an idea from the RadialStatus theme by DiscordStyles): the status dot on an avatar becomes a colored ring around it.
     // Discord's Avatar (15194) takes status, streaming, isMobileOnline and size ("small", "normal", ...). The hook draws the avatar without
     // its dot and without the notch the dot cuts out, shrinks it a little, and draws the ring in the room that leaves. The component keeps
@@ -24128,7 +24287,7 @@
             onBeginFocus:mdBarWrap(props.onBeginFocus, mdBarFocus, "begin"),
             onEndBlur:mdBarWrap(props.onEndBlur, mdBarBlur, "end")});
     }
-    function chatInputProps(props) { return quickRepliesProps(markdownBarProps(clickableMentionsProps(props))); }
+    function chatInputProps(props) { return quoteSelectionProps(quickRepliesProps(markdownBarProps(clickableMentionsProps(props)))); }
     // The chat input's ref (replaceRange and friends) is made by Discord's useChatInputRefs hook (12848) and handed on inside
     // ChatInput, so it's taken from that hook's result.
     function markdownBarRefs(orig, self, args) {
@@ -25975,6 +26134,7 @@
                 if (features.noDelete) exports = hookComponent(exports, noDeleteSheet);
                 if (features.localEdit) exports = hookComponent(exports, localEditSheet);
                 if (features.viewRaw) exports = hookComponent(exports, viewRawMessageSheet);
+                if (features.quoteSelection) exports = hookComponent(exports, qsSheetRow);
                 return features.bulkDelete ? hookComponent(exports, bulkDeleteSheet) : exports;
             case 9561: return features.splitMessages ? maxLengthModule(exports) : exports;
             case 17538: return (features.youBarSettings || features.accountSwitcher) ? hookComponent(exports, youBarButtons) : exports;
@@ -26151,12 +26311,12 @@
             case 13422: return features.guildLurk ? hookComponent(exports, invitePreviewDetails) : exports;
             case 7290: return features.silentLeave && exports && exports.default ? replaceValue(exports, "default", hookExport(exports.default, "closePrivateChannel", silentLeaveClose)) : exports;
             case 12337: {
-                if ((features.clickableMentions || features.markdownBar || features.quickReplies) && exports && exports.default) exports = replaceValue(exports, "default", propsComponent(exports.default, chatInputProps));
+                if ((features.clickableMentions || features.markdownBar || features.quickReplies || features.quoteSelection) && exports && exports.default) exports = replaceValue(exports, "default", propsComponent(exports.default, chatInputProps));
                 return features.expandBar && exports && typeof exports.default === "function" ? replaceValue(exports, "default", expandBarWrap(exports.default)) : exports;
             }
             case 12338: return features.expandBar ? expandBarHeights(exports) : exports;
             case 12887: return features.expandBar ? hookExport(exports, "default", expandBarHeightHook) : exports;
-            case 12848: return features.markdownBar || features.quickReplies ? hookExport(exports, "default", markdownBarRefs) : exports;
+            case 12848: return features.markdownBar || features.quickReplies || features.quoteSelection ? hookExport(exports, "default", markdownBarRefs) : exports;
             case 12818:
                 if (features.expandBar) exports = hookComponent(exports, expandBarPill);
                 return features.markdownBar ? hookComponent(exports, markdownBarChatInput) : exports;
