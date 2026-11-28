@@ -76,7 +76,7 @@ private val runtimeAssets = rawResourcePatch {
             "{picker:$pickerSelected,voice:$voiceSelected,copyBios:$copyBiosSelected," +
                 "favouriteAnything:$favouriteAnythingSelected,freeNitro:$freeNitroSelected," +
                 listOf("noTyping", "quickDelete", "noDelete", "jumpToTop", "hiddenChannels", "pastelize", "platformIndicators", "reviewDB", "readAll", "quests", "badges", "systemFont",
-                    "systemEmoji", "gestures", "validUser", "youBarSettings", "splitMessages", "translate", "userNotif", "accountSwitcher", "appIcons", "nitroThemes", "customThemes", "materialYou", "iconPacks", "messageHighlight", "serverInfo", "serverEdit", "fixEmbeds", "tenorGifs", "hideBlocked", "bulkDelete", "experiments", "cleanChannels", "noHandsfree", "voiceOptions", "anonFiles", "staffTag", "removedAlerts", "fullImages", "hideAnything", "alwaysTrust", "noConfirmPin", "clickableMentions", "expandBar", "quietReplies", "silentLeave", "guildLurk", "compressUploads", "timeoutDuration", "dndBanners", "landscapeFull", "voiceDownload", "cloneExpressions", "listenAlong", "silentEdit", "silentDelete", "localEdit", "hypeSquad", "customIdle", "mutualGroupDMs", "fastDeleteChannels", "pauseInvites", "platformSpoof", "backgroundMedia", "viewRaw", "fakeDeafen", "showPerms", "markdownBar", "showMeYourName", "betterRoleContext", "customStatusPresets", "textReplace", "customRpc", "radialStatus", "chatExport", "restartButton", "showToken", "dmCategories")
+                    "systemEmoji", "gestures", "validUser", "youBarSettings", "splitMessages", "translate", "userNotif", "accountSwitcher", "appIcons", "nitroThemes", "customThemes", "materialYou", "iconPacks", "messageHighlight", "serverInfo", "serverEdit", "fixEmbeds", "tenorGifs", "hideBlocked", "bulkDelete", "experiments", "cleanChannels", "noHandsfree", "voiceOptions", "anonFiles", "staffTag", "removedAlerts", "fullImages", "hideAnything", "alwaysTrust", "noConfirmPin", "clickableMentions", "expandBar", "quietReplies", "silentLeave", "guildLurk", "compressUploads", "timeoutDuration", "dndBanners", "landscapeFull", "voiceDownload", "cloneExpressions", "listenAlong", "silentEdit", "silentDelete", "localEdit", "hypeSquad", "customIdle", "mutualGroupDMs", "fastDeleteChannels", "pauseInvites", "platformSpoof", "backgroundMedia", "viewRaw", "fakeDeafen", "showPerms", "markdownBar", "showMeYourName", "betterRoleContext", "customStatusPresets", "textReplace", "quickReplies", "channelPermissions", "customRpc", "radialStatus", "chatExport", "restartButton", "showToken", "dmCategories")
                     .joinToString(",") { "$it:${it in additionalSelections}" } + "}"
         )
         asset.writeText(selected)
@@ -380,6 +380,14 @@ val radialStatus = bundledPlugin("radialStatus", "Radial status",
 @Suppress("unused")
 val customRpc = bundledPlugin("customRpc", "Custom RPC",
     "Show your own activity on your profile, and run several at the same time.")
+
+@Suppress("unused")
+val quickReplies = bundledPlugin("quickReplies", "Quick replies",
+    "Save messages under short triggers like /hi, and type the trigger to use them.")
+
+@Suppress("unused")
+val channelPermissions = bundledPlugin("channelPermissions", "Channel permissions",
+    "Hold a channel to see who can view it, send in it and, in voice channels, connect and speak.")
 
 @Suppress("unused")
 val textReplace = bundledPlugin("textReplace", "Text replace",
