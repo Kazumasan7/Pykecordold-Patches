@@ -73,6 +73,7 @@ You can also import `patches-<version>.mpp` from [Releases](https://github.com/V
 | | Custom RPC | Show your own activity on your profile, and run several at the same time. |
 | | Quick replies | Save messages under short triggers like /hi, and type the trigger to use them. |
 | | Channel permissions | Hold a channel to see who can view it, send in it and, in voice channels, connect and speak. |
+| | Quote selection | Hold a message, select part of its text, and quote it or reply with it. |
 | | Text replace | Swap words or links for others automatically, in messages you send and in messages you read. |
 | | Custom status presets | Save custom statuses as presets and set one with a single tap. |
 | | Better role menu | Hold a role on a profile to copy its color or open its icon. |
