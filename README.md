@@ -75,6 +75,8 @@ You can also import `patches-<version>.mpp` from [Releases](https://github.com/V
 | | Channel permissions | Hold a channel to see who can view it, send in it and, in voice channels, connect and speak. |
 | | Quote selection | Hold a message, select part of its text, and quote it or reply with it. |
 | | Request filter | Check friend requests against rules, and decline the ones that break them. |
+| | Auto-translate outgoing | Translate what you send in chosen channels and DMs, with a preview before it goes out. |
+| | Dialect and slang explainer | Hold a message to see what its slang and abbreviations mean, in Arabic and English. |
 | | Text replace | Swap words or links for others automatically, in messages you send and in messages you read. |
 | | Custom status presets | Save custom statuses as presets and set one with a single tap. |
 | | Better role menu | Hold a role on a profile to copy its color or open its icon. |
