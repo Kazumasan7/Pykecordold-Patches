@@ -16,6 +16,8 @@ internal const val MEDIA_SERVICE = "app.venus.media.MediaService"
 private const val MAIN_ACTIVITY = "Lcom/discord/main/MainActivity;"
 private const val REACT_ACTIVITY = "Lcom/discord/react_activities/ReactActivity;"
 private const val AUDIO_PLAYER_MANAGER = "Lcom/discord/chat/presentation/message/view/voicemessages/AudioPlayerManager;"
+private const val VOICE_SPEED = "Lapp/venus/media/VoiceSpeed;"
+private const val AUDIO_PLAYER_VIEW = "Lcom/discord/chat/presentation/message/view/voicemessages/AudioPlayerView;"
 private const val MEDIA_VIEW = "Lcom/discord/chat/presentation/message/view/MediaView;"
 private const val MEDIA_VIEW_LIFECYCLE = "Lcom/discord/chat/presentation/message/view/MediaView\$lifecycleListener\$1;"
 private const val MEDIA_PLAYBACK_PERMISSION = "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
@@ -251,5 +253,33 @@ val keepMediaPlaying = bytecodePatch(
             parameters = listOf()).method
         if (afterSuper(onCreate) != 1) throw PatchException("MainApplication.onCreate no longer starts with super.onCreate()")
         onCreate.addInstructions(1, "invoke-static {p0}, $BACKGROUND_MEDIA->init(Landroid/content/Context;)V")
+    }
+}
+
+/** AudioPlayerView.setState(state, animate): p0 is the view; the extension adds its speed and skip row once and refreshes it. */
+internal fun voiceSpeedAttach(method: MutableMethod) {
+    if (method.returnType != "V" || method.parameterTypes.size != 2) throw PatchException("AudioPlayerView.setState ABI changed")
+    requireLowRegisters(method)
+    requireUnpatched(method, "venus-")
+    method.addInstructions(0, "invoke-static {p0}, $VOICE_SPEED->attach(Landroid/view/View;)V")
+}
+
+@Suppress("unused")
+val voiceMessageSpeed = bytecodePatch(
+    name = "Voice message speed",
+    description = "Change the speed of voice messages and audio (0.5x to 2x, pitch kept) and skip back or forward."
+) {
+    compatibleWith(discord)
+    section(PLUGINS)
+    dependsOn(venusSettings)
+    extendWith("extensions/media.mpe")
+    execute {
+        selectRuntimeFeature("voiceSpeed")
+        voiceSpeedAttach(Fingerprint(definingClass = AUDIO_PLAYER_VIEW, name = "setState", returnType = "V",
+            parameters = listOf("Lcom/discord/chat/presentation/message/view/voicemessages/AudioPlayerViewState;", "Z")).method)
+        val onCreate = Fingerprint(definingClass = "Lcom/discord/MainApplication;", name = "onCreate", returnType = "V",
+            parameters = listOf()).method
+        if (afterSuper(onCreate) < 1) throw PatchException("MainApplication.onCreate no longer starts with super.onCreate()")
+        onCreate.addInstructions(afterSuper(onCreate), "invoke-static {p0}, $VOICE_SPEED->init(Landroid/content/Context;)V")
     }
 }
