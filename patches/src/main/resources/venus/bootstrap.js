@@ -114,7 +114,7 @@
         accountSwitcher:false, accountSwitcherYouBar:true, accountSwitcherShare:false, accountSwitcherNotify:true, appIcons:false, nitroThemes:false, customThemes:false, customThemesBackground:true, materialYou:false, materialYouColor:"wallpaper", materialYouTint:"balanced",
         iconPacks:false, iconPacksTheme:true,
         messageHighlight:false, messageHighlightThickness:2, messageHighlightBrightness:50, messageHighlightPingColor:"default", serverInfo:false, serverInfoFriends:true, serverEdit:false,
-        fixEmbeds:false, fixEmbedsSites:"", fixEmbedsOptions:"", tenorGifs:false, tenorGifsSource:"both", hideBlocked:false, hideBlockedBlocked:true, hideBlockedIgnored:true, hideBlockedReplies:false, hideBlockedCloseDms:false, bulkDelete:false, bulkDeleteConfirm:true, bulkDeleteIncludeCached:true, experiments:false, noHandsfree:false, voiceOptions:false, voiceOptionsVolume:false, voiceOptionsVolumeLevel:50, voiceOptionsOutput:"default", voiceOptionsJoinSound:true, voiceOptionsLeaveSound:true, voiceOptionsSoundVolume:100, voiceOptionsExit:false, voiceOptionsExitSound:"", cleanChannels:false, cleanChannelsEmoji:true, cleanChannelsSymbols:true, cleanChannelsFonts:true, cleanChannelsSpaces:false, anonFiles:false, staffTag:false, staffTagOwner:true, staffTagAdmin:true, staffTagManager:true, staffTagMod:true, staffTagCrown:true, removedAlerts:false, removedAlertsFriends:true, removedAlertsServers:true, removedAlertsClosed:true, removedAlertsPush:false, fullImages:false, fullImagesChat:true, fullImagesViewer:true, fullImagesGifs:false, fullImagesAvatars:true, alwaysTrust:false, alwaysTrustLinks:true, alwaysTrustFiles:true, noConfirmPin:false, clickableMentions:false, expandBar:false, expandBarSending:true, expandBarChats:true, silentLeave:false, silentEdit:false, silentEditNotice:true, silentDelete:false, localEdit:false, localEditMark:true, guildLurk:false, guildLurkIds:"", quietReplies:false, viewRaw:false, viewRawMessages:true, viewRawChannels:true, viewRawServers:true, viewRawPeople:true, viewRawRoles:true, viewRawHideContact:true, viewRawWrap:true, timeoutDuration:false, dndBanners:false, voiceDownload:false, cloneExpressions:false, listenAlong:false, listenAlongOffset:0, backgroundMedia:false, backgroundMediaAudio:true, backgroundMediaVideo:true, backgroundMediaSkip:10, landscapeFull:false, quietRepliesGuilds:true, quietRepliesGroups:true, quietRepliesMentioned:false, compressUploads:false, compressUploadsPhotos:true, compressUploadsVideos:true, compressUploadsAudio:true, hideAnything:false, hideAnythingSpots:"", fakeDeafen:false, fakeDeafenMuteMic:true, showPerms:false, showPermsInvert:false, showPermsOnlyAdmin:false, showPermsAdminAll:true, showPermsDot:true, showPermsCount:true, showPermsOnlyKey:false, markdownBar:false, showMeYourName:false, betterRoleContext:false, customStatusPresets:false, customStatusPresetsList:"[]", textReplace:false, textReplaceRules:"[]", customRpc:false, customRpcList:"[]", quickReplies:false, quickRepliesList:"[]", channelPermissions:false, channelPermissionsVoice:true, channelPermissionsRaw:false, quoteSelection:false, quoteSelectionAction:"ask", quoteSelectionKeepReply:true, quoteSelectionAddQuote:true, quoteSelectionAuthor:false, quoteSelectionStyle:"lines", requestFilter:false, requestFilterAction:"notify", requestFilterDryRun:true, requestFilterNoMutualServers:false, requestFilterMinMutual:0, requestFilterMinAge:0, requestFilterNoMutualFriends:false, requestFilterLog:"[]", autoTranslateOutgoing:false, autoTranslateOutgoingLanguage:"en", autoTranslateOutgoingPreview:true, autoTranslateOutgoingCommands:true, autoTranslateOutgoingProvider:"free", autoTranslateOutgoingKey:"", autoTranslateOutgoingUrl:"", autoTranslateOutgoingRules:"[]", dialectSlang:false, dialectSlangInline:false, dialectSlangLanguage:"both", dialectSlangOnline:false, dialectSlangProvider:"urban", dialectSlangCustom:"[]", textReplaceCode:true, chatExport:false, chatExportPrefs:"{}", radialStatus:false, radialStatusColors:"{}", radialStatusOffline:true, radialStatusChat:true, radialStatusGap:true, radialStatusThick:false, restartButton:false, restartButtonConfirm:true, showToken:false, showTokenConfirm:true, dmCategories:false, dmCategoriesList:"[]", dmCategoriesChip:false, dmCategoriesHeaders:false, showMeYourNameOrder:"custom,friend,server,display,username", showMeYourNameCustom:"{}", showMeYourNameUseCustom:true, showMeYourNameMode:"all", showMeYourNameUseServer:true, showMeYourNameUseFriend:true, showMeYourNameUseDisplay:true, showMeYourNameUseUsername:true, showMeYourNameMessages:true, showMeYourNameReplies:true, showMeYourNameMembers:true, showMeYourNameMentions:true, showMeYourNameTyping:true, showMeYourNameOther:true, language:"auto", hiddenFeatures:"",
+        fixEmbeds:false, fixEmbedsSites:"", fixEmbedsOptions:"", tenorGifs:false, tenorGifsSource:"both", hideBlocked:false, hideBlockedBlocked:true, hideBlockedIgnored:true, hideBlockedReplies:false, hideBlockedCloseDms:false, bulkDelete:false, bulkDeleteConfirm:true, bulkDeleteIncludeCached:true, experiments:false, noHandsfree:false, voiceOptions:false, voiceOptionsVolume:false, voiceOptionsVolumeLevel:50, voiceOptionsOutput:"default", voiceOptionsJoinSound:true, voiceOptionsLeaveSound:true, voiceOptionsSoundVolume:100, voiceOptionsExit:false, voiceOptionsExitSound:"", cleanChannels:false, cleanChannelsEmoji:true, cleanChannelsSymbols:true, cleanChannelsFonts:true, cleanChannelsSpaces:false, anonFiles:false, staffTag:false, staffTagOwner:true, staffTagAdmin:true, staffTagManager:true, staffTagMod:true, staffTagCrown:true, removedAlerts:false, removedAlertsFriends:true, removedAlertsServers:true, removedAlertsClosed:true, removedAlertsPush:false, fullImages:false, fullImagesChat:true, fullImagesViewer:true, fullImagesGifs:false, fullImagesAvatars:true, alwaysTrust:false, alwaysTrustLinks:true, alwaysTrustFiles:true, noConfirmPin:false, clickableMentions:false, expandBar:false, expandBarSending:true, expandBarChats:true, silentLeave:false, silentEdit:false, silentEditNotice:true, silentDelete:false, localEdit:false, localEditMark:true, guildLurk:false, guildLurkIds:"", quietReplies:false, viewRaw:false, viewRawMessages:true, viewRawChannels:true, viewRawServers:true, viewRawPeople:true, viewRawRoles:true, viewRawHideContact:true, viewRawWrap:true, timeoutDuration:false, dndBanners:false, voiceDownload:false, cloneExpressions:false, listenAlong:false, listenAlongOffset:0, backgroundMedia:false, backgroundMediaAudio:true, backgroundMediaVideo:true, backgroundMediaSkip:10, voiceSpeed:false, voiceSpeedDefault:1, voiceSpeedRemember:true, voiceSpeedShowSkip:true, voiceSpeedSkip:10, voiceSpeedOnlyActive:false, voiceSpeedMinLength:0, landscapeFull:false, quietRepliesGuilds:true, quietRepliesGroups:true, quietRepliesMentioned:false, compressUploads:false, compressUploadsPhotos:true, compressUploadsVideos:true, compressUploadsAudio:true, hideAnything:false, hideAnythingSpots:"", fakeDeafen:false, fakeDeafenMuteMic:true, showPerms:false, showPermsInvert:false, showPermsOnlyAdmin:false, showPermsAdminAll:true, showPermsDot:true, showPermsCount:true, showPermsOnlyKey:false, markdownBar:false, showMeYourName:false, betterRoleContext:false, customStatusPresets:false, customStatusPresetsList:"[]", textReplace:false, textReplaceRules:"[]", customRpc:false, customRpcList:"[]", quickReplies:false, quickRepliesList:"[]", channelPermissions:false, channelPermissionsVoice:true, channelPermissionsRaw:false, quoteSelection:false, quoteSelectionAction:"ask", quoteSelectionKeepReply:true, quoteSelectionAddQuote:true, quoteSelectionAuthor:false, quoteSelectionStyle:"lines", requestFilter:false, requestFilterAction:"notify", requestFilterDryRun:true, requestFilterNoMutualServers:false, requestFilterMinMutual:0, requestFilterMinAge:0, requestFilterNoMutualFriends:false, requestFilterLog:"[]", autoTranslateOutgoing:false, autoTranslateOutgoingLanguage:"en", autoTranslateOutgoingPreview:true, autoTranslateOutgoingCommands:true, autoTranslateOutgoingProvider:"free", autoTranslateOutgoingKey:"", autoTranslateOutgoingUrl:"", autoTranslateOutgoingRules:"[]", dialectSlang:false, dialectSlangInline:false, dialectSlangLanguage:"both", dialectSlangOnline:false, dialectSlangProvider:"urban", dialectSlangCustom:"[]", textReplaceCode:true, chatExport:false, chatExportPrefs:"{}", radialStatus:false, radialStatusColors:"{}", radialStatusOffline:true, radialStatusChat:true, radialStatusGap:true, radialStatusThick:false, restartButton:false, restartButtonConfirm:true, showToken:false, showTokenConfirm:true, dmCategories:false, dmCategoriesList:"[]", dmCategoriesChip:false, dmCategoriesHeaders:false, showMeYourNameOrder:"custom,friend,server,display,username", showMeYourNameCustom:"{}", showMeYourNameUseCustom:true, showMeYourNameMode:"all", showMeYourNameUseServer:true, showMeYourNameUseFriend:true, showMeYourNameUseDisplay:true, showMeYourNameUseUsername:true, showMeYourNameMessages:true, showMeYourNameReplies:true, showMeYourNameMembers:true, showMeYourNameMentions:true, showMeYourNameTyping:true, showMeYourNameOther:true, language:"auto", hiddenFeatures:"",
         hypeSquad:false, customIdle:false, customIdleMinutes:10, pauseInvites:false, fastDeleteChannels:false, fastDeleteChannelsConfirm:true, fastDeleteChannelsMenu:true, mutualGroupDMs:false, platformSpoof:false, platformSpoofDevice:"desktop" };
     // The settings every feature starts from, for Reset to defaults on the Backup page.
     let DEFAULT_SETTINGS = null;
@@ -132,7 +132,7 @@
             accountSwitcher: false, accountSwitcherYouBar: true, accountSwitcherShare: false, accountSwitcherNotify: true, appIcons: false, nitroThemes: false, customThemes: false, customThemesBackground: true, materialYou: false, materialYouColor: "wallpaper", materialYouTint: "balanced",
             iconPacks: false, iconPacksTheme: true,
             messageHighlight: false, messageHighlightThickness: 2, messageHighlightBrightness: 50, messageHighlightPingColor: "default", serverInfo: false, serverInfoFriends: true, serverEdit: false,
-            fixEmbeds: false, fixEmbedsSites: "", fixEmbedsOptions: "", tenorGifs: false, tenorGifsSource: "both", hideBlocked: false, hideBlockedBlocked: true, hideBlockedIgnored: true, hideBlockedReplies: false, hideBlockedCloseDms: false, bulkDelete: false, bulkDeleteConfirm: true, bulkDeleteIncludeCached: true, experiments: false, noHandsfree: false, voiceOptions: false, voiceOptionsVolume: false, voiceOptionsVolumeLevel: 50, voiceOptionsOutput: "default", voiceOptionsJoinSound: true, voiceOptionsLeaveSound: true, voiceOptionsSoundVolume: 100, voiceOptionsExit: false, voiceOptionsExitSound: "", cleanChannels: false, cleanChannelsEmoji: true, cleanChannelsSymbols: true, cleanChannelsFonts: true, cleanChannelsSpaces: false, anonFiles: false, staffTag: false, staffTagOwner: true, staffTagAdmin: true, staffTagManager: true, staffTagMod: true, staffTagCrown: true, removedAlerts: false, removedAlertsFriends: true, removedAlertsServers: true, removedAlertsClosed: true, removedAlertsPush: false, fullImages: false, fullImagesChat: true, fullImagesViewer: true, fullImagesGifs: false, fullImagesAvatars: true, alwaysTrust: false, alwaysTrustLinks: true, alwaysTrustFiles: true, noConfirmPin: false, clickableMentions: false, expandBar: false, expandBarSending: true, expandBarChats: true, silentLeave: false, silentEdit: false, silentEditNotice: true, silentDelete: false, localEdit: false, localEditMark: true, guildLurk: false, guildLurkIds: "", quietReplies: false, viewRaw: false, viewRawMessages: true, viewRawChannels: true, viewRawServers: true, viewRawPeople: true, viewRawRoles: true, viewRawHideContact: true, viewRawWrap: true, timeoutDuration: false, dndBanners: false, voiceDownload: false, cloneExpressions: false, listenAlong: false, listenAlongOffset: 0, backgroundMedia: false, backgroundMediaAudio: true, backgroundMediaVideo: true, backgroundMediaSkip: 10, landscapeFull: false, quietRepliesGuilds: true, quietRepliesGroups: true, quietRepliesMentioned: false, compressUploads: false, compressUploadsPhotos: true, compressUploadsVideos: true, compressUploadsAudio: true, hideAnything: false, hideAnythingSpots: "", fakeDeafen: false, fakeDeafenMuteMic: true, showPerms: false, showPermsInvert: false, showPermsOnlyAdmin: false, showPermsAdminAll: true, showPermsDot: true, showPermsCount: true, showPermsOnlyKey: false, markdownBar: false, showMeYourName: false, betterRoleContext: false, customStatusPresets: false, customStatusPresetsList: "[]", textReplace: false, textReplaceRules: "[]", customRpc: false, customRpcList: "[]", quickReplies: false, quickRepliesList: "[]", channelPermissions: false, channelPermissionsVoice: true, channelPermissionsRaw: false, quoteSelection: false, quoteSelectionAction: "ask", quoteSelectionKeepReply: true, quoteSelectionAddQuote: true, quoteSelectionAuthor: false, quoteSelectionStyle: "lines", requestFilter: false, requestFilterAction: "notify", requestFilterDryRun: true, requestFilterNoMutualServers: false, requestFilterMinMutual: 0, requestFilterMinAge: 0, requestFilterNoMutualFriends: false, requestFilterLog: "[]", autoTranslateOutgoing: false, autoTranslateOutgoingLanguage: "en", autoTranslateOutgoingPreview: true, autoTranslateOutgoingCommands: true, autoTranslateOutgoingProvider: "free", autoTranslateOutgoingKey: "", autoTranslateOutgoingUrl: "", autoTranslateOutgoingRules: "[]", dialectSlang: false, dialectSlangInline: false, dialectSlangLanguage: "both", dialectSlangOnline: false, dialectSlangProvider: "urban", dialectSlangCustom: "[]", textReplaceCode: true, chatExport: false, chatExportPrefs: "{}", radialStatus: false, radialStatusColors: "{}", radialStatusOffline: true, radialStatusChat: true, radialStatusGap: true, radialStatusThick: false, restartButton: false, restartButtonConfirm: true, showToken: false, showTokenConfirm: true, dmCategories: false, dmCategoriesList: "[]", dmCategoriesChip: false, dmCategoriesHeaders: false, showMeYourNameOrder: "custom,friend,server,display,username", showMeYourNameCustom: "{}", showMeYourNameUseCustom: true, showMeYourNameMode: "all", showMeYourNameUseServer: true, showMeYourNameUseFriend: true, showMeYourNameUseDisplay: true, showMeYourNameUseUsername: true, showMeYourNameMessages: true, showMeYourNameReplies: true, showMeYourNameMembers: true, showMeYourNameMentions: true, showMeYourNameTyping: true, showMeYourNameOther: true, language: "auto", hiddenFeatures: "",
+            fixEmbeds: false, fixEmbedsSites: "", fixEmbedsOptions: "", tenorGifs: false, tenorGifsSource: "both", hideBlocked: false, hideBlockedBlocked: true, hideBlockedIgnored: true, hideBlockedReplies: false, hideBlockedCloseDms: false, bulkDelete: false, bulkDeleteConfirm: true, bulkDeleteIncludeCached: true, experiments: false, noHandsfree: false, voiceOptions: false, voiceOptionsVolume: false, voiceOptionsVolumeLevel: 50, voiceOptionsOutput: "default", voiceOptionsJoinSound: true, voiceOptionsLeaveSound: true, voiceOptionsSoundVolume: 100, voiceOptionsExit: false, voiceOptionsExitSound: "", cleanChannels: false, cleanChannelsEmoji: true, cleanChannelsSymbols: true, cleanChannelsFonts: true, cleanChannelsSpaces: false, anonFiles: false, staffTag: false, staffTagOwner: true, staffTagAdmin: true, staffTagManager: true, staffTagMod: true, staffTagCrown: true, removedAlerts: false, removedAlertsFriends: true, removedAlertsServers: true, removedAlertsClosed: true, removedAlertsPush: false, fullImages: false, fullImagesChat: true, fullImagesViewer: true, fullImagesGifs: false, fullImagesAvatars: true, alwaysTrust: false, alwaysTrustLinks: true, alwaysTrustFiles: true, noConfirmPin: false, clickableMentions: false, expandBar: false, expandBarSending: true, expandBarChats: true, silentLeave: false, silentEdit: false, silentEditNotice: true, silentDelete: false, localEdit: false, localEditMark: true, guildLurk: false, guildLurkIds: "", quietReplies: false, viewRaw: false, viewRawMessages: true, viewRawChannels: true, viewRawServers: true, viewRawPeople: true, viewRawRoles: true, viewRawHideContact: true, viewRawWrap: true, timeoutDuration: false, dndBanners: false, voiceDownload: false, cloneExpressions: false, listenAlong: false, listenAlongOffset: 0, backgroundMedia: false, backgroundMediaAudio: true, backgroundMediaVideo: true, backgroundMediaSkip: 10, voiceSpeed: false, voiceSpeedDefault: 1, voiceSpeedRemember: true, voiceSpeedShowSkip: true, voiceSpeedSkip: 10, voiceSpeedOnlyActive: false, voiceSpeedMinLength: 0, landscapeFull: false, quietRepliesGuilds: true, quietRepliesGroups: true, quietRepliesMentioned: false, compressUploads: false, compressUploadsPhotos: true, compressUploadsVideos: true, compressUploadsAudio: true, hideAnything: false, hideAnythingSpots: "", fakeDeafen: false, fakeDeafenMuteMic: true, showPerms: false, showPermsInvert: false, showPermsOnlyAdmin: false, showPermsAdminAll: true, showPermsDot: true, showPermsCount: true, showPermsOnlyKey: false, markdownBar: false, showMeYourName: false, betterRoleContext: false, customStatusPresets: false, customStatusPresetsList: "[]", textReplace: false, textReplaceRules: "[]", customRpc: false, customRpcList: "[]", quickReplies: false, quickRepliesList: "[]", channelPermissions: false, channelPermissionsVoice: true, channelPermissionsRaw: false, quoteSelection: false, quoteSelectionAction: "ask", quoteSelectionKeepReply: true, quoteSelectionAddQuote: true, quoteSelectionAuthor: false, quoteSelectionStyle: "lines", requestFilter: false, requestFilterAction: "notify", requestFilterDryRun: true, requestFilterNoMutualServers: false, requestFilterMinMutual: 0, requestFilterMinAge: 0, requestFilterNoMutualFriends: false, requestFilterLog: "[]", autoTranslateOutgoing: false, autoTranslateOutgoingLanguage: "en", autoTranslateOutgoingPreview: true, autoTranslateOutgoingCommands: true, autoTranslateOutgoingProvider: "free", autoTranslateOutgoingKey: "", autoTranslateOutgoingUrl: "", autoTranslateOutgoingRules: "[]", dialectSlang: false, dialectSlangInline: false, dialectSlangLanguage: "both", dialectSlangOnline: false, dialectSlangProvider: "urban", dialectSlangCustom: "[]", textReplaceCode: true, chatExport: false, chatExportPrefs: "{}", radialStatus: false, radialStatusColors: "{}", radialStatusOffline: true, radialStatusChat: true, radialStatusGap: true, radialStatusThick: false, restartButton: false, restartButtonConfirm: true, showToken: false, showTokenConfirm: true, dmCategories: false, dmCategoriesList: "[]", dmCategoriesChip: false, dmCategoriesHeaders: false, showMeYourNameOrder: "custom,friend,server,display,username", showMeYourNameCustom: "{}", showMeYourNameUseCustom: true, showMeYourNameMode: "all", showMeYourNameUseServer: true, showMeYourNameUseFriend: true, showMeYourNameUseDisplay: true, showMeYourNameUseUsername: true, showMeYourNameMessages: true, showMeYourNameReplies: true, showMeYourNameMembers: true, showMeYourNameMentions: true, showMeYourNameTyping: true, showMeYourNameOther: true, language: "auto", hiddenFeatures: "",
             hypeSquad: false, customIdle: false, customIdleMinutes: 10, pauseInvites: false, fastDeleteChannels: false, fastDeleteChannelsConfirm: true, fastDeleteChannelsMenu: true, mutualGroupDMs: false, platformSpoof: false, platformSpoofDevice: "desktop"
         }));
     }
@@ -210,6 +210,7 @@
     const TENOR_SOURCES = ["both", "tenor"];
     const QS_ACTIONS = ["ask", "quote", "reply"], QS_STYLES = ["lines", "block"];
     const RF_ACTIONS_EARLY = ["notify", "decline"];
+    const VS_NUMS = {voiceSpeedDefault:[1, 1.25, 1.5, 2], voiceSpeedSkip:[5, 10, 15], voiceSpeedMinLength:[0, 10, 20]};
     const ATO_PROVIDERS = ["free", "google", "deepl", "libre"], ATO_MAX_RULES = 100, ATO_KEY_MAX = 200, ATO_URL_MAX = 300;
     const DSE_LANGS = ["both", "ar", "en"], DSE_PROVIDERS = ["urban", "dictionary"], DSE_MAX = 300, DSE_TERM_MAX = 40;
     // Where Use your phone's font / emojis get their look: the phone's own, or a font file you imported.
@@ -488,6 +489,7 @@
         if (key === "customIdleMinutes") return customIdleValue(value);
         if (key === "platformSpoofDevice") return SPOOF_DEVICES.includes(value) ? value : undefined;
         if (key === "backgroundMediaSkip") return [5, 10, 15, 30].includes(value) ? value : undefined;
+        if (VS_NUMS[key]) return VS_NUMS[key].includes(value) ? value : undefined;
         if (key === "showMeYourNameOrder") return smynOrderText(value);
         if (key === "showMeYourNameCustom") return smynCustomText(value);
         if (key === "customStatusPresetsList") return cspText(value);
@@ -660,6 +662,11 @@
         }
         // Keep media playing's skip length is a number: without its own branch it fell through to the switches below and
         // was saved as true, so no pill showed as chosen and a restart went back to 10 s (#145).
+        if (VS_NUMS[key]) {
+            if (!VS_NUMS[key].includes(value)) return false;
+            if (settings[key] === value && status.storage !== "loading" && status.storage !== "waiting") return true;
+            settings[key] = value; dirty.add(key); save(); notify(key); return true;
+        }
         if (key === "backgroundMediaSkip") {
             if (![5, 10, 15, 30].includes(value)) return false;
             if (settings.backgroundMediaSkip === value && status.storage !== "loading" && status.storage !== "waiting") return true;
@@ -1123,7 +1130,7 @@
         stopFirst("delete", true); stopFirst("handleComplete", false); stopFirst("handleError", false);
         status.conversion = true;
     }
-    // Anonymous file names (#100, based on Anonymous File Names by k1ng_op): every file you send gets a random name,
+    // Anonymous file names: every file you send gets a random name,
     // so the name on your phone ("IMG_20261027_142233.jpg", "Bank statement March.pdf") never reaches Discord.
     // The name is swapped in the two payloads that carry it: the upload request (CloudUploaderUtils.getUploadPayload,
     // 8056, which names the CDN file) and the message's attachment list (UploadUtils.getAttachmentPayload, 8026), so the
@@ -1233,7 +1240,7 @@
     const featureFor = key => {
         const cached = featureTable[key];
         if (cached !== undefined) return cached;
-        return featureTable[key] = key === "reviewWarning" ? "reviewDB" : key === "emojis" || key === "stickers" || key === "hyperlinks" ? "freeNitro" : /^noDelete[A-Z]/.test(key) ? "noDelete" : /^pi[A-Z]/.test(key) ? "platformIndicators" : key === "pastelAll" || key === "pastelContent" ? "pastelize" : key === "readAllMode" ? "readAll" : /^compressUploads[A-Z]/.test(key) ? "compressUploads" : /^quests[A-Z]/.test(key) ? "quests" : /^badges[A-Z]/.test(key) ? "badges" : /^gesture[A-Z]/.test(key) ? "gestures" : /^translate[A-Z]/.test(key) ? "translate" : /^removedAlerts[A-Z]/.test(key) ? "removedAlerts" : /^userNotif[A-Z]/.test(key) ? "userNotif" : /^accountSwitcher[A-Z]/.test(key) ? "accountSwitcher" : /^hiddenChannels[A-Z]/.test(key) ? "hiddenChannels" : /^customThemes[A-Z]/.test(key) ? "customThemes" : /^materialYou[A-Z]/.test(key) ? "materialYou" : /^iconPacks[A-Z]/.test(key) ? "iconPacks" : /^messageHighlight[A-Z]/.test(key) ? "messageHighlight" : /^serverInfo[A-Z]/.test(key) ? "serverInfo" : /^fixEmbeds[A-Z]/.test(key) ? "fixEmbeds" : /^tenorGifs[A-Z]/.test(key) ? "tenorGifs" : /^hideBlocked[A-Z]/.test(key) ? "hideBlocked" : /^bulkDelete[A-Z]/.test(key) ? "bulkDelete" : /^expandBar[A-Z]/.test(key) ? "expandBar" : key === "systemFontSource" ? "systemFont" : key === "systemEmojiSource" ? "systemEmoji" : /^cleanChannels[A-Z]/.test(key) ? "cleanChannels" : /^voiceOptions[A-Z]/.test(key) ? "voiceOptions" : /^anonFiles[A-Z]/.test(key) ? "anonFiles" : /^staffTag[A-Z]/.test(key) ? "staffTag" : /^fullImages[A-Z]/.test(key) ? "fullImages" : /^alwaysTrust[A-Z]/.test(key) ? "alwaysTrust" : /^quietReplies[A-Z]/.test(key) ? "quietReplies" : /^viewRaw[A-Z]/.test(key) ? "viewRaw" : /^hideAnything[A-Z]/.test(key) ? "hideAnything" : /^guildLurk[A-Z]/.test(key) ? "guildLurk" : /^customIdle[A-Z]/.test(key) ? "customIdle" : /^fastDeleteChannels[A-Z]/.test(key) ? "fastDeleteChannels" : /^platformSpoof[A-Z]/.test(key) ? "platformSpoof" : /^silentEdit[A-Z]/.test(key) ? "silentEdit" : /^localEdit[A-Z]/.test(key) ? "localEdit" : /^listenAlong[A-Z]/.test(key) ? "listenAlong" : /^backgroundMedia[A-Z]/.test(key) ? "backgroundMedia" : /^fakeDeafen[A-Z]/.test(key) ? "fakeDeafen" : /^showMeYourName[A-Z]/.test(key) ? "showMeYourName" : /^customStatusPresets[A-Z]/.test(key) ? "customStatusPresets" : /^restartButton[A-Z]/.test(key) ? "restartButton" : /^showToken[A-Z]/.test(key) ? "showToken" : /^dmCategories[A-Z]/.test(key) ? "dmCategories" : /^showPerms[A-Z]/.test(key) ? "showPerms" : /^textReplace[A-Z]/.test(key) ? "textReplace" : /^customRpc[A-Z]/.test(key) ? "customRpc" : /^quickReplies[A-Z]/.test(key) ? "quickReplies" : /^channelPermissions[A-Z]/.test(key) ? "channelPermissions" : /^quoteSelection[A-Z]/.test(key) ? "quoteSelection" : /^requestFilter[A-Z]/.test(key) ? "requestFilter" : /^autoTranslateOutgoing[A-Z]/.test(key) ? "autoTranslateOutgoing" : /^dialectSlang[A-Z]/.test(key) ? "dialectSlang" : /^radialStatus[A-Z]/.test(key) ? "radialStatus" : key;
+        return featureTable[key] = key === "reviewWarning" ? "reviewDB" : key === "emojis" || key === "stickers" || key === "hyperlinks" ? "freeNitro" : /^noDelete[A-Z]/.test(key) ? "noDelete" : /^pi[A-Z]/.test(key) ? "platformIndicators" : key === "pastelAll" || key === "pastelContent" ? "pastelize" : key === "readAllMode" ? "readAll" : /^compressUploads[A-Z]/.test(key) ? "compressUploads" : /^quests[A-Z]/.test(key) ? "quests" : /^badges[A-Z]/.test(key) ? "badges" : /^gesture[A-Z]/.test(key) ? "gestures" : /^translate[A-Z]/.test(key) ? "translate" : /^removedAlerts[A-Z]/.test(key) ? "removedAlerts" : /^userNotif[A-Z]/.test(key) ? "userNotif" : /^accountSwitcher[A-Z]/.test(key) ? "accountSwitcher" : /^hiddenChannels[A-Z]/.test(key) ? "hiddenChannels" : /^customThemes[A-Z]/.test(key) ? "customThemes" : /^materialYou[A-Z]/.test(key) ? "materialYou" : /^iconPacks[A-Z]/.test(key) ? "iconPacks" : /^messageHighlight[A-Z]/.test(key) ? "messageHighlight" : /^serverInfo[A-Z]/.test(key) ? "serverInfo" : /^fixEmbeds[A-Z]/.test(key) ? "fixEmbeds" : /^tenorGifs[A-Z]/.test(key) ? "tenorGifs" : /^hideBlocked[A-Z]/.test(key) ? "hideBlocked" : /^bulkDelete[A-Z]/.test(key) ? "bulkDelete" : /^expandBar[A-Z]/.test(key) ? "expandBar" : key === "systemFontSource" ? "systemFont" : key === "systemEmojiSource" ? "systemEmoji" : /^cleanChannels[A-Z]/.test(key) ? "cleanChannels" : /^voiceOptions[A-Z]/.test(key) ? "voiceOptions" : /^anonFiles[A-Z]/.test(key) ? "anonFiles" : /^staffTag[A-Z]/.test(key) ? "staffTag" : /^fullImages[A-Z]/.test(key) ? "fullImages" : /^alwaysTrust[A-Z]/.test(key) ? "alwaysTrust" : /^quietReplies[A-Z]/.test(key) ? "quietReplies" : /^viewRaw[A-Z]/.test(key) ? "viewRaw" : /^hideAnything[A-Z]/.test(key) ? "hideAnything" : /^guildLurk[A-Z]/.test(key) ? "guildLurk" : /^customIdle[A-Z]/.test(key) ? "customIdle" : /^fastDeleteChannels[A-Z]/.test(key) ? "fastDeleteChannels" : /^platformSpoof[A-Z]/.test(key) ? "platformSpoof" : /^silentEdit[A-Z]/.test(key) ? "silentEdit" : /^localEdit[A-Z]/.test(key) ? "localEdit" : /^listenAlong[A-Z]/.test(key) ? "listenAlong" : /^backgroundMedia[A-Z]/.test(key) ? "backgroundMedia" : /^voiceSpeed[A-Z]/.test(key) ? "voiceSpeed" : /^fakeDeafen[A-Z]/.test(key) ? "fakeDeafen" : /^showMeYourName[A-Z]/.test(key) ? "showMeYourName" : /^customStatusPresets[A-Z]/.test(key) ? "customStatusPresets" : /^restartButton[A-Z]/.test(key) ? "restartButton" : /^showToken[A-Z]/.test(key) ? "showToken" : /^dmCategories[A-Z]/.test(key) ? "dmCategories" : /^showPerms[A-Z]/.test(key) ? "showPerms" : /^textReplace[A-Z]/.test(key) ? "textReplace" : /^customRpc[A-Z]/.test(key) ? "customRpc" : /^quickReplies[A-Z]/.test(key) ? "quickReplies" : /^channelPermissions[A-Z]/.test(key) ? "channelPermissions" : /^quoteSelection[A-Z]/.test(key) ? "quoteSelection" : /^requestFilter[A-Z]/.test(key) ? "requestFilter" : /^autoTranslateOutgoing[A-Z]/.test(key) ? "autoTranslateOutgoing" : /^dialectSlang[A-Z]/.test(key) ? "dialectSlang" : /^radialStatus[A-Z]/.test(key) ? "radialStatus" : key;
     };
     // Section titles are read whenever Discord draws the list, so they follow the language too. "Venus" is a name.
     function section(label, keys) {
@@ -1268,7 +1275,7 @@
         hiddenChannels:[8495, "LockIcon"], systemFont:[16730, "LettersIcon"], systemEmoji:[13827, "ChatSmileIcon"],
         youBarSettings:[7368, "SettingsIcon"], quests:[13929, "QuestsIcon"],
         badges:[9211, "TrophyIcon"], userNotif:[9045, "BellIcon"], accountSwitcher:[8489, "GroupIcon"], appIcons:[8506, "AppsIcon"],
-        compressUploads:[11636, "FileUpIcon"], customThemes:[16412, "EyeDropperIcon"], iconPacks:[11449, "ImageSparkleIcon"], messageHighlight:[17627, "PaintbrushThinIcon"], serverInfo:[5145, "CircleInformationIcon"], serverEdit:[10023, "PencilIcon"], fixEmbeds:[13836, "EmbedIcon"], tenorGifs:[10051, "GifIcon"], nitroThemes:[11733, "SparklesIcon"], materialYou:[16320, "PaintPaletteIcon"], hideBlocked:[11619, "ChatShieldIcon"], bulkDelete:[7144, "CircleCheckIcon"], experiments:[16650, "BeakerIcon"], cleanChannels:[12158, "MagicWandIcon"], noHandsfree:[13214, "HeadphonesIcon"], voiceOptions:[8501, "VoiceNormalIcon"], staffTag:[10563, "CrownIcon"], removedAlerts:[5135, "UserMinusIcon"], hideAnything:[10561, "XLargeIcon"], fullImages:[12328, "ImagesIcon"], alwaysTrust:[10733, "ShieldIcon"], noConfirmPin:[10641, "PinIcon"], clickableMentions:[8490, "AtIcon"], expandBar:[16089, "FullscreenEnterIcon"], quietReplies:[10654, "BellSlashIcon"], viewRaw:[12003, "FileIcon"], timeoutDuration:[5150, "ClockIcon"], dndBanners:[13603, "BellZIcon"], voiceDownload:[5143, "DownloadIcon"], cloneExpressions:[11657, "ImagePlusIcon"], listenAlong:[13214, "HeadphonesIcon"], backgroundMedia:[8674, "PlayIcon"], landscapeFull:[16089, "FullscreenEnterIcon"], silentLeave:[11384, "DoorExitIcon"], guildLurk:[6929, "EyeIcon"], silentEdit:[13745, "PencilSparkleIcon"], silentDelete:[5148, "TrashIcon"], localEdit:[10023, "PencilIcon"],
+        compressUploads:[11636, "FileUpIcon"], customThemes:[16412, "EyeDropperIcon"], iconPacks:[11449, "ImageSparkleIcon"], messageHighlight:[17627, "PaintbrushThinIcon"], serverInfo:[5145, "CircleInformationIcon"], serverEdit:[10023, "PencilIcon"], fixEmbeds:[13836, "EmbedIcon"], tenorGifs:[10051, "GifIcon"], nitroThemes:[11733, "SparklesIcon"], materialYou:[16320, "PaintPaletteIcon"], hideBlocked:[11619, "ChatShieldIcon"], bulkDelete:[7144, "CircleCheckIcon"], experiments:[16650, "BeakerIcon"], cleanChannels:[12158, "MagicWandIcon"], noHandsfree:[13214, "HeadphonesIcon"], voiceOptions:[8501, "VoiceNormalIcon"], staffTag:[10563, "CrownIcon"], removedAlerts:[5135, "UserMinusIcon"], hideAnything:[10561, "XLargeIcon"], fullImages:[12328, "ImagesIcon"], alwaysTrust:[10733, "ShieldIcon"], noConfirmPin:[10641, "PinIcon"], clickableMentions:[8490, "AtIcon"], expandBar:[16089, "FullscreenEnterIcon"], quietReplies:[10654, "BellSlashIcon"], viewRaw:[12003, "FileIcon"], timeoutDuration:[5150, "ClockIcon"], dndBanners:[13603, "BellZIcon"], voiceDownload:[5143, "DownloadIcon"], cloneExpressions:[11657, "ImagePlusIcon"], listenAlong:[13214, "HeadphonesIcon"], backgroundMedia:[8674, "PlayIcon"], voiceSpeed:[8674, "PlayIcon"], landscapeFull:[16089, "FullscreenEnterIcon"], silentLeave:[11384, "DoorExitIcon"], guildLurk:[6929, "EyeIcon"], silentEdit:[13745, "PencilSparkleIcon"], silentDelete:[5148, "TrashIcon"], localEdit:[10023, "PencilIcon"],
         hypeSquad:[18747, "HomeIcon"], customIdle:[14205, "UserClockIcon"], pauseInvites:[8676, "PauseIcon"], fastDeleteChannels:[18679, "ChannelListIcon"], mutualGroupDMs:[8489, "GroupIcon"], showPerms:[10733, "ShieldIcon"], markdownBar:[8480, "TextIcon"], showMeYourName:[8640, "UserIcon"], betterRoleContext:[8895, "ShieldUserIcon"], customStatusPresets:[9252, "ReactionIcon"], textReplace:[18573, "ArrowsLeftRightIcon"], customRpc:[9514, "GameControllerIcon"], quickReplies:[5141, "CopyIcon"], channelPermissions:[10733, "ShieldIcon"], quoteSelection:[5141, "CopyIcon"], requestFilter:[4910, "FriendsIcon"], autoTranslateOutgoing:[9415, "LanguageIcon"], dialectSlang:[9415, "LanguageIcon"], radialStatus:[7144, "CircleCheckIcon"], chatExport:[12367, "SaveIcon"], platformSpoof:[5133, "UserPlatformIcon"], restartButton:[11632, "RetryIcon"], showToken:[8495, "LockIcon"], dmCategories:[9365, "TagIcon"]};
     const venusIcons = new Map();
     function venusIcon(id, name, fallback) {
@@ -1345,6 +1352,7 @@
         betterRoleContext:["Better role menu", "Roles", "Role color", "Copy color", "Role icon", "Role menu", "Hex"],
         showMeYourName:["Showmeyourname", "Names", "Nickname", "Display name", "Username", "Friend nickname", "Server nickname", "Rename"],
         markdownBar:["Markdown bar", "Markdown", "Formatting", "Bold", "Italic", "Heading", "Header", "List", "Quote", "Link", "Spoiler", "Code", "Toolbar", "Subtext"],
+        voiceSpeed:["Speed", "Playback", "Voice messages", "Audio", "Skip", "Seek", "Fast forward", "1.5x", "2x", "Podcast"],
         backgroundMedia:["Background", "Picture in picture", "PiP", "Voice messages", "Audio", "Videos", "Lock screen", "Notification", "Screen off", "Skip buttons", "Bluetooth"],
         platformSpoof:["Platform spoof", "Device", "Mobile", "Desktop", "Web", "Console", "Fake platform"],
         guildLurk:["GuildLurk", "Guild lurk", "Lurk", "Lurker", "Preview", "Invite link", "Server ID"],
@@ -1831,6 +1839,7 @@
         withOptions("sending", "compressUploads", "VENUS_COMPRESSUPLOADS", "Compress big files", "Photos, videos and audio over Discord's file size limit are made smaller to fit as you send them, instead of being refused.", "Compress big files", CompressUploadsSettings);
         withOptions("sending", "quietReplies", "VENUS_QUIETREPLIES", "Reply without pinging", "Replies start with the ping off, so nobody gets pinged unless you turn it on.", "Reply without pinging", QuietRepliesSettings);
         toggle("messages", "voiceDownload", "Download voice messages", "A Download button under each voice message saves it to your phone.");
+        withOptions("messages", "voiceSpeed", "VENUS_VOICESPEED", "Voice message speed", "Change the speed of voice messages and audio (0.5x to 2x, pitch kept) and skip back or forward.", "Voice message speed", VoiceSpeedSettings);
         withOptions("messages", "backgroundMedia", "VENUS_BACKGROUNDMEDIA", "Keep media playing", "Voice messages and audio keep playing when you leave Discord or turn off the screen, and videos pop out into a small window.", "Keep media playing", BackgroundMediaSettings);
         toggle("messages", "dndBanners", "Banners in Do Not Disturb", "New messages still pop up at the top while you're on Do Not Disturb, without a sound.");
         toggle("sending", "clickableMentions", "Tap mentions to open profiles", "Tap an @mention in the message bar to see who it is.");
@@ -3550,7 +3559,7 @@
         if (enabled("quickDelete") && (matches("AMvpS4") || matches("vXZ+Fo")))
             return popup.onConfirm();
         if (enabled("fastDeleteChannels") && settings.fastDeleteChannelsConfirm && fastDeleteAlert(popup)) return popup.onConfirm();
-        // Skip pin confirmation (based on NoConfirmPin by Skamt): LongPressMessageActionSheetUtils (9988) asks "Are you sure you
+        // Skip pin confirmation: LongPressMessageActionSheetUtils (9988) asks "Are you sure you
         // want to pin this message?" (WG5dyo) inside the alert's children, and "You sure you want to remove this pinned message?"
         // (NjEPp7) as the unpin alert's body. Only those two exact texts in Discord's language skip the alert.
         if (enabled("noConfirmPin")) {
@@ -5100,7 +5109,7 @@
         readAllViews.set(result, view);
         return view;
     }
-    // Message tap gestures (a port of Geastures+ by kmmiio99o): double-tap replies, or edits your own
+    // Message tap gestures: double-tap replies, or edits your own
     // message; tapping a third time deletes your own message. It takes over Discord's double-tap handler
     // (DoubleTapToReactUtils 8254, which every double-tap reaches), so Discord's own "double-tap to
     // react" setting needs nothing changed. Reply and edit go through the same actions as swiping:
@@ -5367,7 +5376,7 @@
         return settingsBody(ui, groups);
     }
     // Quest Completer: finds unfinished Quests and completes them in the background, with no screen.
-    // Based on the community quest scripts (aamiaa's gist, CompleteDiscordQuest, Questify), rebuilt on
+    // Rebuilt on
     // 350.8's own modules: QuestStore (7656), fetchCurrentQuests (9474), questUserStatusFromServer (7664)
     // and the HTTP client (1297). Video, Play and Activity tasks are run; stream tasks need a real Go Live.
     const QUEST_VIDEO_TASKS = ["WATCH_VIDEO_ON_MOBILE", "WATCH_VIDEO"], QUEST_ACTIVITY_TASK = "PLAY_ACTIVITY", QUEST_PLAY_TASK = "PLAY_ON_DESKTOP";
@@ -9788,7 +9797,7 @@
         next[0]=Object.assign({},props,{menu:Object.assign({},menu,{items:menu.items.concat([{label:tr("Reviews"),action:() => openReviewSheet(id)}])})});
         return orig.apply(self,next);
     }
-    // Server info (#77, based on ServerInfo by fshin): hold a server icon in the server list and its menu
+    // Server info: hold a server icon in the server list and its menu
     // (getGuildsBarGuildMenuItems 17433) gets a Server info row. It opens a sheet that reads everything from Discord's own
     // stores and redraws live: who's online, channels, roles, emojis, stickers, events, boost level with how far the next
     // one is, which friends are there (with their status), the owner, when you joined and copyable details.
@@ -10105,7 +10114,7 @@
         if (!enabled("serverInfo") || !Array.isArray(items) || !guildId || !/^\d{17,20}$/.test(guildId)) return items;
         return items.concat([{IconComponent:venusIcon(5145, "CircleInformationIcon"), label:tr("Server info"), action:() => openServerInfo(guildId)}]);
     }
-    // Edit servers locally (#114, based on EditServers by mwittrien): your own name and icon for any server, only on this
+    // Edit servers locally: your own name and icon for any server, only on this
     // phone. GuildStore (2090) hands out a copy of the server's record with the name and icon swapped, so everywhere Discord
     // draws a server (the server list, headers, menus, Server info) shows them. The icon becomes a token that
     // AvatarUtils.getGuildIconURL (1417) turns into your picture. Discord's own server settings (8910, 8911, 18678) are given
@@ -12160,7 +12169,7 @@
         }
         return hookExport(exports, key, operation);
     }
-    // Fix unknown mentions (based on ValidUser by fshin, o.oer and kmmiio99o): a mention of someone Discord hasn't
+    // Fix unknown mentions: a mention of someone Discord hasn't
     // loaded shows as @unknown-user. Instead of a "Fix mentions" button on every message, messages are checked as
     // they arrive or load. Unknown IDs are looked up one at a time with Discord's own getUser (GET /users/:id, which
     // adds the user to UserStore), and each affected message is redrawn so the mention shows the name.
@@ -12330,7 +12339,7 @@
         }
     }
 
-    // User activity notifications (based on UserNotif by cywrx and coder.gg): shows a toast when chosen friends or
+    // User activity notifications: shows a toast when chosen friends or
     // people by user ID change status, start typing or send a message. Friends can be watched all at once or picked
     // one by one from the friend picker, and non-friends who share a server can be added by user ID as a backup.
     // Leaving the app on Android normally closes Discord's Gateway socket (GatewayConnectionStore 5757 ->
@@ -13817,7 +13826,7 @@
         return settingsBody(ui, groups);
     }
 
-    // Send messages longer than the limit (based on SplitLargeMessages by sunnie): the message box accepts
+    // Send messages longer than the limit: the message box accepts
     // any length, and a long message is sent as several, each within Discord's limit.
     const SPLIT_UNLIMITED = 1 << 30;
     const realLimits = {normal:2000, premium:4000};
@@ -18951,7 +18960,7 @@
         };
         return orig.call(self, Object.assign({}, params, {messages:wrapped, forceRender:force || params.forceRender}));
     };
-    // Close their DM (based on RemoveBlockedUsers): when you block someone, RelationshipStore gets RELATIONSHIP_ADD (or _UPDATE
+    // Close their DM: when you block someone, RelationshipStore gets RELATIONSHIP_ADD (or _UPDATE
     // for a friend) with type 2. Venus then closes your DM with them through Discord's own closePrivateChannel (7290), the
     // same as Close DM in its menu: the chat leaves the Messages list and nothing is deleted. Open on that chat, you're
     // taken back to Friends first.
@@ -19169,7 +19178,7 @@
         ];
         return settingsBody(ui, groups);
     }
-    // Removed connection alerts (#108, based on RemovedConnectionAlerts by iyu46): a banner when a friend removes you or a
+    // Removed connection alerts: a banner when a friend removes you or a
     // server drops you. Discord says nothing when it happens, so Venus keeps the list of friends and servers it saw, tells a
     // real removal (RELATIONSHIP_REMOVE, GUILD_DELETE) from one you did yourself (the action creators mark the id for 30 s),
     // and on every new connection looks for anything that went missing while Discord was closed or offline.
@@ -19490,7 +19499,7 @@
             footnote("note", "Venus compares your friends and servers with what it saw last time. Anything you remove or leave on this phone never alerts you, and servers you're only previewing don't count.")];
         return settingsBody(ui, groups);
     }
-    // Load full-quality images (#108, based on Uncompressed Discord Images by Knewest). The BetterDiscord plugin swaps each
+    // Load full-quality images. The BetterDiscord plugin swaps each
     // thumbnail for the uploaded file by editing the page; Android has no page to edit. Here the app builds every picture's address
     // in ImageUtils.getMobileOptimizedSrc (1498): for an upload it takes the proxy address and adds Discord's resize parameters
     // (width, height, format=webp). For pictures people uploaded, Venus answers with the address of the original file instead.
@@ -19531,7 +19540,7 @@
         });
         return exports;
     }
-    // High-res profile pictures (based on HighResProfileImages by Kawtious): AvatarUtils (1417) asks the CDN for an avatar or
+    // High-res profile pictures: AvatarUtils (1417) asks the CDN for an avatar or
     // banner only as big as it's drawn (size=64, 128...), which blurs in profiles and full screen. Venus asks for at least 512
     // (avatars) or 1024 (banners) instead: still powers of two the CDN accepts, and small enough for long member lists.
     const FULL_AVATAR_CALLS = ["getUserAvatarURL", "getGuildMemberAvatarURL", "getGuildMemberAvatarURLSimple", "getUserAvatarSource",
@@ -19570,7 +19579,7 @@
         }
         return exports;
     }
-    // Always trust links and files (based on AlwaysTrust by zt and Trwy): MaskedLinkStore.isTrustedDomain (8766) decides
+    // Always trust links and files: MaskedLinkStore.isTrustedDomain (8766) decides
     // whether a link asks "Leaving Discord", and SuspiciousDownloadUtils.isSuspiciousDownload (8537) whether a file link
     // warns it may be dangerous. Domains Discord blocks outright are a separate check and stay blocked.
     // isTrustedDomain(url) runs once per link Discord draws: the one-argument call skips the arguments object and apply
@@ -20429,7 +20438,7 @@
             footnote("note", "Links Discord knows are harmful stay blocked.")];
         return settingsBody(ui, groups);
     }
-    // Leave group DMs silently (based on SilentLeave by coder.gg): Discord's own closePrivateChannel (ChannelActionCreators
+    // Leave group DMs silently: Discord's own closePrivateChannel (ChannelActionCreators
     // 7290) takes (channelId, navigate, silent) and sends DELETE /channels/<id>?silent=true when silent is set, the way its
     // "leave without telling anyone" path for a blocked member does. Venus sets it for group DMs (type 3) only; a plain DM
     // close has no message to hide. Every way of leaving goes through it: the channel menu, the chat header and /leave.
@@ -20443,7 +20452,7 @@
         next[2] = true;
         return orig.apply(self, next);
     }
-    // Preview servers without joining (based on GuildLurk by fshin): Discord's own lurker mode, the one its server discovery
+    // Preview servers without joining: Discord's own lurker mode, the one its server discovery
     // uses. joinGuild(id, {lurker:true}) (GuildActionCreators 6377) opens the server as a lurker: you can read it, you're not
     // a member, you aren't in its member list and LurkingStore (4846) drops it when you leave. Discord only allows it for
     // servers with previews on (Discoverable communities); anything else is refused and Venus says so. The page keeps the
@@ -20611,8 +20620,7 @@
             footnote("note", "Only servers that allow previews, like Discoverable communities, open this way. You won't show in the member list, and you join to send messages.")];
         return settingsBody(ui, groups);
     }
-    // Silent edit, Silent delete and Local edit (issues #46 and #129, based on the Silent Edit, Silentdeletee and localedit
-    // plugins). Silent edit sends the edited text as a new message and deletes the old one, so nothing says "(edited)";
+    // Silent edit, Silent delete and Local edit (issues #46 and #129). Silent edit sends the edited text as a new message and deletes the old one, so nothing says "(edited)";
     // that only makes sense for the newest message in a chat, which is the one the new message lands right under.
     // Silent delete blanks your message first, so a message logger that reads the edit, not the delete, sees nothing.
     // Local edit changes how one message reads on this phone only: the row is drawn from a copy with your text.
@@ -21532,7 +21540,7 @@
             footnote("where", "Your presets also show at the bottom of Discord's Custom Status screen. Tap one to set it, or hold it to remove it."),
             footnote("clear", "A preset sets your status without an expiry, so it stays until you change it.")]);
     }
-    // Restart button, Show my token and DM categories: ports of the Aliucord plugins RestartButton, Token and DMCategories.
+    // Restart button, Show my token and DM categories: small features.
     // Restart reopens Discord the way Unlock experiments does (BundleUpdaterManager.reload), after saving the Venus settings.
     function restartNow() {
         const native = RN && RN.NativeModules && RN.NativeModules.BundleUpdaterManager;
@@ -22046,7 +22054,7 @@
     // Text replace: rules that swap words, links or patterns for others. "Outgoing" changes what you send (and edit) for real, through
     // sendMessage and editMessage (7445). "Shown" and "Embeds" change only how messages and their embeds look on this phone, in the row
     // builder (8013); the messages themselves are not touched. A rule is {id, from, to, regex, ignoreCase, outgoing, shown, embeds, on};
-    // rules exported from Aliucord's TextReplace (fromInput, replacement, isRegex, matchUnsent, matchSent, matchEmbeds) are read too.
+    // rules exported in the same format (fromInput, replacement, isRegex, matchUnsent, matchSent, matchEmbeds) are read too.
     const RTR_MAX = 100, RTR_FROM = 200, RTR_TO = 500, RTR_TEXT = 20000;
     function rtrFlag(value, fallback) { return typeof value === "boolean" ? value : fallback; }
     function rtrText(value) {
@@ -22091,7 +22099,7 @@
         const re = rtrRegExp(rule);
         if (!re) return text;
         re.lastIndex = 0;
-        // Aliucord's replacements are Java-style: ${name} for a named group.
+        // Replacements may be Java-style: ${name} for a named group.
         const next = rule.regex ? text.replace(re, rule.to.replace(/\$\{(\w+)\}/g, "$<$1>")) : text.replace(re, () => rule.to);
         return next.length > RTR_TEXT ? text : next;
     }
@@ -22280,7 +22288,7 @@
             !on ? offCard("status", venusIcon(18573, "ArrowsLeftRightIcon"), "textReplace") : null,
             rows.length ? el(Group, {key:"rules", title:tr("Rules")}, rows) : footnote("none", "No rules yet. Add one to start."),
             Row ? el(Group, {key:"actions"}, el(Row, {key:"add", label:tr("Add rule"), icon:rowIcon(10621, "PlusLargeIcon"), onPress:() => { haptic("SELECTION"); rtrOpen(null); }}),
-                el(Row, {key:"import", label:tr("Import from clipboard"), subLabel:tr("Your own rules, or rules exported from Aliucord's TextReplace."), icon:rowIcon(6393, "ClipboardListIcon"), onPress:rtrImport}),
+                el(Row, {key:"import", label:tr("Import from clipboard"), subLabel:tr("Your own rules, exported from here or in the same format."), icon:rowIcon(6393, "ClipboardListIcon"), onPress:rtrImport}),
                 list.length ? el(Row, {key:"export", label:tr("Copy rules"), icon:rowIcon(5141, "CopyIcon"), onPress:rtrExport}) : null) : null,
             ui.TableSwitchRow ? el(Group, {key:"options"}, switchRow(ui.TableSwitchRow, "textReplaceCode", "Skip code blocks", "Text inside code blocks and `inline code` is left alone.")) : null,
             el(RN.View, {key:"try", style:{gap:8}}, groupTitle("tryTitle", "Try it"),
@@ -22290,7 +22298,7 @@
             footnote("shown", "Shown and Embeds only change how messages look on this phone."),
             footnote("order", "Rules run from the top down, each on the result of the one before.")]);
     }
-    // Custom RPC (ported from the Aliucord plugin by yutaplug): shows your own activity ("Playing ...") on your profile. Unlike the original it
+    // Custom RPC: shows your own activity ("Playing ...") on your profile. Unlike the original it
     // keeps a list: each RPC is sent to Discord's LocalActivityStore under its own socketId, so several show at the same time.
     // An RPC is {id, on, name, type, details, state, appId, large, largeText, small, smallText, b1l, b1u, b2l, b2u, ts, tsText, anchor,
     // started, partySize, partyMax, stream}.
@@ -24291,7 +24299,7 @@
                 list.length ? el(Row, {key:"export", label:tr("Copy my entries"), icon:rowIcon(5141, "CopyIcon"), onPress:dseExport}) : null) : null,
             footnote("how", "Hold a message and tap Explain slang. The dictionary is on your phone and works without internet.")]);
     }
-    // Radial status (an idea from the RadialStatus theme by DiscordStyles): the status dot on an avatar becomes a colored ring around it.
+    // Radial status: the status dot on an avatar becomes a colored ring around it.
     // Discord's Avatar (15194) takes status, streaming, isMobileOnline and size ("small", "normal", ...). The hook draws the avatar without
     // its dot and without the notch the dot cuts out, shrinks it a little, and draws the ring in the room that leaves. The component keeps
     // its size, so nothing in a list moves. Avatars that show someone typing, or a size not listed here, are left as Discord draws them.
@@ -25857,6 +25865,28 @@
             footnote("note", "Closing the small window pauses the video. Swipe the notification away to stop the sound.")];
         return settingsBody(ui, groups);
     }
+    function VoiceSpeedSettings() {
+        useSettings("voiceSpeed");
+        const ui = reviewUI();
+        if (!React || !RN) return null;
+        const on = enabled("voiceSpeed"), Group = ui.TableRowGroup || RN.View, Switch = ui.TableSwitchRow;
+        const Icon = venusIcon(8674, "PlayIcon");
+        const seg = (key, title, setting, items) => el(RN.View, {key, style:{gap:10}}, groupTitle(key + "T", title),
+            venusSegmented({key:key + "S", value:settings[setting], disabled:!on, onChange:value => setSetting(setting, value), items}));
+        const groups = [
+            !on ? offCard("status", Icon, "voiceSpeed") : null,
+            seg("speed", "Default speed", "voiceSpeedDefault", [1, 1.25, 1.5, 2].map(n => ({value:n, label:n + "x"}))),
+            el(Group, {key:"remember", title:tr("Speed")},
+                switchRow(Switch, "voiceSpeedRemember", "Remember the last speed", "Keep the speed you picked for the next messages. Off: every message starts at the default.", rowIcon(11632, "RetryIcon"))),
+            el(Group, {key:"skipGroup", title:tr("Skip buttons")},
+                switchRow(Switch, "voiceSpeedShowSkip", "Show skip buttons", "Back and forward buttons next to the speed.", rowIcon(8674, "PlayIcon"))),
+            settings.voiceSpeedShowSkip ? seg("skip", "Skip step", "voiceSpeedSkip", [5, 10, 15].map(n => ({value:n, label:tr("{n} s", {n})}))) : null,
+            el(Group, {key:"showGroup", title:tr("Controls")},
+                switchRow(Switch, "voiceSpeedOnlyActive", "Only while playing or paused", "Hide the controls on messages you haven't started.", rowIcon(8674, "PlayIcon"))),
+            seg("min", "Minimum audio length", "voiceSpeedMinLength", [{value:0, label:tr("Always")}, {value:10, label:"10 s+"}, {value:20, label:"20 s+"}]),
+            footnote("note", "Pitch stays the same. Tap the speed to change it, long press to go back to 1x. Takes effect on the next message you play.")];
+        return settingsBody(ui, groups);
+    }
     function PlatformSpoofSettings() {
         useSettings("platformSpoof");
         const ui = reviewUI();
@@ -25872,7 +25902,7 @@
             footnote("note", "Anyone who sees device icons sees this. It shows the next time Discord signs in, so reopen Discord after changing it.")];
         return settingsBody(ui, groups);
     }
-    // Tap mentions to open profiles (based on ClickableMentions by mwittrien). The message bar is a native view
+    // Tap mentions to open profiles. The message bar is a native view
     // (ChatInputNativeComponent, 12337) that only reports taps on attachments, but every tap moves the cursor and arrives
     // as onSelectionOrTextChange. When the text hasn't changed and the cursor lands inside an @mention, Venus opens that
     // person's profile sheet (showUserProfileActionSheet, 8577). Typing, and mentions picked from the list, never open one.
