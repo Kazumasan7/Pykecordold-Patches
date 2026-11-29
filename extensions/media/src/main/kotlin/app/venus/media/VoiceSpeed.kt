@@ -370,6 +370,10 @@ object VoiceSpeed {
         val light = isLight(view)
         // The row and the arrow sit in the bottom padding, which a ViewGroup clips its children to by default: that hid them.
         view.clipToPadding = false
+        view.clipChildren = false
+        var up = view.parent
+        var levels = 0
+        while (up is ViewGroup && levels < 3) { up.clipChildren = false; up = up.parent; levels++ }
         val row = LinearLayout(context)
         row.orientation = LinearLayout.HORIZONTAL
         row.gravity = Gravity.CENTER_VERTICAL
