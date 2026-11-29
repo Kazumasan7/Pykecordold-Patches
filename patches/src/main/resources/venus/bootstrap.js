@@ -489,7 +489,7 @@
         if (key === "customIdleMinutes") return customIdleValue(value);
         if (key === "platformSpoofDevice") return SPOOF_DEVICES.includes(value) ? value : undefined;
         if (key === "backgroundMediaSkip") return [5, 10, 15, 30].includes(value) ? value : undefined;
-        if (VS_NUMS[key]) return VS_NUMS[key].includes(value) ? value : undefined;
+        if (Object.prototype.hasOwnProperty.call(VS_NUMS, key)) return VS_NUMS[key].includes(value) ? value : undefined;
         if (key === "showMeYourNameOrder") return smynOrderText(value);
         if (key === "showMeYourNameCustom") return smynCustomText(value);
         if (key === "customStatusPresetsList") return cspText(value);
@@ -662,7 +662,7 @@
         }
         // Keep media playing's skip length is a number: without its own branch it fell through to the switches below and
         // was saved as true, so no pill showed as chosen and a restart went back to 10 s (#145).
-        if (VS_NUMS[key]) {
+        if (Object.prototype.hasOwnProperty.call(VS_NUMS, key)) {
             if (!VS_NUMS[key].includes(value)) return false;
             if (settings[key] === value && status.storage !== "loading" && status.storage !== "waiting") return true;
             settings[key] = value; dirty.add(key); save(); notify(key); return true;
