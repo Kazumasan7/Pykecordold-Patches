@@ -20161,7 +20161,8 @@
         return button;
     }
     function voiceDownloadMessage(message, source) {
-        if (!message || message.ctaButton || !voiceDownloadAttachment(source)) return message;
+        // With Voice message speed on, the download arrow in its row (native) replaces this button.
+        if (!message || message.ctaButton || (features.voiceSpeed && enabled("voiceSpeed")) || !voiceDownloadAttachment(source)) return message;
         const button = voiceDownloadButton();
         if (!button) return message;
         const channelId = String(message.channelId || source.channel_id || source.channelId || ""), id = String(message.id || source.id || "");
