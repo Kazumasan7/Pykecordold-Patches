@@ -258,9 +258,14 @@ object VoiceSpeed {
         return t
     }
 
+    private const val TAG_DL = 0x7e5a5003
+    private const val TAG_BESIDE = 0x7e5a5004
+    private const val TAG_WATCH = 0x7e5a5005
+    private const val PAD_DP = 36
+
     /**
-     * Called at the start of AudioPlayerView.setState: puts the control row under the message once, then refreshes it.
-     * Never throws; with the plugin off it removes whatever it added.
+     * Called at the start of AudioPlayerView.setState: puts the control row under the message and the download arrow
+     * next to it once, then refreshes them. Never throws; with the plugin off it removes whatever it added.
      */
     @JvmStatic
     fun attach(view: View?) {
@@ -269,8 +274,11 @@ object VoiceSpeed {
             if (appContext == null) appContext = view.context?.applicationContext
             val p = prefs()
             var row = view.getTag(TAG) as? LinearLayout
+            val dl = view.getTag(TAG_DL) as? TextView
             if (p == null) {
-                if (row != null) { row.visibility = View.GONE; padFor(view, false) }
+                if (row != null) row.visibility = View.GONE
+                if (dl != null) dl.visibility = View.GONE
+                if (row != null) padFor(view, false)
                 return
             }
             if (row == null) {
@@ -281,13 +289,80 @@ object VoiceSpeed {
         } catch (_: Throwable) { }
     }
 
-    /** Room for the row under the bubble, only while it shows. The original bottom padding is remembered. */
+    /** Room for the row under the bubble, only while something shows there. The original bottom padding is remembered. */
     private fun padFor(view: FrameLayout, show: Boolean) {
         val context = view.context ?: return
         var original = view.getTag(TAG_PAD) as? Int
         if (original == null) { original = view.paddingBottom; view.setTag(TAG_PAD, original) }
-        val wanted = original + (if (show) dp(context, 36) else 0)
+        val wanted = original + (if (show) dp(context, PAD_DP) else 0)
         if (view.paddingBottom != wanted) view.setPadding(view.paddingLeft, view.paddingTop, view.paddingRight, wanted)
+    }
+
+    private fun bubbleOf(view: View): View? = fieldOf(fieldOf(view, "binding"), "playerContainer") as? View
+
+    private fun offset(view: View, child: View, horizontal: Boolean): Int {
+        var total = 0
+        var node: View? = child
+        var depth = 0
+        while (node != null && node !== view && depth < 8) {
+            total += if (horizontal) node.left else node.top
+            val up = node.parent
+            node = if (up is View) up else null
+            depth++
+        }
+        return if (node === view) total else -1
+    }
+
+    /**
+     * The arrow goes right after the bubble, so it hugs a short message and a long one alike. When the bubble already
+     * fills the width there is no room beside it: the arrow then sits at the right end of the row under it.
+     * Returns whether it sits beside the bubble.
+     */
+    private fun placeArrow(view: FrameLayout, dl: TextView): Boolean {
+        val context = view.context
+        val size = dp(context, 30)
+        val gap = dp(context, 8)
+        val bubble = bubbleOf(view)
+        val width = view.width
+        var beside = true
+        var left = 0
+        var top = 0
+        if (bubble != null && bubble.width > 0 && width > 0) {
+            val x = offset(view, bubble, true)
+            val y = offset(view, bubble, false)
+            if (x >= 0 && y >= 0) {
+                left = x + bubble.width + gap
+                top = y + (bubble.height - size) / 2
+                beside = left + size <= width - view.paddingRight
+            }
+        }
+        val lp = dl.layoutParams as FrameLayout.LayoutParams
+        if (beside) {
+            if (lp.gravity != (Gravity.TOP or Gravity.LEFT) || lp.leftMargin != left || lp.topMargin != top || lp.bottomMargin != 0) {
+                lp.gravity = Gravity.TOP or Gravity.LEFT
+                lp.leftMargin = left; lp.topMargin = top; lp.bottomMargin = 0; lp.rightMargin = 0
+                dl.layoutParams = lp
+            }
+        } else {
+            val bottom = -dp(context, PAD_DP - 3)
+            if (lp.gravity != (Gravity.BOTTOM or Gravity.RIGHT) || lp.bottomMargin != bottom) {
+                lp.gravity = Gravity.BOTTOM or Gravity.RIGHT
+                lp.leftMargin = 0; lp.topMargin = 0; lp.bottomMargin = bottom; lp.rightMargin = dp(context, 4)
+                dl.layoutParams = lp
+            }
+        }
+        return beside
+    }
+
+    /** Runs when the bubble or the view gets its size: moves the arrow and the room under the message to match. */
+    private fun relayout(view: FrameLayout) {
+        try {
+            val row = view.getTag(TAG) as? LinearLayout ?: return
+            val dl = view.getTag(TAG_DL) as? TextView ?: return
+            val showDownload = dl.visibility == View.VISIBLE
+            val beside = if (showDownload) placeArrow(view, dl) else true
+            padFor(view, row.visibility == View.VISIBLE || (showDownload && !beside))
+        } catch (_: Throwable) { }
     }
 
     private fun build(view: FrameLayout): LinearLayout? {
@@ -297,12 +372,6 @@ object VoiceSpeed {
         row.orientation = LinearLayout.HORIZONTAL
         row.gravity = Gravity.CENTER_VERTICAL
         row.layoutDirection = View.LAYOUT_DIRECTION_LTR
-        row.tag = "row"
-
-        val group = LinearLayout(context)
-        group.orientation = LinearLayout.HORIZONTAL
-        group.gravity = Gravity.CENTER_VERTICAL
-        group.tag = "group"
         val back = chip(context, "-10s", 12f, false)
         val pill = chip(context, "1x", 12f, true)
         val forward = chip(context, "+10s", 12f, false)
@@ -312,25 +381,11 @@ object VoiceSpeed {
         val gap = dp(context, 6)
         // Fixed sizes: Discord's chat layout does not measure this row again when a label changes, so a label that grows
         // ("1x" to "1.25x") would stay cut at the first width.
-        val backLp = LinearLayout.LayoutParams(dp(context, 46), height)
+        row.addView(back, LinearLayout.LayoutParams(dp(context, 46), height))
         val pillLp = LinearLayout.LayoutParams(dp(context, 52), height)
         pillLp.leftMargin = gap; pillLp.rightMargin = gap
-        val forwardLp = LinearLayout.LayoutParams(dp(context, 46), height)
-        group.addView(back, backLp)
-        group.addView(pill, pillLp)
-        group.addView(forward, forwardLp)
-
-        val spacer = View(context)
-        val spacerLp = LinearLayout.LayoutParams(0, 1, 1f)
-        val download = chip(context, "\u2193", 17f, true)
-        download.tag = "download"
-        style(download, light, true)
-        val downloadLp = LinearLayout.LayoutParams(dp(context, 30), dp(context, 30))
-        downloadLp.rightMargin = dp(context, 8)
-
-        row.addView(group, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT))
-        row.addView(spacer, spacerLp)
-        row.addView(download, downloadLp)
+        row.addView(pill, pillLp)
+        row.addView(forward, LinearLayout.LayoutParams(dp(context, 46), height))
 
         pill.setOnClickListener {
             val p = prefs() ?: return@setOnClickListener
@@ -349,10 +404,22 @@ object VoiceSpeed {
         }
         back.setOnClickListener { val p = prefs(); if (p != null) seekBy(view, -skipSeconds(p) * 1000L) }
         forward.setOnClickListener { val p = prefs(); if (p != null) seekBy(view, skipSeconds(p) * 1000L) }
-        download.setOnClickListener { saveAudio(view, download) }
 
-        val params = FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(context, 32), Gravity.BOTTOM)
-        view.addView(row, params)
+        // Under the bubble: bottom of the view's content area, moved down by the room added as bottom padding.
+        val rowLp = FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, height, Gravity.BOTTOM or Gravity.LEFT)
+        rowLp.bottomMargin = -dp(context, PAD_DP - 4)
+        view.addView(row, rowLp)
+
+        val dl = chip(context, "\u2193", 17f, true)
+        style(dl, light, true)
+        dl.setOnClickListener { saveAudio(view, dl) }
+        view.setTag(TAG_DL, dl)
+        view.addView(dl, FrameLayout.LayoutParams(dp(context, 30), dp(context, 30), Gravity.TOP or Gravity.LEFT))
+
+        // The bubble's size is known only after layout, and changes when the message loads.
+        val watcher = View.OnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> relayout(view) }
+        view.addOnLayoutChangeListener(watcher)
+        bubbleOf(view)?.addOnLayoutChangeListener(watcher)
         return row
     }
 
@@ -405,26 +472,19 @@ object VoiceSpeed {
         while (i < row.childCount) {
             val child = row.getChildAt(i)
             when (child.tag) {
-                "group" -> {
-                    child.visibility = if (showControls) View.VISIBLE else View.INVISIBLE
-                    val group = child as LinearLayout
-                    var j = 0
-                    while (j < group.childCount) {
-                        val c = group.getChildAt(j)
-                        when (c.tag) {
-                            "pill" -> (c as TextView).text = label(if (current) speed else if (speedFor == null) defaultSpeed(p) else speed)
-                            "back" -> { (c as TextView).text = "-" + seconds + "s"; c.visibility = if (showSkip) View.VISIBLE else View.GONE }
-                            "forward" -> { (c as TextView).text = "+" + seconds + "s"; c.visibility = if (showSkip) View.VISIBLE else View.GONE }
-                        }
-                        j++
-                    }
-                }
-                "download" -> child.visibility = if (showDownload) View.VISIBLE else View.GONE
+                "pill" -> (child as TextView).text = label(if (current) speed else if (speedFor == null) defaultSpeed(p) else speed)
+                "back" -> { (child as TextView).text = "-" + seconds + "s"; child.visibility = if (showSkip) View.VISIBLE else View.GONE }
+                "forward" -> { (child as TextView).text = "+" + seconds + "s"; child.visibility = if (showSkip) View.VISIBLE else View.GONE }
             }
             i++
         }
-        val show = showControls || showDownload
-        row.visibility = if (show) View.VISIBLE else View.GONE
-        padFor(view, show)
+        row.visibility = if (showControls) View.VISIBLE else View.GONE
+        var beside = true
+        val dl = view.getTag(TAG_DL) as? TextView
+        if (dl != null) {
+            dl.visibility = if (showDownload) View.VISIBLE else View.GONE
+            if (showDownload) beside = placeArrow(view, dl)
+        }
+        padFor(view, showControls || (showDownload && !beside))
     }
 }
