@@ -277,9 +277,5 @@ val voiceMessageSpeed = bytecodePatch(
         selectRuntimeFeature("voiceSpeed")
         voiceSpeedAttach(Fingerprint(definingClass = AUDIO_PLAYER_VIEW, name = "setState", returnType = "V",
             parameters = listOf("Lcom/discord/chat/presentation/message/view/voicemessages/AudioPlayerViewState;", "Z")).method)
-        val onCreate = Fingerprint(definingClass = "Lcom/discord/MainApplication;", name = "onCreate", returnType = "V",
-            parameters = listOf()).method
-        if (afterSuper(onCreate) < 1) throw PatchException("MainApplication.onCreate no longer starts with super.onCreate()")
-        onCreate.addInstructions(afterSuper(onCreate), "invoke-static {p0}, $VOICE_SPEED->init(Landroid/content/Context;)V")
     }
 }
