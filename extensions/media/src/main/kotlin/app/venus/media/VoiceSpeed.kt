@@ -1,7 +1,12 @@
 package app.venus.media
 
 import android.content.Context
+import android.app.DownloadManager
 import android.graphics.Color
+import android.net.Uri
+import android.os.Environment
+import android.view.HapticFeedbackConstants
+import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.GradientDrawable
 import android.os.Handler
 import android.os.Looper
@@ -208,27 +213,53 @@ object VoiceSpeed {
 
     // ----------------------------------------------------------------- the view
 
+    private const val TAG_PAD = 0x7e5a5002
+
     private fun dp(context: Context, value: Int): Int =
         TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, value.toFloat(), context.resources.displayMetrics).toInt()
 
-    private fun chip(context: Context, text: String): TextView {
+    /** Light chat background or dark: the first opaque color behind the view, else the phone's own night mode. */
+    private fun isLight(view: View): Boolean {
+        try {
+            var parent: Any? = view.parent
+            var depth = 0
+            while (parent is View && depth < 12) {
+                val bg = parent.background
+                if (bg is ColorDrawable && Color.alpha(bg.color) > 200) {
+                    val c = bg.color
+                    return (Color.red(c) * 299 + Color.green(c) * 587 + Color.blue(c) * 114) / 1000 > 140
+                }
+                parent = parent.parent
+                depth++
+            }
+        } catch (_: Throwable) { }
+        return (view.resources.configuration.uiMode and 0x30) != 0x20
+    }
+
+    private fun style(view: TextView, light: Boolean, round: Boolean) {
+        val bg = GradientDrawable()
+        bg.cornerRadius = dp(view.context, 14).toFloat()
+        if (round) bg.shape = GradientDrawable.OVAL
+        bg.setColor(if (light) Color.argb(34, 60, 64, 72) else Color.argb(48, 255, 255, 255))
+        view.background = bg
+        view.setTextColor(if (light) Color.rgb(49, 51, 56) else Color.rgb(219, 222, 225))
+    }
+
+    private fun chip(context: Context, text: String, size: Float, bold: Boolean): TextView {
         val t = TextView(context)
         t.text = text
-        t.setTextColor(Color.WHITE)
-        t.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f)
+        t.setTextSize(TypedValue.COMPLEX_UNIT_SP, size)
+        if (bold) t.setTypeface(t.typeface, android.graphics.Typeface.BOLD)
         t.gravity = Gravity.CENTER
         t.isSingleLine = true
         t.includeFontPadding = false
-        t.setPadding(dp(context, 8), dp(context, 3), dp(context, 8), dp(context, 3))
-        val bg = GradientDrawable()
-        bg.cornerRadius = dp(context, 12).toFloat()
-        bg.setColor(Color.argb(170, 30, 31, 34))
-        t.background = bg
+        t.setPadding(0, 0, 0, 0)
+        t.isClickable = true
         return t
     }
 
     /**
-     * Called at the start of AudioPlayerView.setState: puts the controls on the view once, then refreshes them.
+     * Called at the start of AudioPlayerView.setState: puts the control row under the message once, then refreshes it.
      * Never throws; with the plugin off it removes whatever it added.
      */
     @JvmStatic
@@ -239,7 +270,7 @@ object VoiceSpeed {
             val p = prefs()
             var row = view.getTag(TAG) as? LinearLayout
             if (p == null) {
-                if (row != null) row.visibility = View.GONE
+                if (row != null) { row.visibility = View.GONE; padFor(view, false) }
                 return
             }
             if (row == null) {
@@ -250,27 +281,56 @@ object VoiceSpeed {
         } catch (_: Throwable) { }
     }
 
+    /** Room for the row under the bubble, only while it shows. The original bottom padding is remembered. */
+    private fun padFor(view: FrameLayout, show: Boolean) {
+        val context = view.context ?: return
+        var original = view.getTag(TAG_PAD) as? Int
+        if (original == null) { original = view.paddingBottom; view.setTag(TAG_PAD, original) }
+        val wanted = original + (if (show) dp(context, 36) else 0)
+        if (view.paddingBottom != wanted) view.setPadding(view.paddingLeft, view.paddingTop, view.paddingRight, wanted)
+    }
+
     private fun build(view: FrameLayout): LinearLayout? {
         val context = view.context ?: return null
+        val light = isLight(view)
         val row = LinearLayout(context)
         row.orientation = LinearLayout.HORIZONTAL
         row.gravity = Gravity.CENTER_VERTICAL
-        val back = chip(context, "-")
-        val pill = chip(context, "1x")
-        val forward = chip(context, "+")
-        val gap = dp(context, 4)
-        // Fixed widths: Discord's chat layout does not measure this row again when a label changes, so a label that grows
-        // ("1x" to "1.25x") would stay cut at the first width.
-        val backLp = LinearLayout.LayoutParams(dp(context, 46), ViewGroup.LayoutParams.WRAP_CONTENT)
-        backLp.leftMargin = gap
-        val pillLp = LinearLayout.LayoutParams(dp(context, 52), ViewGroup.LayoutParams.WRAP_CONTENT)
-        pillLp.leftMargin = gap
-        val forwardLp = LinearLayout.LayoutParams(dp(context, 46), ViewGroup.LayoutParams.WRAP_CONTENT)
-        forwardLp.leftMargin = gap
-        row.addView(back, backLp)
-        row.addView(pill, pillLp)
-        row.addView(forward, forwardLp)
+        row.layoutDirection = View.LAYOUT_DIRECTION_LTR
+        row.tag = "row"
+
+        val group = LinearLayout(context)
+        group.orientation = LinearLayout.HORIZONTAL
+        group.gravity = Gravity.CENTER_VERTICAL
+        group.tag = "group"
+        val back = chip(context, "-10s", 12f, false)
+        val pill = chip(context, "1x", 12f, true)
+        val forward = chip(context, "+10s", 12f, false)
         back.tag = "back"; pill.tag = "pill"; forward.tag = "forward"
+        style(back, light, false); style(pill, light, false); style(forward, light, false)
+        val height = dp(context, 28)
+        val gap = dp(context, 6)
+        // Fixed sizes: Discord's chat layout does not measure this row again when a label changes, so a label that grows
+        // ("1x" to "1.25x") would stay cut at the first width.
+        val backLp = LinearLayout.LayoutParams(dp(context, 46), height)
+        val pillLp = LinearLayout.LayoutParams(dp(context, 52), height)
+        pillLp.leftMargin = gap; pillLp.rightMargin = gap
+        val forwardLp = LinearLayout.LayoutParams(dp(context, 46), height)
+        group.addView(back, backLp)
+        group.addView(pill, pillLp)
+        group.addView(forward, forwardLp)
+
+        val spacer = View(context)
+        val spacerLp = LinearLayout.LayoutParams(0, 1, 1f)
+        val download = chip(context, "\u2193", 17f, true)
+        download.tag = "download"
+        style(download, light, true)
+        val downloadLp = LinearLayout.LayoutParams(dp(context, 30), dp(context, 30))
+        downloadLp.rightMargin = dp(context, 8)
+
+        row.addView(group, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT))
+        row.addView(spacer, spacerLp)
+        row.addView(download, downloadLp)
 
         pill.setOnClickListener {
             val p = prefs() ?: return@setOnClickListener
@@ -289,14 +349,32 @@ object VoiceSpeed {
         }
         back.setOnClickListener { val p = prefs(); if (p != null) seekBy(view, -skipSeconds(p) * 1000L) }
         forward.setOnClickListener { val p = prefs(); if (p != null) seekBy(view, skipSeconds(p) * 1000L) }
+        download.setOnClickListener { saveAudio(view, download) }
 
-        val params = FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
-            Gravity.END or Gravity.TOP)
-        params.topMargin = dp(context, 2)
-        params.rightMargin = dp(context, 6)
+        val params = FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(context, 32), Gravity.BOTTOM)
         view.addView(row, params)
-        row.elevation = dp(context, 4).toFloat()
         return row
+    }
+
+    /** Saves the original file to Downloads with Android's own downloader, which shows its notification. */
+    private fun saveAudio(view: View, button: TextView) {
+        try {
+            val url = call(fieldOf(view, "state"), "getSourceUrl") as? String ?: return
+            val uri = Uri.parse(url)
+            if (uri.scheme != "https") return
+            var name = uri.lastPathSegment ?: "voice-message.ogg"
+            @Suppress("PLATFORM_CLASS_MAPPED_TO_KOTLIN", "CAST_NEVER_SUCCEEDS")
+            if ((name as java.lang.String).indexOf(46) < 0) name = name + ".ogg"
+            val request = DownloadManager.Request(uri)
+            request.setTitle(name)
+            request.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
+            request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, name)
+            val manager = view.context.getSystemService(Context.DOWNLOAD_SERVICE) as? DownloadManager ?: return
+            manager.enqueue(request)
+            button.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+            button.text = "\u2713"
+            main.postDelayed({ button.text = "\u2193" }, 1500L)
+        } catch (_: Throwable) { }
     }
 
     private fun refresh(view: FrameLayout, row: LinearLayout, p: JSONObject) {
@@ -319,18 +397,34 @@ object VoiceSpeed {
             val paused = current && longOf(call(player(), "currentPositionMs")) > 0L
             playing || paused
         }
-        row.visibility = if (longEnough && active) View.VISIBLE else View.GONE
+        val showControls = longEnough && active
+        val showDownload = p.optBoolean("voiceDownload", false)
         val showSkip = p.optBoolean("voiceSpeedShowSkip", true)
         val seconds = skipSeconds(p)
         var i = 0
         while (i < row.childCount) {
             val child = row.getChildAt(i)
             when (child.tag) {
-                "pill" -> (child as TextView).text = label(if (current) speed else if (speedFor == null) defaultSpeed(p) else speed)
-                "back" -> { (child as TextView).text = "-" + seconds + "s"; child.visibility = if (showSkip) View.VISIBLE else View.GONE }
-                "forward" -> { (child as TextView).text = "+" + seconds + "s"; child.visibility = if (showSkip) View.VISIBLE else View.GONE }
+                "group" -> {
+                    child.visibility = if (showControls) View.VISIBLE else View.INVISIBLE
+                    val group = child as LinearLayout
+                    var j = 0
+                    while (j < group.childCount) {
+                        val c = group.getChildAt(j)
+                        when (c.tag) {
+                            "pill" -> (c as TextView).text = label(if (current) speed else if (speedFor == null) defaultSpeed(p) else speed)
+                            "back" -> { (c as TextView).text = "-" + seconds + "s"; c.visibility = if (showSkip) View.VISIBLE else View.GONE }
+                            "forward" -> { (c as TextView).text = "+" + seconds + "s"; c.visibility = if (showSkip) View.VISIBLE else View.GONE }
+                        }
+                        j++
+                    }
+                }
+                "download" -> child.visibility = if (showDownload) View.VISIBLE else View.GONE
             }
             i++
         }
+        val show = showControls || showDownload
+        row.visibility = if (show) View.VISIBLE else View.GONE
+        padFor(view, show)
     }
 }
