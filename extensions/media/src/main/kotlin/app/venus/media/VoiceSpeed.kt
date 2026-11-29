@@ -148,17 +148,34 @@ object VoiceSpeed {
             val exo = fieldOf(player(), "exoPlayer") ?: return
             val paramsClass = classOf("com.google.android.exoplayer2.PlaybackParameters") ?: return
             val params = paramsClass.getConstructor(java.lang.Float.TYPE, java.lang.Float.TYPE).newInstance(value, 1f)
+            // Discord's build renames ExoPlayer's methods (setPlaybackParameters is "e0"), so the setter is found by its
+            // signature: public, returns nothing, takes one PlaybackParameters.
             val methods = exo.javaClass.methods
             var i = 0
             while (i < methods.size) {
                 val m = methods[i]
-                @Suppress("PLATFORM_CLASS_MAPPED_TO_KOTLIN", "CAST_NEVER_SUCCEEDS")
-                val n = m.name as java.lang.String
-                if (n.equals("setPlaybackParameters") && m.parameterTypes.size == 1 && m.parameterTypes[0] == paramsClass) {
+                val types = m.parameterTypes
+                if (types.size == 1 && types[0] == paramsClass && m.returnType == Void.TYPE && !java.lang.reflect.Modifier.isStatic(m.modifiers)) {
                     m.invoke(exo, params)
                     return
                 }
                 i++
+            }
+            var type: Class<*>? = exo.javaClass
+            while (type != null) {
+                val declared = type.declaredMethods
+                var j = 0
+                while (j < declared.size) {
+                    val m = declared[j]
+                    val types = m.parameterTypes
+                    if (types.size == 1 && types[0] == paramsClass && m.returnType == Void.TYPE && !java.lang.reflect.Modifier.isStatic(m.modifiers)) {
+                        m.isAccessible = true
+                        m.invoke(exo, params)
+                        return
+                    }
+                    j++
+                }
+                type = type.superclass
             }
         } catch (_: Throwable) { }
     }
@@ -200,6 +217,8 @@ object VoiceSpeed {
         t.setTextColor(Color.WHITE)
         t.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f)
         t.gravity = Gravity.CENTER
+        t.isSingleLine = true
+        t.includeFontPadding = false
         t.setPadding(dp(context, 8), dp(context, 3), dp(context, 8), dp(context, 3))
         val bg = GradientDrawable()
         bg.cornerRadius = dp(context, 12).toFloat()
@@ -240,11 +259,17 @@ object VoiceSpeed {
         val pill = chip(context, "1x")
         val forward = chip(context, "+")
         val gap = dp(context, 4)
-        val lp = LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT)
-        lp.leftMargin = gap
-        row.addView(back, LinearLayout.LayoutParams(lp))
-        row.addView(pill, LinearLayout.LayoutParams(lp))
-        row.addView(forward, LinearLayout.LayoutParams(lp))
+        // Fixed widths: Discord's chat layout does not measure this row again when a label changes, so a label that grows
+        // ("1x" to "1.25x") would stay cut at the first width.
+        val backLp = LinearLayout.LayoutParams(dp(context, 46), ViewGroup.LayoutParams.WRAP_CONTENT)
+        backLp.leftMargin = gap
+        val pillLp = LinearLayout.LayoutParams(dp(context, 52), ViewGroup.LayoutParams.WRAP_CONTENT)
+        pillLp.leftMargin = gap
+        val forwardLp = LinearLayout.LayoutParams(dp(context, 46), ViewGroup.LayoutParams.WRAP_CONTENT)
+        forwardLp.leftMargin = gap
+        row.addView(back, backLp)
+        row.addView(pill, pillLp)
+        row.addView(forward, forwardLp)
         back.tag = "back"; pill.tag = "pill"; forward.tag = "forward"
 
         pill.setOnClickListener {
