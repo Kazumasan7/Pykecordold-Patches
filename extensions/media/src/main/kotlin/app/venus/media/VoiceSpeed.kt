@@ -368,6 +368,8 @@ object VoiceSpeed {
     private fun build(view: FrameLayout): LinearLayout? {
         val context = view.context ?: return null
         val light = isLight(view)
+        // The row and the arrow sit in the bottom padding, which a ViewGroup clips its children to by default: that hid them.
+        view.clipToPadding = false
         val row = LinearLayout(context)
         row.orientation = LinearLayout.HORIZONTAL
         row.gravity = Gravity.CENTER_VERTICAL
