@@ -216,6 +216,7 @@ object VoiceSpeed {
     fun attach(view: View?) {
         try {
             if (view !is FrameLayout) return
+            if (appContext == null) appContext = view.context?.applicationContext
             val p = prefs()
             var row = view.getTag(TAG) as? LinearLayout
             if (p == null) {
