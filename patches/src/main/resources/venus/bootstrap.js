@@ -71,6 +71,8 @@
     if (features.channelPermissions) selectModules([10596]);
     if (features.quoteSelection) selectModules([9978, 12337, 12848]);
     if (features.requestFilter) selectModules([584, 4855, 7293]);
+    if (features.autoTranslateOutgoing) selectModules([7445, 12337, 12848, 10596, 2068]);
+    if (features.dialectSlang) selectModules([8013, 9978]);
     if (features.radialStatus) selectModules([15194, 5207]);
     if (features.chatExport) selectModules([10596, 17245, 10780]);
     if (features.dmCategories) selectModules([17165, 2068, 1392, 10596, 17174, 17160]);
@@ -112,7 +114,7 @@
         accountSwitcher:false, accountSwitcherYouBar:true, accountSwitcherShare:false, accountSwitcherNotify:true, appIcons:false, nitroThemes:false, customThemes:false, customThemesBackground:true, materialYou:false, materialYouColor:"wallpaper", materialYouTint:"balanced",
         iconPacks:false, iconPacksTheme:true,
         messageHighlight:false, messageHighlightThickness:2, messageHighlightBrightness:50, messageHighlightPingColor:"default", serverInfo:false, serverInfoFriends:true, serverEdit:false,
-        fixEmbeds:false, fixEmbedsSites:"", fixEmbedsOptions:"", tenorGifs:false, tenorGifsSource:"both", hideBlocked:false, hideBlockedBlocked:true, hideBlockedIgnored:true, hideBlockedReplies:false, hideBlockedCloseDms:false, bulkDelete:false, bulkDeleteConfirm:true, bulkDeleteIncludeCached:true, experiments:false, noHandsfree:false, voiceOptions:false, voiceOptionsVolume:false, voiceOptionsVolumeLevel:50, voiceOptionsOutput:"default", voiceOptionsJoinSound:true, voiceOptionsLeaveSound:true, voiceOptionsSoundVolume:100, voiceOptionsExit:false, voiceOptionsExitSound:"", cleanChannels:false, cleanChannelsEmoji:true, cleanChannelsSymbols:true, cleanChannelsFonts:true, cleanChannelsSpaces:false, anonFiles:false, staffTag:false, staffTagOwner:true, staffTagAdmin:true, staffTagManager:true, staffTagMod:true, staffTagCrown:true, removedAlerts:false, removedAlertsFriends:true, removedAlertsServers:true, removedAlertsClosed:true, removedAlertsPush:false, fullImages:false, fullImagesChat:true, fullImagesViewer:true, fullImagesGifs:false, fullImagesAvatars:true, alwaysTrust:false, alwaysTrustLinks:true, alwaysTrustFiles:true, noConfirmPin:false, clickableMentions:false, expandBar:false, expandBarSending:true, expandBarChats:true, silentLeave:false, silentEdit:false, silentEditNotice:true, silentDelete:false, localEdit:false, localEditMark:true, guildLurk:false, guildLurkIds:"", quietReplies:false, viewRaw:false, viewRawMessages:true, viewRawChannels:true, viewRawServers:true, viewRawPeople:true, viewRawRoles:true, viewRawHideContact:true, viewRawWrap:true, timeoutDuration:false, dndBanners:false, voiceDownload:false, cloneExpressions:false, listenAlong:false, listenAlongOffset:0, backgroundMedia:false, backgroundMediaAudio:true, backgroundMediaVideo:true, backgroundMediaSkip:10, landscapeFull:false, quietRepliesGuilds:true, quietRepliesGroups:true, quietRepliesMentioned:false, compressUploads:false, compressUploadsPhotos:true, compressUploadsVideos:true, compressUploadsAudio:true, hideAnything:false, hideAnythingSpots:"", fakeDeafen:false, fakeDeafenMuteMic:true, showPerms:false, showPermsInvert:false, showPermsOnlyAdmin:false, showPermsAdminAll:true, showPermsDot:true, showPermsCount:true, showPermsOnlyKey:false, markdownBar:false, showMeYourName:false, betterRoleContext:false, customStatusPresets:false, customStatusPresetsList:"[]", textReplace:false, textReplaceRules:"[]", customRpc:false, customRpcList:"[]", quickReplies:false, quickRepliesList:"[]", channelPermissions:false, channelPermissionsVoice:true, channelPermissionsRaw:false, quoteSelection:false, quoteSelectionAction:"ask", quoteSelectionKeepReply:true, quoteSelectionAddQuote:true, quoteSelectionAuthor:false, quoteSelectionStyle:"lines", requestFilter:false, requestFilterAction:"notify", requestFilterDryRun:true, requestFilterNoMutualServers:false, requestFilterMinMutual:0, requestFilterMinAge:0, requestFilterNoMutualFriends:false, requestFilterLog:"[]", textReplaceCode:true, chatExport:false, chatExportPrefs:"{}", radialStatus:false, radialStatusColors:"{}", radialStatusOffline:true, radialStatusChat:true, radialStatusGap:true, radialStatusThick:false, restartButton:false, restartButtonConfirm:true, showToken:false, showTokenConfirm:true, dmCategories:false, dmCategoriesList:"[]", dmCategoriesChip:false, dmCategoriesHeaders:false, showMeYourNameOrder:"custom,friend,server,display,username", showMeYourNameCustom:"{}", showMeYourNameUseCustom:true, showMeYourNameMode:"all", showMeYourNameUseServer:true, showMeYourNameUseFriend:true, showMeYourNameUseDisplay:true, showMeYourNameUseUsername:true, showMeYourNameMessages:true, showMeYourNameReplies:true, showMeYourNameMembers:true, showMeYourNameMentions:true, showMeYourNameTyping:true, showMeYourNameOther:true, language:"auto", hiddenFeatures:"",
+        fixEmbeds:false, fixEmbedsSites:"", fixEmbedsOptions:"", tenorGifs:false, tenorGifsSource:"both", hideBlocked:false, hideBlockedBlocked:true, hideBlockedIgnored:true, hideBlockedReplies:false, hideBlockedCloseDms:false, bulkDelete:false, bulkDeleteConfirm:true, bulkDeleteIncludeCached:true, experiments:false, noHandsfree:false, voiceOptions:false, voiceOptionsVolume:false, voiceOptionsVolumeLevel:50, voiceOptionsOutput:"default", voiceOptionsJoinSound:true, voiceOptionsLeaveSound:true, voiceOptionsSoundVolume:100, voiceOptionsExit:false, voiceOptionsExitSound:"", cleanChannels:false, cleanChannelsEmoji:true, cleanChannelsSymbols:true, cleanChannelsFonts:true, cleanChannelsSpaces:false, anonFiles:false, staffTag:false, staffTagOwner:true, staffTagAdmin:true, staffTagManager:true, staffTagMod:true, staffTagCrown:true, removedAlerts:false, removedAlertsFriends:true, removedAlertsServers:true, removedAlertsClosed:true, removedAlertsPush:false, fullImages:false, fullImagesChat:true, fullImagesViewer:true, fullImagesGifs:false, fullImagesAvatars:true, alwaysTrust:false, alwaysTrustLinks:true, alwaysTrustFiles:true, noConfirmPin:false, clickableMentions:false, expandBar:false, expandBarSending:true, expandBarChats:true, silentLeave:false, silentEdit:false, silentEditNotice:true, silentDelete:false, localEdit:false, localEditMark:true, guildLurk:false, guildLurkIds:"", quietReplies:false, viewRaw:false, viewRawMessages:true, viewRawChannels:true, viewRawServers:true, viewRawPeople:true, viewRawRoles:true, viewRawHideContact:true, viewRawWrap:true, timeoutDuration:false, dndBanners:false, voiceDownload:false, cloneExpressions:false, listenAlong:false, listenAlongOffset:0, backgroundMedia:false, backgroundMediaAudio:true, backgroundMediaVideo:true, backgroundMediaSkip:10, landscapeFull:false, quietRepliesGuilds:true, quietRepliesGroups:true, quietRepliesMentioned:false, compressUploads:false, compressUploadsPhotos:true, compressUploadsVideos:true, compressUploadsAudio:true, hideAnything:false, hideAnythingSpots:"", fakeDeafen:false, fakeDeafenMuteMic:true, showPerms:false, showPermsInvert:false, showPermsOnlyAdmin:false, showPermsAdminAll:true, showPermsDot:true, showPermsCount:true, showPermsOnlyKey:false, markdownBar:false, showMeYourName:false, betterRoleContext:false, customStatusPresets:false, customStatusPresetsList:"[]", textReplace:false, textReplaceRules:"[]", customRpc:false, customRpcList:"[]", quickReplies:false, quickRepliesList:"[]", channelPermissions:false, channelPermissionsVoice:true, channelPermissionsRaw:false, quoteSelection:false, quoteSelectionAction:"ask", quoteSelectionKeepReply:true, quoteSelectionAddQuote:true, quoteSelectionAuthor:false, quoteSelectionStyle:"lines", requestFilter:false, requestFilterAction:"notify", requestFilterDryRun:true, requestFilterNoMutualServers:false, requestFilterMinMutual:0, requestFilterMinAge:0, requestFilterNoMutualFriends:false, requestFilterLog:"[]", autoTranslateOutgoing:false, autoTranslateOutgoingLanguage:"en", autoTranslateOutgoingPreview:true, autoTranslateOutgoingCommands:true, autoTranslateOutgoingProvider:"free", autoTranslateOutgoingKey:"", autoTranslateOutgoingUrl:"", autoTranslateOutgoingRules:"[]", dialectSlang:false, dialectSlangInline:false, dialectSlangLanguage:"both", dialectSlangOnline:false, dialectSlangProvider:"urban", dialectSlangCustom:"[]", textReplaceCode:true, chatExport:false, chatExportPrefs:"{}", radialStatus:false, radialStatusColors:"{}", radialStatusOffline:true, radialStatusChat:true, radialStatusGap:true, radialStatusThick:false, restartButton:false, restartButtonConfirm:true, showToken:false, showTokenConfirm:true, dmCategories:false, dmCategoriesList:"[]", dmCategoriesChip:false, dmCategoriesHeaders:false, showMeYourNameOrder:"custom,friend,server,display,username", showMeYourNameCustom:"{}", showMeYourNameUseCustom:true, showMeYourNameMode:"all", showMeYourNameUseServer:true, showMeYourNameUseFriend:true, showMeYourNameUseDisplay:true, showMeYourNameUseUsername:true, showMeYourNameMessages:true, showMeYourNameReplies:true, showMeYourNameMembers:true, showMeYourNameMentions:true, showMeYourNameTyping:true, showMeYourNameOther:true, language:"auto", hiddenFeatures:"",
         hypeSquad:false, customIdle:false, customIdleMinutes:10, pauseInvites:false, fastDeleteChannels:false, fastDeleteChannelsConfirm:true, fastDeleteChannelsMenu:true, mutualGroupDMs:false, platformSpoof:false, platformSpoofDevice:"desktop" };
     // The settings every feature starts from, for Reset to defaults on the Backup page.
     let DEFAULT_SETTINGS = null;
@@ -130,7 +132,7 @@
             accountSwitcher: false, accountSwitcherYouBar: true, accountSwitcherShare: false, accountSwitcherNotify: true, appIcons: false, nitroThemes: false, customThemes: false, customThemesBackground: true, materialYou: false, materialYouColor: "wallpaper", materialYouTint: "balanced",
             iconPacks: false, iconPacksTheme: true,
             messageHighlight: false, messageHighlightThickness: 2, messageHighlightBrightness: 50, messageHighlightPingColor: "default", serverInfo: false, serverInfoFriends: true, serverEdit: false,
-            fixEmbeds: false, fixEmbedsSites: "", fixEmbedsOptions: "", tenorGifs: false, tenorGifsSource: "both", hideBlocked: false, hideBlockedBlocked: true, hideBlockedIgnored: true, hideBlockedReplies: false, hideBlockedCloseDms: false, bulkDelete: false, bulkDeleteConfirm: true, bulkDeleteIncludeCached: true, experiments: false, noHandsfree: false, voiceOptions: false, voiceOptionsVolume: false, voiceOptionsVolumeLevel: 50, voiceOptionsOutput: "default", voiceOptionsJoinSound: true, voiceOptionsLeaveSound: true, voiceOptionsSoundVolume: 100, voiceOptionsExit: false, voiceOptionsExitSound: "", cleanChannels: false, cleanChannelsEmoji: true, cleanChannelsSymbols: true, cleanChannelsFonts: true, cleanChannelsSpaces: false, anonFiles: false, staffTag: false, staffTagOwner: true, staffTagAdmin: true, staffTagManager: true, staffTagMod: true, staffTagCrown: true, removedAlerts: false, removedAlertsFriends: true, removedAlertsServers: true, removedAlertsClosed: true, removedAlertsPush: false, fullImages: false, fullImagesChat: true, fullImagesViewer: true, fullImagesGifs: false, fullImagesAvatars: true, alwaysTrust: false, alwaysTrustLinks: true, alwaysTrustFiles: true, noConfirmPin: false, clickableMentions: false, expandBar: false, expandBarSending: true, expandBarChats: true, silentLeave: false, silentEdit: false, silentEditNotice: true, silentDelete: false, localEdit: false, localEditMark: true, guildLurk: false, guildLurkIds: "", quietReplies: false, viewRaw: false, viewRawMessages: true, viewRawChannels: true, viewRawServers: true, viewRawPeople: true, viewRawRoles: true, viewRawHideContact: true, viewRawWrap: true, timeoutDuration: false, dndBanners: false, voiceDownload: false, cloneExpressions: false, listenAlong: false, listenAlongOffset: 0, backgroundMedia: false, backgroundMediaAudio: true, backgroundMediaVideo: true, backgroundMediaSkip: 10, landscapeFull: false, quietRepliesGuilds: true, quietRepliesGroups: true, quietRepliesMentioned: false, compressUploads: false, compressUploadsPhotos: true, compressUploadsVideos: true, compressUploadsAudio: true, hideAnything: false, hideAnythingSpots: "", fakeDeafen: false, fakeDeafenMuteMic: true, showPerms: false, showPermsInvert: false, showPermsOnlyAdmin: false, showPermsAdminAll: true, showPermsDot: true, showPermsCount: true, showPermsOnlyKey: false, markdownBar: false, showMeYourName: false, betterRoleContext: false, customStatusPresets: false, customStatusPresetsList: "[]", textReplace: false, textReplaceRules: "[]", customRpc: false, customRpcList: "[]", quickReplies: false, quickRepliesList: "[]", channelPermissions: false, channelPermissionsVoice: true, channelPermissionsRaw: false, quoteSelection: false, quoteSelectionAction: "ask", quoteSelectionKeepReply: true, quoteSelectionAddQuote: true, quoteSelectionAuthor: false, quoteSelectionStyle: "lines", requestFilter: false, requestFilterAction: "notify", requestFilterDryRun: true, requestFilterNoMutualServers: false, requestFilterMinMutual: 0, requestFilterMinAge: 0, requestFilterNoMutualFriends: false, requestFilterLog: "[]", textReplaceCode: true, chatExport: false, chatExportPrefs: "{}", radialStatus: false, radialStatusColors: "{}", radialStatusOffline: true, radialStatusChat: true, radialStatusGap: true, radialStatusThick: false, restartButton: false, restartButtonConfirm: true, showToken: false, showTokenConfirm: true, dmCategories: false, dmCategoriesList: "[]", dmCategoriesChip: false, dmCategoriesHeaders: false, showMeYourNameOrder: "custom,friend,server,display,username", showMeYourNameCustom: "{}", showMeYourNameUseCustom: true, showMeYourNameMode: "all", showMeYourNameUseServer: true, showMeYourNameUseFriend: true, showMeYourNameUseDisplay: true, showMeYourNameUseUsername: true, showMeYourNameMessages: true, showMeYourNameReplies: true, showMeYourNameMembers: true, showMeYourNameMentions: true, showMeYourNameTyping: true, showMeYourNameOther: true, language: "auto", hiddenFeatures: "",
+            fixEmbeds: false, fixEmbedsSites: "", fixEmbedsOptions: "", tenorGifs: false, tenorGifsSource: "both", hideBlocked: false, hideBlockedBlocked: true, hideBlockedIgnored: true, hideBlockedReplies: false, hideBlockedCloseDms: false, bulkDelete: false, bulkDeleteConfirm: true, bulkDeleteIncludeCached: true, experiments: false, noHandsfree: false, voiceOptions: false, voiceOptionsVolume: false, voiceOptionsVolumeLevel: 50, voiceOptionsOutput: "default", voiceOptionsJoinSound: true, voiceOptionsLeaveSound: true, voiceOptionsSoundVolume: 100, voiceOptionsExit: false, voiceOptionsExitSound: "", cleanChannels: false, cleanChannelsEmoji: true, cleanChannelsSymbols: true, cleanChannelsFonts: true, cleanChannelsSpaces: false, anonFiles: false, staffTag: false, staffTagOwner: true, staffTagAdmin: true, staffTagManager: true, staffTagMod: true, staffTagCrown: true, removedAlerts: false, removedAlertsFriends: true, removedAlertsServers: true, removedAlertsClosed: true, removedAlertsPush: false, fullImages: false, fullImagesChat: true, fullImagesViewer: true, fullImagesGifs: false, fullImagesAvatars: true, alwaysTrust: false, alwaysTrustLinks: true, alwaysTrustFiles: true, noConfirmPin: false, clickableMentions: false, expandBar: false, expandBarSending: true, expandBarChats: true, silentLeave: false, silentEdit: false, silentEditNotice: true, silentDelete: false, localEdit: false, localEditMark: true, guildLurk: false, guildLurkIds: "", quietReplies: false, viewRaw: false, viewRawMessages: true, viewRawChannels: true, viewRawServers: true, viewRawPeople: true, viewRawRoles: true, viewRawHideContact: true, viewRawWrap: true, timeoutDuration: false, dndBanners: false, voiceDownload: false, cloneExpressions: false, listenAlong: false, listenAlongOffset: 0, backgroundMedia: false, backgroundMediaAudio: true, backgroundMediaVideo: true, backgroundMediaSkip: 10, landscapeFull: false, quietRepliesGuilds: true, quietRepliesGroups: true, quietRepliesMentioned: false, compressUploads: false, compressUploadsPhotos: true, compressUploadsVideos: true, compressUploadsAudio: true, hideAnything: false, hideAnythingSpots: "", fakeDeafen: false, fakeDeafenMuteMic: true, showPerms: false, showPermsInvert: false, showPermsOnlyAdmin: false, showPermsAdminAll: true, showPermsDot: true, showPermsCount: true, showPermsOnlyKey: false, markdownBar: false, showMeYourName: false, betterRoleContext: false, customStatusPresets: false, customStatusPresetsList: "[]", textReplace: false, textReplaceRules: "[]", customRpc: false, customRpcList: "[]", quickReplies: false, quickRepliesList: "[]", channelPermissions: false, channelPermissionsVoice: true, channelPermissionsRaw: false, quoteSelection: false, quoteSelectionAction: "ask", quoteSelectionKeepReply: true, quoteSelectionAddQuote: true, quoteSelectionAuthor: false, quoteSelectionStyle: "lines", requestFilter: false, requestFilterAction: "notify", requestFilterDryRun: true, requestFilterNoMutualServers: false, requestFilterMinMutual: 0, requestFilterMinAge: 0, requestFilterNoMutualFriends: false, requestFilterLog: "[]", autoTranslateOutgoing: false, autoTranslateOutgoingLanguage: "en", autoTranslateOutgoingPreview: true, autoTranslateOutgoingCommands: true, autoTranslateOutgoingProvider: "free", autoTranslateOutgoingKey: "", autoTranslateOutgoingUrl: "", autoTranslateOutgoingRules: "[]", dialectSlang: false, dialectSlangInline: false, dialectSlangLanguage: "both", dialectSlangOnline: false, dialectSlangProvider: "urban", dialectSlangCustom: "[]", textReplaceCode: true, chatExport: false, chatExportPrefs: "{}", radialStatus: false, radialStatusColors: "{}", radialStatusOffline: true, radialStatusChat: true, radialStatusGap: true, radialStatusThick: false, restartButton: false, restartButtonConfirm: true, showToken: false, showTokenConfirm: true, dmCategories: false, dmCategoriesList: "[]", dmCategoriesChip: false, dmCategoriesHeaders: false, showMeYourNameOrder: "custom,friend,server,display,username", showMeYourNameCustom: "{}", showMeYourNameUseCustom: true, showMeYourNameMode: "all", showMeYourNameUseServer: true, showMeYourNameUseFriend: true, showMeYourNameUseDisplay: true, showMeYourNameUseUsername: true, showMeYourNameMessages: true, showMeYourNameReplies: true, showMeYourNameMembers: true, showMeYourNameMentions: true, showMeYourNameTyping: true, showMeYourNameOther: true, language: "auto", hiddenFeatures: "",
             hypeSquad: false, customIdle: false, customIdleMinutes: 10, pauseInvites: false, fastDeleteChannels: false, fastDeleteChannelsConfirm: true, fastDeleteChannelsMenu: true, mutualGroupDMs: false, platformSpoof: false, platformSpoofDevice: "desktop"
         }));
     }
@@ -208,6 +210,8 @@
     const TENOR_SOURCES = ["both", "tenor"];
     const QS_ACTIONS = ["ask", "quote", "reply"], QS_STYLES = ["lines", "block"];
     const RF_ACTIONS_EARLY = ["notify", "decline"];
+    const ATO_PROVIDERS = ["free", "google", "deepl", "libre"], ATO_MAX_RULES = 100, ATO_KEY_MAX = 200, ATO_URL_MAX = 300;
+    const DSE_LANGS = ["both", "ar", "en"], DSE_PROVIDERS = ["urban", "dictionary"], DSE_MAX = 300, DSE_TERM_MAX = 40;
     // Where Use your phone's font / emojis get their look: the phone's own, or a font file you imported.
     const FONT_SOURCES = ["phone", "file"];
     // Left bar thickness multiplier (1x = 2dp default, 2x = 4dp, 3x = 6dp, 4x = 8dp) and highlight color presets (#60).
@@ -341,6 +345,7 @@
         const owner = key && key !== "*" ? featureFor(key) : null;
         if (owner === "customRpc" && typeof crpcSoon === "function") crpcSoon();
         if (owner === "requestFilter" && typeof rfSync === "function") rfSync();
+        if (owner === "autoTranslateOutgoing" && typeof atoSync === "function") atoSync();
         listeners.forEach(entry => {
             if (!entry.key || key === "*" || entry.key === key || owner && entry.key === owner) entry.fn();
         });
@@ -468,7 +473,7 @@
         if (key === "readAllMode" && !READ_ALL_MODES.includes(value) || key === "gestureOwn" && !GESTURE_OWN_MODES.includes(value) ||
             key === "translateTarget" && !TRANSLATE_TARGETS.includes(value) || key === "translateLanguage" && !TRANSLATE_LANGUAGES.includes(value) || key === "translateMode" && !TRANSLATE_MODES.includes(value) || key === "translateAsk" && !TRANSLATE_ASKS.includes(value) || key === "tenorGifsSource" && !TENOR_SOURCES.includes(value) || key === "voiceOptionsOutput" && !VOICE_OUTPUTS.includes(value) || key === "voiceOptionsExitSound" && !(value === "" || typeof value === "string" && VOICE_SOUND_ID.test(value)) ||
             (key === "systemFontSource" || key === "systemEmojiSource") && !FONT_SOURCES.includes(value) ||
-            key === "messageHighlightThickness" && !HIGHLIGHT_THICKNESSES.includes(value) || key === "quoteSelectionAction" && !QS_ACTIONS.includes(value) || key === "quoteSelectionStyle" && !QS_STYLES.includes(value) || key === "requestFilterAction" && !RF_ACTIONS_EARLY.includes(value) || key === "language" && !isLanguage(value)) return undefined;
+            key === "messageHighlightThickness" && !HIGHLIGHT_THICKNESSES.includes(value) || key === "quoteSelectionAction" && !QS_ACTIONS.includes(value) || key === "quoteSelectionStyle" && !QS_STYLES.includes(value) || key === "requestFilterAction" && !RF_ACTIONS_EARLY.includes(value) || key === "autoTranslateOutgoingLanguage" && !TRANSLATE_LANGUAGES.includes(value) || key === "autoTranslateOutgoingProvider" && !ATO_PROVIDERS.includes(value) || key === "dialectSlangLanguage" && !DSE_LANGS.includes(value) || key === "dialectSlangProvider" && !DSE_PROVIDERS.includes(value) || key === "language" && !isLanguage(value)) return undefined;
         if (key === "messageHighlightPingColor" || key === "noDeleteColor") return isHighlightColor(value) ? normalizeHighlightColor(value) : undefined;
         if (key === "messageHighlightBrightness" || key === "noDeleteBrightness") return brightness(value);
         if (key === "noDeleteLimit") return deleteLimit(value);
@@ -490,6 +495,10 @@
         if (key === "customRpcList") return crpcText(value);
         if (key === "quickRepliesList") return qrText(value);
         if (key === "requestFilterLog") return rfText(value);
+        if (key === "autoTranslateOutgoingRules") return atoText(value);
+        if (key === "autoTranslateOutgoingKey") return atoKeyText(value);
+        if (key === "autoTranslateOutgoingUrl") return atoUrlText(value);
+        if (key === "dialectSlangCustom") return dseText(value);
         if (key === "requestFilterMinMutual") return Number.isInteger(value) && value >= 0 && value <= 100 ? value : undefined;
         if (key === "requestFilterMinAge") return Number.isInteger(value) && value >= 0 && value <= 3650 ? value : undefined;
         if (key === "radialStatusColors") return rsColorsText(value);
@@ -540,7 +549,7 @@
             settings.readAllMode = value; dirty.add(key); save(); notify(key); return true;
         }
         // Showmeyourname: the order of the four names and how many to show are text settings, not switches.
-        if (key === "showMeYourNameOrder" || key === "showMeYourNameMode" || key === "showMeYourNameCustom" || key === "customStatusPresetsList" || key === "dmCategoriesList" || key === "textReplaceRules" || key === "radialStatusColors" || key === "chatExportPrefs" || key === "customRpcList" || key === "quickRepliesList" || key === "requestFilterLog" || key === "requestFilterMinMutual" || key === "requestFilterMinAge" || key === "requestFilterAction") {
+        if (key === "showMeYourNameOrder" || key === "showMeYourNameMode" || key === "showMeYourNameCustom" || key === "customStatusPresetsList" || key === "dmCategoriesList" || key === "textReplaceRules" || key === "radialStatusColors" || key === "chatExportPrefs" || key === "customRpcList" || key === "quickRepliesList" || key === "requestFilterLog" || key === "requestFilterMinMutual" || key === "requestFilterMinAge" || key === "requestFilterAction" || key === "autoTranslateOutgoingRules" || key === "autoTranslateOutgoingKey" || key === "autoTranslateOutgoingUrl" || key === "autoTranslateOutgoingLanguage" || key === "autoTranslateOutgoingProvider" || key === "dialectSlangCustom" || key === "dialectSlangLanguage" || key === "dialectSlangProvider") {
             const clean = acceptedSetting(key, value);
             if (clean === undefined) return false;
             if (settings[key] === clean && status.storage !== "loading" && status.storage !== "waiting") return true;
@@ -1224,7 +1233,7 @@
     const featureFor = key => {
         const cached = featureTable[key];
         if (cached !== undefined) return cached;
-        return featureTable[key] = key === "reviewWarning" ? "reviewDB" : key === "emojis" || key === "stickers" || key === "hyperlinks" ? "freeNitro" : /^noDelete[A-Z]/.test(key) ? "noDelete" : /^pi[A-Z]/.test(key) ? "platformIndicators" : key === "pastelAll" || key === "pastelContent" ? "pastelize" : key === "readAllMode" ? "readAll" : /^compressUploads[A-Z]/.test(key) ? "compressUploads" : /^quests[A-Z]/.test(key) ? "quests" : /^badges[A-Z]/.test(key) ? "badges" : /^gesture[A-Z]/.test(key) ? "gestures" : /^translate[A-Z]/.test(key) ? "translate" : /^removedAlerts[A-Z]/.test(key) ? "removedAlerts" : /^userNotif[A-Z]/.test(key) ? "userNotif" : /^accountSwitcher[A-Z]/.test(key) ? "accountSwitcher" : /^hiddenChannels[A-Z]/.test(key) ? "hiddenChannels" : /^customThemes[A-Z]/.test(key) ? "customThemes" : /^materialYou[A-Z]/.test(key) ? "materialYou" : /^iconPacks[A-Z]/.test(key) ? "iconPacks" : /^messageHighlight[A-Z]/.test(key) ? "messageHighlight" : /^serverInfo[A-Z]/.test(key) ? "serverInfo" : /^fixEmbeds[A-Z]/.test(key) ? "fixEmbeds" : /^tenorGifs[A-Z]/.test(key) ? "tenorGifs" : /^hideBlocked[A-Z]/.test(key) ? "hideBlocked" : /^bulkDelete[A-Z]/.test(key) ? "bulkDelete" : /^expandBar[A-Z]/.test(key) ? "expandBar" : key === "systemFontSource" ? "systemFont" : key === "systemEmojiSource" ? "systemEmoji" : /^cleanChannels[A-Z]/.test(key) ? "cleanChannels" : /^voiceOptions[A-Z]/.test(key) ? "voiceOptions" : /^anonFiles[A-Z]/.test(key) ? "anonFiles" : /^staffTag[A-Z]/.test(key) ? "staffTag" : /^fullImages[A-Z]/.test(key) ? "fullImages" : /^alwaysTrust[A-Z]/.test(key) ? "alwaysTrust" : /^quietReplies[A-Z]/.test(key) ? "quietReplies" : /^viewRaw[A-Z]/.test(key) ? "viewRaw" : /^hideAnything[A-Z]/.test(key) ? "hideAnything" : /^guildLurk[A-Z]/.test(key) ? "guildLurk" : /^customIdle[A-Z]/.test(key) ? "customIdle" : /^fastDeleteChannels[A-Z]/.test(key) ? "fastDeleteChannels" : /^platformSpoof[A-Z]/.test(key) ? "platformSpoof" : /^silentEdit[A-Z]/.test(key) ? "silentEdit" : /^localEdit[A-Z]/.test(key) ? "localEdit" : /^listenAlong[A-Z]/.test(key) ? "listenAlong" : /^backgroundMedia[A-Z]/.test(key) ? "backgroundMedia" : /^fakeDeafen[A-Z]/.test(key) ? "fakeDeafen" : /^showMeYourName[A-Z]/.test(key) ? "showMeYourName" : /^customStatusPresets[A-Z]/.test(key) ? "customStatusPresets" : /^restartButton[A-Z]/.test(key) ? "restartButton" : /^showToken[A-Z]/.test(key) ? "showToken" : /^dmCategories[A-Z]/.test(key) ? "dmCategories" : /^showPerms[A-Z]/.test(key) ? "showPerms" : /^textReplace[A-Z]/.test(key) ? "textReplace" : /^customRpc[A-Z]/.test(key) ? "customRpc" : /^quickReplies[A-Z]/.test(key) ? "quickReplies" : /^channelPermissions[A-Z]/.test(key) ? "channelPermissions" : /^quoteSelection[A-Z]/.test(key) ? "quoteSelection" : /^requestFilter[A-Z]/.test(key) ? "requestFilter" : /^radialStatus[A-Z]/.test(key) ? "radialStatus" : key;
+        return featureTable[key] = key === "reviewWarning" ? "reviewDB" : key === "emojis" || key === "stickers" || key === "hyperlinks" ? "freeNitro" : /^noDelete[A-Z]/.test(key) ? "noDelete" : /^pi[A-Z]/.test(key) ? "platformIndicators" : key === "pastelAll" || key === "pastelContent" ? "pastelize" : key === "readAllMode" ? "readAll" : /^compressUploads[A-Z]/.test(key) ? "compressUploads" : /^quests[A-Z]/.test(key) ? "quests" : /^badges[A-Z]/.test(key) ? "badges" : /^gesture[A-Z]/.test(key) ? "gestures" : /^translate[A-Z]/.test(key) ? "translate" : /^removedAlerts[A-Z]/.test(key) ? "removedAlerts" : /^userNotif[A-Z]/.test(key) ? "userNotif" : /^accountSwitcher[A-Z]/.test(key) ? "accountSwitcher" : /^hiddenChannels[A-Z]/.test(key) ? "hiddenChannels" : /^customThemes[A-Z]/.test(key) ? "customThemes" : /^materialYou[A-Z]/.test(key) ? "materialYou" : /^iconPacks[A-Z]/.test(key) ? "iconPacks" : /^messageHighlight[A-Z]/.test(key) ? "messageHighlight" : /^serverInfo[A-Z]/.test(key) ? "serverInfo" : /^fixEmbeds[A-Z]/.test(key) ? "fixEmbeds" : /^tenorGifs[A-Z]/.test(key) ? "tenorGifs" : /^hideBlocked[A-Z]/.test(key) ? "hideBlocked" : /^bulkDelete[A-Z]/.test(key) ? "bulkDelete" : /^expandBar[A-Z]/.test(key) ? "expandBar" : key === "systemFontSource" ? "systemFont" : key === "systemEmojiSource" ? "systemEmoji" : /^cleanChannels[A-Z]/.test(key) ? "cleanChannels" : /^voiceOptions[A-Z]/.test(key) ? "voiceOptions" : /^anonFiles[A-Z]/.test(key) ? "anonFiles" : /^staffTag[A-Z]/.test(key) ? "staffTag" : /^fullImages[A-Z]/.test(key) ? "fullImages" : /^alwaysTrust[A-Z]/.test(key) ? "alwaysTrust" : /^quietReplies[A-Z]/.test(key) ? "quietReplies" : /^viewRaw[A-Z]/.test(key) ? "viewRaw" : /^hideAnything[A-Z]/.test(key) ? "hideAnything" : /^guildLurk[A-Z]/.test(key) ? "guildLurk" : /^customIdle[A-Z]/.test(key) ? "customIdle" : /^fastDeleteChannels[A-Z]/.test(key) ? "fastDeleteChannels" : /^platformSpoof[A-Z]/.test(key) ? "platformSpoof" : /^silentEdit[A-Z]/.test(key) ? "silentEdit" : /^localEdit[A-Z]/.test(key) ? "localEdit" : /^listenAlong[A-Z]/.test(key) ? "listenAlong" : /^backgroundMedia[A-Z]/.test(key) ? "backgroundMedia" : /^fakeDeafen[A-Z]/.test(key) ? "fakeDeafen" : /^showMeYourName[A-Z]/.test(key) ? "showMeYourName" : /^customStatusPresets[A-Z]/.test(key) ? "customStatusPresets" : /^restartButton[A-Z]/.test(key) ? "restartButton" : /^showToken[A-Z]/.test(key) ? "showToken" : /^dmCategories[A-Z]/.test(key) ? "dmCategories" : /^showPerms[A-Z]/.test(key) ? "showPerms" : /^textReplace[A-Z]/.test(key) ? "textReplace" : /^customRpc[A-Z]/.test(key) ? "customRpc" : /^quickReplies[A-Z]/.test(key) ? "quickReplies" : /^channelPermissions[A-Z]/.test(key) ? "channelPermissions" : /^quoteSelection[A-Z]/.test(key) ? "quoteSelection" : /^requestFilter[A-Z]/.test(key) ? "requestFilter" : /^autoTranslateOutgoing[A-Z]/.test(key) ? "autoTranslateOutgoing" : /^dialectSlang[A-Z]/.test(key) ? "dialectSlang" : /^radialStatus[A-Z]/.test(key) ? "radialStatus" : key;
     };
     // Section titles are read whenever Discord draws the list, so they follow the language too. "Venus" is a name.
     function section(label, keys) {
@@ -1260,7 +1269,7 @@
         youBarSettings:[7368, "SettingsIcon"], quests:[13929, "QuestsIcon"],
         badges:[9211, "TrophyIcon"], userNotif:[9045, "BellIcon"], accountSwitcher:[8489, "GroupIcon"], appIcons:[8506, "AppsIcon"],
         compressUploads:[11636, "FileUpIcon"], customThemes:[16412, "EyeDropperIcon"], iconPacks:[11449, "ImageSparkleIcon"], messageHighlight:[17627, "PaintbrushThinIcon"], serverInfo:[5145, "CircleInformationIcon"], serverEdit:[10023, "PencilIcon"], fixEmbeds:[13836, "EmbedIcon"], tenorGifs:[10051, "GifIcon"], nitroThemes:[11733, "SparklesIcon"], materialYou:[16320, "PaintPaletteIcon"], hideBlocked:[11619, "ChatShieldIcon"], bulkDelete:[7144, "CircleCheckIcon"], experiments:[16650, "BeakerIcon"], cleanChannels:[12158, "MagicWandIcon"], noHandsfree:[13214, "HeadphonesIcon"], voiceOptions:[8501, "VoiceNormalIcon"], staffTag:[10563, "CrownIcon"], removedAlerts:[5135, "UserMinusIcon"], hideAnything:[10561, "XLargeIcon"], fullImages:[12328, "ImagesIcon"], alwaysTrust:[10733, "ShieldIcon"], noConfirmPin:[10641, "PinIcon"], clickableMentions:[8490, "AtIcon"], expandBar:[16089, "FullscreenEnterIcon"], quietReplies:[10654, "BellSlashIcon"], viewRaw:[12003, "FileIcon"], timeoutDuration:[5150, "ClockIcon"], dndBanners:[13603, "BellZIcon"], voiceDownload:[5143, "DownloadIcon"], cloneExpressions:[11657, "ImagePlusIcon"], listenAlong:[13214, "HeadphonesIcon"], backgroundMedia:[8674, "PlayIcon"], landscapeFull:[16089, "FullscreenEnterIcon"], silentLeave:[11384, "DoorExitIcon"], guildLurk:[6929, "EyeIcon"], silentEdit:[13745, "PencilSparkleIcon"], silentDelete:[5148, "TrashIcon"], localEdit:[10023, "PencilIcon"],
-        hypeSquad:[18747, "HomeIcon"], customIdle:[14205, "UserClockIcon"], pauseInvites:[8676, "PauseIcon"], fastDeleteChannels:[18679, "ChannelListIcon"], mutualGroupDMs:[8489, "GroupIcon"], showPerms:[10733, "ShieldIcon"], markdownBar:[8480, "TextIcon"], showMeYourName:[8640, "UserIcon"], betterRoleContext:[8895, "ShieldUserIcon"], customStatusPresets:[9252, "ReactionIcon"], textReplace:[18573, "ArrowsLeftRightIcon"], customRpc:[9514, "GameControllerIcon"], quickReplies:[5141, "CopyIcon"], channelPermissions:[10733, "ShieldIcon"], quoteSelection:[5141, "CopyIcon"], requestFilter:[4910, "FriendsIcon"], radialStatus:[7144, "CircleCheckIcon"], chatExport:[12367, "SaveIcon"], platformSpoof:[5133, "UserPlatformIcon"], restartButton:[11632, "RetryIcon"], showToken:[8495, "LockIcon"], dmCategories:[9365, "TagIcon"]};
+        hypeSquad:[18747, "HomeIcon"], customIdle:[14205, "UserClockIcon"], pauseInvites:[8676, "PauseIcon"], fastDeleteChannels:[18679, "ChannelListIcon"], mutualGroupDMs:[8489, "GroupIcon"], showPerms:[10733, "ShieldIcon"], markdownBar:[8480, "TextIcon"], showMeYourName:[8640, "UserIcon"], betterRoleContext:[8895, "ShieldUserIcon"], customStatusPresets:[9252, "ReactionIcon"], textReplace:[18573, "ArrowsLeftRightIcon"], customRpc:[9514, "GameControllerIcon"], quickReplies:[5141, "CopyIcon"], channelPermissions:[10733, "ShieldIcon"], quoteSelection:[5141, "CopyIcon"], requestFilter:[4910, "FriendsIcon"], autoTranslateOutgoing:[9415, "LanguageIcon"], dialectSlang:[9415, "LanguageIcon"], radialStatus:[7144, "CircleCheckIcon"], chatExport:[12367, "SaveIcon"], platformSpoof:[5133, "UserPlatformIcon"], restartButton:[11632, "RetryIcon"], showToken:[8495, "LockIcon"], dmCategories:[9365, "TagIcon"]};
     const venusIcons = new Map();
     function venusIcon(id, name, fallback) {
         const slot = id + ":" + name;
@@ -1326,6 +1335,8 @@
         channelPermissions:["Channel permissions", "Permissions", "Perms", "Overwrites", "Channel", "Who can see", "Who can send", "Roles", "Voice", "Stage", "Access", "صلاحيات"],
         quoteSelection:["Quote selection", "Quote", "Reply", "Selection", "Select text", "Reply to part", "Snippet", "اقتباس", "رد"],
         requestFilter:["Request filter", "Friend requests", "Decline", "Auto decline", "Spam", "Mutual servers", "Mutual friends", "Account age", "Block", "طلبات الصداقة", "رفض"],
+        autoTranslateOutgoing:["Auto-translate outgoing", "Translate", "Translation", "Outgoing", "Send in another language", "DeepL", "Google Translate", "LibreTranslate", "Preview", "ترجمة", "ترجمه تلقائية"],
+        dialectSlang:["Dialect and slang explainer", "Slang", "Abbreviations", "Meaning", "Dictionary", "ngl", "tbh", "fr", "Urban Dictionary", "تفسير", "عامية", "اختصارات", "شنو يعني"],
         textReplace:["Text replace", "Replace", "Find and replace", "Words", "Autocorrect", "Regex", "Links", "Swap"],
         customStatusPresets:["Custom status presets", "Status", "Custom status", "Presets", "Emoji status", "Saved statuses"],
         restartButton:["Restart button", "Restart", "Reload", "Reopen", "Close app", "Refresh"],
@@ -1851,6 +1862,8 @@
         withOptions("people", "channelPermissions", "VENUS_CHANNELPERMISSIONS", "Channel permissions", "Hold a channel to see who can view it, send in it and, in voice channels, connect and speak.", "Channel permissions", ChannelPermissionsSettings);
         withOptions("sending", "quoteSelection", "VENUS_QUOTESELECTION", "Quote selection", "Hold a message, select part of its text, and quote it or reply with it.", "Quote selection", QuoteSelectionSettings);
         withOptions("people", "requestFilter", "VENUS_REQUESTFILTER", "Request filter", "Check friend requests against rules, and decline the ones that break them.", "Request filter", RequestFilterSettings);
+        withOptions("sending", "autoTranslateOutgoing", "VENUS_AUTOTRANSLATEOUTGOING", "Auto-translate outgoing", "Translate what you send in chosen channels and DMs, with a preview before it goes out.", "Auto-translate outgoing", AutoTranslateOutgoingSettings);
+        withOptions("messages", "dialectSlang", "VENUS_DIALECTSLANG", "Dialect and slang explainer", "Hold a message to see what its slang and abbreviations mean, in Arabic and English.", "Dialect and slang explainer", DialectSlangSettings);
         withOptions("messages", "textReplace", "VENUS_TEXTREPLACE", "Text replace", "Swap words or links for others automatically, in messages you send and in messages you read.", "Text replace", TextReplaceSettings);
         withOptions("people", "customStatusPresets", "VENUS_STATUSPRESETS", "Custom status presets", "Save custom statuses as presets and set one with a single tap.", "Custom status presets", CustomStatusPresetsSettings);
         withOptions("people", "dmCategories", "VENUS_DMCATEGORIES", "DM categories", "Sort your DMs into your own categories: hold a chat and tap Set Category.", "DM categories", DmCategoriesSettings);
@@ -8753,9 +8766,9 @@
             }
         });
     }
-    function messageRow(orig, self, args) { let row = features.localEdit ? localEditRow(args[0]) : args[0]; if (features.textReplace) row = rtrRow(row); return messageRowResult(orig.call(self, row), row); }
+    function messageRow(orig, self, args) { let row = features.localEdit ? localEditRow(args[0]) : args[0]; if (features.textReplace) row = rtrRow(row); if (features.dialectSlang) row = dseRow(row); return messageRowResult(orig.call(self, row), row); }
     // generate(row) is called once per chat row as you scroll: skip the arguments object (2.3x).
-    messageRow.call1 = (orig, self, row) => { if (features.localEdit) row = localEditRow(row); if (features.textReplace) row = rtrRow(row); return messageRowResult(orig.call(self, row), row); };
+    messageRow.call1 = (orig, self, row) => { if (features.localEdit) row = localEditRow(row); if (features.textReplace) row = rtrRow(row); if (features.dialectSlang) row = dseRow(row); return messageRowResult(orig.call(self, row), row); };
     function messageRowResult(result, row) {
         if (!result || !row || row.rowType !== 1 || !result.message) return result;
         const pastelOn = enabled("pastelize"), translateOn = enabled("translate"), noDeleteOn = enabled("noDelete"), highlightOn = enabled("messageHighlight"), bulkOn = features.bulkDelete && bulkDelete.active;
@@ -23335,6 +23348,949 @@
             footnote("safe", "Start in test mode. A declined request can't be brought back, though the person can send it again.")];
         return settingsBody(ui, groups);
     }
+    // Auto-translate outgoing: turn it on for a channel or a DM, and what you send there is translated first.
+    //  - Where it is on is a list of rules (a chat's id, its own language or the default one, and a switch). A chat is added from the
+    //    hold menu of a channel or a DM ("Turn on auto-translate"), from the settings, or by typing !tr as a message (!tr ja picks a
+    //    language, !tr off turns it off, !raw and the text sends that one message as written). Those commands are swallowed, never sent.
+    //  - It hooks sendMessage (7445), inside Text replace and Quick replies (so the final words are what is translated) and outside
+    //    Send long messages (so a long translation is split like any long message). Only the message text changes; replies, mentions
+    //    settings and everything else in the call go through as they were.
+    //  - Before the text is sent to a translation service, everything that must stay exactly as it is is swapped for a small tag:
+    //    code blocks and code, mentions (<@..>, <@&..>, <#..>), custom emojis, slash commands, timestamps, links, @everyone and @here,
+    //    the markers of bold, italics, spoilers and strikethrough, and a line's quote, heading or list marker. After the answer every
+    //    tag must come back exactly once, or the translation is refused and you choose what to do. Nothing is ever guessed.
+    //  - "Preview before sending" shows the translation in a sheet: edit it, send it, send your original text, or cancel. Cancel puts
+    //    your text back in the message box (or copies it when the box isn't empty). When translating fails you get the same choices.
+    //  - The service is a choice: Google's free web endpoint (no key, the one Translate messages uses), Google Cloud Translation,
+    //    DeepL or a LibreTranslate server, the last three with your own key. The text of your message goes to that service.
+    const ATO_TYPES = [0, 1, 2, 3, 5, 13], ATO_SHEET = "VenusAutoTranslate", ATO_LANG_SHEET = "VenusAutoTranslateLanguage", ATO_RULE_SHEET = "VenusAutoTranslateRule";
+    const ATO_TIMEOUT_MS = 12000;
+    const ATO_PROVIDER_LABEL = {free:"Free (Google, no key)", google:"Google Cloud Translation", deepl:"DeepL", libre:"LibreTranslate"};
+    // Languages DeepL has, by our codes. A language that isn't here is refused with a clear message instead of a failed request.
+    const ATO_DEEPL = {ar:"AR", bg:"BG", cs:"CS", da:"DA", de:"DE", el:"EL", en:"EN-US", es:"ES", et:"ET", fi:"FI", fr:"FR", he:"HE", hu:"HU",
+        id:"ID", it:"IT", ja:"JA", ko:"KO", lt:"LT", lv:"LV", nl:"NL", no:"NB", pl:"PL", pt:"PT-BR", ro:"RO", ru:"RU", sk:"SK", sl:"SL", sv:"SV",
+        th:"TH", tr:"TR", uk:"UK", vi:"VI", "zh-CN":"ZH", "zh-TW":"ZH-HANT"};
+    const ATO_LIBRE = {"zh-CN":"zh", "zh-TW":"zt", fil:"tl", no:"nb"};
+    // What is kept as it is. Fenced code first (it spans lines), then, line by line: the marker a line starts with, and these.
+    const ATO_FENCE = /```[\s\S]*?```/g;
+    const ATO_PREFIX = /^(?:(?:>>> |> ?)+|#{1,3} |-# |[-*+] |\d{1,3}[.)] )/;
+    const ATO_INLINE = /`[^`\n]+`|<a?:\w{2,32}:\d{15,25}>|<(?:@[!&]?|#)\d{15,25}>|<\/[^>\s:]+:\d{15,25}>|<id:\w+>|<t:-?\d+(?::[tTdDfFR])?>|<https?:\/\/[^>\s]+>|https?:\/\/[^\s<>]+|@(?:everyone|here|silent)\b|:[A-Za-z0-9_]{2,32}:|\*+|~~|\|\||__+/g;
+    const ato = {seq:0, jobs:new Set(), current:null, waiting:[], box:""};
+    function atoLang(code) {
+        const raw = String(code || "").trim().replace(/_/g, "-").toLowerCase();
+        return raw ? TRANSLATE_LANGUAGES.find(item => item.toLowerCase() === raw) || "" : "";
+    }
+    function atoText(value) {
+        let raw = null;
+        try { raw = typeof value === "string" ? JSON.parse(value) : null; } catch (_) {}
+        if (!Array.isArray(raw)) return undefined;
+        const out = [], seen = new Set();
+        raw.forEach(item => {
+            if (out.length >= ATO_MAX_RULES || !item || typeof item !== "object") return;
+            const id = typeof item.id === "string" ? item.id : "";
+            if (!/^\d{5,25}$/.test(id) || seen.has(id)) return;
+            seen.add(id);
+            out.push({id, lang:atoLang(item.lang), name:typeof item.name === "string" ? item.name.slice(0, 80) : "", on:item.on !== false});
+        });
+        return JSON.stringify(out);
+    }
+    function atoKeyText(value) { return typeof value === "string" ? value.replace(/\s+/g, "").slice(0, ATO_KEY_MAX) : undefined; }
+    function atoUrlText(value) {
+        if (typeof value !== "string") return undefined;
+        const text = value.trim().replace(/\/+$/, "");
+        if (!text) return "";
+        return text.length <= ATO_URL_MAX && /^https?:\/\/[^\s]+$/i.test(text) ? text : undefined;
+    }
+    const atoCache = {text:null, list:[]};
+    function atoRules() {
+        if (atoCache.text === settings.autoTranslateOutgoingRules) return atoCache.list;
+        let list = [];
+        try { const parsed = JSON.parse(settings.autoTranslateOutgoingRules); if (Array.isArray(parsed)) list = parsed; } catch (_) {}
+        atoCache.text = settings.autoTranslateOutgoingRules; atoCache.list = list;
+        return list;
+    }
+    function atoSaveRules(list) { return setSetting("autoTranslateOutgoingRules", JSON.stringify(list)); }
+    function atoRule(channelId) { return atoRules().find(rule => rule.id === String(channelId)) || null; }
+    function atoLangOf(rule) { return rule && rule.lang ? rule.lang : settings.autoTranslateOutgoingLanguage; }
+    function atoLangLabel(code) { return translateLanguageName(code) || code; }
+    function atoChannel(id) {
+        let channel = null;
+        try { const store = inspectedExport(2068, "default"); channel = store && store.getChannel(String(id)); } catch (_) {}
+        return channel || null;
+    }
+    function atoChannelName(id) {
+        const channel = atoChannel(id);
+        if (!channel) return "";
+        if (channel.name) return (channel.guild_id ? "#" : "") + channel.name;
+        const people = Array.isArray(channel.rawRecipients) ? channel.rawRecipients : [];
+        return people.map(user => user && (user.global_name || user.globalName || user.username)).filter(Boolean).join(", ");
+    }
+    function atoRuleLabel(rule) { return atoChannelName(rule.id) || rule.name || tr("Unknown chat"); }
+    function atoToast(text, vars, IconComponent) {
+        try { showToast(reviewUI(), "venus-ato-toast:" + Date.now(), tr(text, vars), IconComponent || venusIcon(9415, "LanguageIcon")); } catch (_) {}
+    }
+    function atoToggle(channelId, on, lang) {
+        const id = String(channelId), list = atoRules().slice(), at = list.findIndex(rule => rule.id === id);
+        if (on) {
+            if (at >= 0) list[at] = Object.assign({}, list[at], {on:true}, lang ? {lang} : {});
+            else if (list.length >= ATO_MAX_RULES) { atoToast("You can have up to 100 chats.", null, venusIcon(6573, "CircleXIcon")); return false; }
+            else list.push({id, lang:lang || "", name:atoChannelName(id), on:true});
+        } else if (at >= 0) list[at] = Object.assign({}, list[at], {on:false});
+        const ok = atoSaveRules(list);
+        if (!ok) { atoToast("Couldn't save the change.", null, venusIcon(6573, "CircleXIcon")); return false; }
+        if (on) atoToast("Auto-translate is on: {language}", {language:atoLangLabel(atoLangOf(atoRule(id)))}, venusIcon(7144, "CircleCheckIcon"));
+        else atoToast("Auto-translate is off", null, venusIcon(7144, "CircleCheckIcon"));
+        return true;
+    }
+    function atoSetLang(channelId, code) {
+        const id = String(channelId), list = atoRules().slice(), at = list.findIndex(rule => rule.id === id);
+        if (at < 0) return false;
+        list[at] = Object.assign({}, list[at], {lang:atoLang(code)});
+        return atoSaveRules(list);
+    }
+    // The text with everything that must stay as it is swapped for <a i="N"/>. Returns the text to send for translating, and the tags.
+    function atoProtect(text) {
+        const atoms = [];
+        const tag = (value, nb, na) => { atoms.push({t:value, nb:!!nb, na:!!na}); return "<a i=\"" + (atoms.length - 1) + "\"/>"; };
+        const plain = chunk => chunk.split("\n").map(line => {
+            let head = "";
+            const prefix = ATO_PREFIX.exec(line);
+            if (prefix) { head = tag(prefix[0], false, false); line = line.slice(prefix[0].length); }
+            let out = "", last = 0, hit;
+            ATO_INLINE.lastIndex = 0;
+            while ((hit = ATO_INLINE.exec(line))) {
+                const end = hit.index + hit[0].length;
+                out += escapeTranslate(line.slice(last, hit.index)) + tag(hit[0], hit.index > 0 && !/\s/.test(line.charAt(hit.index - 1)), end < line.length && !/\s/.test(line.charAt(end)));
+                last = end;
+            }
+            return head + out + escapeTranslate(line.slice(last));
+        }).join("\n");
+        let html = "", last = 0, block;
+        ATO_FENCE.lastIndex = 0;
+        while ((block = ATO_FENCE.exec(text))) {
+            html += plain(text.slice(last, block.index)) + tag(block[0], false, false);
+            last = block.index + block[0].length;
+        }
+        html += plain(text.slice(last));
+        return {html, atoms};
+    }
+    function atoDecode(text) {
+        return text.replace(/&(?:#(\d+)|#x([0-9a-f]+)|(amp|lt|gt|quot|apos));/gi, (all, dec, hex, name) => {
+            if (dec || hex) { try { return String.fromCodePoint(parseInt(dec || hex, dec ? 10 : 16)); } catch (_) { return all; } }
+            return {amp:"&", lt:"<", gt:">", quot:"\"", apos:"'"}[name.toLowerCase()];
+        });
+    }
+    function atoError(kind, message) { const error = new Error(message || kind); error.kind = kind; return error; }
+    // The answer with every tag put back. Each one must be there exactly once and nothing else may look like a tag.
+    function atoRestore(answer, atoms) {
+        const tags = /<a\s+i\s*=\s*["']?(\d+)["']?\s*\/?\s*>(?:\s*<\/a\s*>)?/gi, counts = atoms.map(() => 0);
+        let out = "", last = 0, hit, trim = false;
+        const piece = value => { let part = value; if (trim) part = part.replace(/^[ \t]+/, ""); trim = false; return part; };
+        while ((hit = tags.exec(answer))) {
+            const index = Number(hit[1]);
+            if (!(index >= 0 && index < atoms.length)) throw atoError("lost");
+            let before = piece(answer.slice(last, hit.index));
+            if (atoms[index].nb) before = before.replace(/[ \t]+$/, "");
+            if (/<\/?[A-Za-z]/.test(before)) throw atoError("lost");
+            counts[index] += 1;
+            out += atoDecode(before) + atoms[index].t;
+            trim = atoms[index].na;
+            last = tags.lastIndex;
+        }
+        const tail = piece(answer.slice(last));
+        if (/<\/?[A-Za-z]/.test(tail) || counts.some(count => count !== 1)) throw atoError("lost");
+        out += atoDecode(tail);
+        if (!out.trim()) throw atoError("empty");
+        return out;
+    }
+    async function atoFetchJson(url, init) {
+        if (typeof global.fetch !== "function") throw atoError("network", "networking is unavailable");
+        const Abort = global.AbortController, controller = typeof Abort === "function" ? new Abort() : null;
+        let timer;
+        const task = Promise.resolve().then(async () => {
+            const response = await global.fetch(url, Object.assign({credentials:"omit"}, init, controller ? {signal:controller.signal} : {}));
+            if (!response.ok) throw atoError(response.status === 401 || response.status === 403 ? "key" : response.status === 429 || response.status === 456 ? "limit" : "http", "HTTP " + response.status);
+            return response.json();
+        });
+        const timeout = new Promise((resolve, reject) => {
+            if (global.setTimeout) timer = global.setTimeout(() => { reject(atoError("timeout", "no answer")); if (controller) try { controller.abort(); } catch (_) {} }, ATO_TIMEOUT_MS);
+        });
+        try { return await Promise.race([task, timeout]); }
+        finally { if (timer !== undefined && global.clearTimeout) global.clearTimeout(timer); }
+    }
+    // One request to the chosen service: the text with its tags in, {text, language} out. language is what the service says the
+    // original was written in, or "" when it doesn't say.
+    async function atoRequest(html, target) {
+        const provider = settings.autoTranslateOutgoingProvider, key = settings.autoTranslateOutgoingKey;
+        if (provider === "google") {
+            if (!key) throw atoError("nokey");
+            const data = await atoFetchJson("https://translation.googleapis.com/language/translate/v2?key=" + encodeURIComponent(key),
+                {method:"POST", headers:{"content-type":"application/json", accept:"application/json"}, body:JSON.stringify({q:html, target, format:"html"})});
+            const item = data && data.data && data.data.translations && data.data.translations[0];
+            if (!item || typeof item.translatedText !== "string") throw atoError("empty");
+            return {text:item.translatedText, language:typeof item.detectedSourceLanguage === "string" ? item.detectedSourceLanguage : ""};
+        }
+        if (provider === "deepl") {
+            if (!key) throw atoError("nokey");
+            const code = ATO_DEEPL[target];
+            if (!code) throw atoError("language");
+            const data = await atoFetchJson((/:fx$/.test(key) ? "https://api-free.deepl.com" : "https://api.deepl.com") + "/v2/translate",
+                {method:"POST", headers:{"content-type":"application/json", accept:"application/json", authorization:"DeepL-Auth-Key " + key}, body:JSON.stringify({text:[html], target_lang:code, tag_handling:"xml"})});
+            const item = data && Array.isArray(data.translations) ? data.translations[0] : null;
+            if (!item || typeof item.text !== "string") throw atoError("empty");
+            return {text:item.text, language:typeof item.detected_source_language === "string" ? item.detected_source_language : ""};
+        }
+        if (provider === "libre") {
+            const base = settings.autoTranslateOutgoingUrl;
+            if (!base) throw atoError("nourl");
+            const body = {q:html, source:"auto", target:ATO_LIBRE[target] || target, format:"html"};
+            if (key) body.api_key = key;
+            const data = await atoFetchJson(base + "/translate", {method:"POST", headers:{"content-type":"application/json", accept:"application/json"}, body:JSON.stringify(body)});
+            if (data && typeof data.error === "string") throw atoError("http", data.error);
+            if (!data || typeof data.translatedText !== "string") throw atoError("empty");
+            return {text:data.translatedText, language:data.detectedLanguage && typeof data.detectedLanguage.language === "string" ? data.detectedLanguage.language : ""};
+        }
+        // The free one: the same two Google hosts Translate messages uses. The second is tried when the first fails.
+        let last = null;
+        for (let host = 0; host < TRANSLATE_HOSTS.length; host++) {
+            try {
+                const answer = await translateRequest([html], target, host);
+                if (answer && answer[0] && typeof answer[0].text === "string" && answer[0].text) return answer[0];
+                last = atoError("empty");
+            } catch (error) { last = error; }
+        }
+        throw last || atoError("network");
+    }
+    // The translation of one message: {text, same, language}. same is true when it was already in that language or nothing in it
+    // needed translating, and then the message goes as it was written.
+    async function atoTranslate(text, target) {
+        const pack = atoProtect(text);
+        if (!TRANSLATE_HAS_LETTER.test(pack.html.replace(/<a i="\d+"\/>/g, ""))) return {text, same:true, language:""};
+        if (pack.html.length > TRANSLATE_MAX_TEXT) throw atoError("long");
+        const answer = await atoRequest(pack.html, target);
+        const restored = atoRestore(answer.text, pack.atoms);
+        const same = !!answer.language && languageBase(answer.language) === languageBase(target) || translateFold(restored) === translateFold(text);
+        return {text:restored, same, language:answer.language || ""};
+    }
+    function atoWhy(error) {
+        const kind = error && error.kind;
+        return tr(kind === "nokey" ? "Add your API key in the Auto-translate settings." : kind === "nourl" ? "Add the LibreTranslate address in the Auto-translate settings." :
+            kind === "key" ? "The translation service refused the key. Check it in the Auto-translate settings." :
+            kind === "limit" ? "The translation service is busy or out of quota. Try again later." :
+            kind === "timeout" ? "The translation service didn't answer in time." :
+            kind === "language" ? "This service doesn't have that language. Pick another language or service." :
+            kind === "long" ? "The message is too long to translate." :
+            kind === "lost" || kind === "empty" ? "The translation came back damaged, so it was not used. Nothing was lost." :
+            "Couldn't reach the translation service. Check your connection.");
+    }
+    // Typing text into the message box again, after you cancel a message that was already cleared from it.
+    function atoKeep(text) {
+        const ui = reviewUI(), api = mdBar.api;
+        if (api && typeof api.replaceRange === "function" && !ato.box) {
+            try { api.replaceRange({location:0, length:0, text}); atoToast("Your message is back in the box."); return; } catch (_) {}
+        }
+        const clip = ui.clipboard || RN && RN.Clipboard;
+        try { clip.setString(text); atoToast("Your message was copied. Paste it in the box."); } catch (_) { atoToast("Couldn't put your message back."); }
+    }
+    function atoSelection(event) {
+        const e = event && event.nativeEvent;
+        if (e && typeof e.text === "string") ato.box = e.text;
+    }
+    function autoTranslateOutgoingProps(props) {
+        if (!props || !enabled("autoTranslateOutgoing")) return props;
+        return Object.assign({}, props, {onSelectionOrTextChange:mdBarWrap(props.onSelectionOrTextChange, atoSelection, "autoTranslateOutgoing")});
+    }
+    // "how" is "translated", "original" (the text as it was written) or "cancel" (nothing is sent and the text comes back to you).
+    function atoFinish(job, how, text) {
+        if (job.done) return;
+        job.done = true;
+        if (job.timer !== undefined && global.clearTimeout) global.clearTimeout(job.timer);
+        ato.jobs.delete(job);
+        if (how === "cancel") {
+            atoKeep(job.text);
+            job.resolve({hasErr:false});
+        } else {
+            const next = Array.from(job.args);
+            next[1] = Object.assign({}, job.args[1], {content:how === "original" ? job.text : text != null ? text : job.result});
+            try { job.resolve(job.orig.apply(job.self, next)); } catch (error) { job.reject(error); }
+        }
+        if (ato.current === job) {
+            hideReviewSheet(reviewUI(), ATO_SHEET);
+            later(() => { if (ato.current === job) atoNext(); }, 300);
+        } else ato.waiting = ato.waiting.filter(item => item !== job);
+    }
+    function atoNext() {
+        ato.current = null;
+        while (ato.waiting.length) {
+            const job = ato.waiting.shift();
+            if (!job.done) { atoShow(job); return; }
+        }
+    }
+    function atoShow(job) {
+        if (job.done) return;
+        if (ato.current && ato.current !== job) { if (ato.waiting.indexOf(job) < 0) ato.waiting.push(job); return; }
+        ato.current = job;
+        if (job.open) { if (job.notify) job.notify(); return; }
+        const ui = reviewUI();
+        if (!React || !RN || typeof ui.showSheet !== "function") { atoFinish(job, "cancel"); return; }
+        try { ui.showSheet({key:ATO_SHEET, content:el(AutoTranslateSheet, {job}), stackingBehavior:"stack"}); } catch (_) { atoFinish(job, "cancel"); }
+    }
+    function atoStart(job) {
+        job.status = "working"; job.error = ""; job.run = (job.run || 0) + 1;
+        const run = job.run;
+        if (job.timer !== undefined && global.clearTimeout) global.clearTimeout(job.timer);
+        job.timer = later(() => { job.timer = undefined; if (!job.done && job.run === run && job.status === "working" && !job.open) atoToast("Translating…"); }, 900, false);
+        if (job.open && job.notify) job.notify();
+        atoTranslate(job.text, job.lang).then(result => {
+            if (job.done || job.run !== run) return;
+            if (!enabled("autoTranslateOutgoing") || result.same) { atoFinish(job, "original"); return; }
+            job.result = result.text; job.detected = result.language;
+            if (settings.autoTranslateOutgoingPreview) { job.status = "preview"; atoShow(job); } else atoFinish(job, "translated");
+        }, error => {
+            if (job.done || job.run !== run) return;
+            if (!enabled("autoTranslateOutgoing")) { atoFinish(job, "original"); return; }
+            job.status = "error"; job.error = atoWhy(error);
+            if (settings.debugLog) dlog("W", "autotranslate", "failed: " + (error && (error.kind || error.message)));
+            atoToast("Couldn't translate your message", null, venusIcon(6573, "CircleXIcon"));
+            atoShow(job);
+        });
+    }
+    function atoCommand(text) {
+        const raw = /^!raw\s+([\s\S]+)$/i.exec(text);
+        if (raw) return {kind:"raw", text:raw[1]};
+        const chat = /^!tr(?:\s+(\S+))?\s*$/i.exec(text);
+        return chat ? {kind:"tr", arg:(chat[1] || "").toLowerCase()} : null;
+    }
+    function atoRunCommand(command, channelId) {
+        const rule = atoRule(channelId), active = !!(rule && rule.on), arg = command.arg;
+        if (!arg) atoToggle(channelId, !active);
+        else if (arg === "on") atoToggle(channelId, true);
+        else if (arg === "off") atoToggle(channelId, false);
+        else if (atoLang(arg)) atoToggle(channelId, true, atoLang(arg));
+        else atoToast("Unknown language: {code}. Try !tr ja, !tr on or !tr off.", {code:arg}, venusIcon(6573, "CircleXIcon"));
+        return Promise.resolve({hasErr:false});
+    }
+    function atoSend(orig, self, args) {
+        const message = args[1];
+        if (!message || typeof message.content !== "string" || !message.content.trim() || !enabled("autoTranslateOutgoing")) return orig.apply(self, args);
+        const text = message.content, channelId = String(args[0]);
+        const command = settings.autoTranslateOutgoingCommands ? atoCommand(text) : null;
+        if (command && command.kind === "raw") { const next = Array.from(args); next[1] = Object.assign({}, message, {content:command.text}); return orig.apply(self, next); }
+        if (command) return atoRunCommand(command, channelId);
+        const rule = atoRule(channelId);
+        if (!rule || !rule.on) return orig.apply(self, args);
+        return new Promise((resolve, reject) => {
+            const job = {id:++ato.seq, channelId, orig, self, args, text, lang:atoLangOf(rule), status:"working", result:"", error:"", detected:"", done:false, open:false, notify:null, timer:undefined, run:0, resolve, reject};
+            ato.jobs.add(job);
+            atoStart(job);
+        });
+    }
+    // Turning the plugin off (or a setting that decides it) lets go of everything waiting: nothing is sent, and the text comes back.
+    function atoSync() {
+        // Settings can change before this block has run, so a missing state is simply nothing to let go of.
+        try {
+            if (enabled("autoTranslateOutgoing")) return;
+            Array.from(ato.jobs).forEach(job => atoFinish(job, "cancel"));
+            ato.waiting = []; ato.current = null;
+        } catch (_) {}
+    }
+    const atoSheet = sheetInnerHook(function (tree, props) {
+        if (!enabled("autoTranslateOutgoing") || !React || !tree || !props) return tree;
+        const given = props.channel || props.thread || props.post, channelId = props.channelId || given && given.id;
+        if (!channelId) return tree;
+        const channel = atoChannel(channelId);
+        if (!channel || ATO_TYPES.indexOf(channel.type) < 0) return tree;
+        const id = String(channel.id), rule = atoRule(id), active = !!(rule && rule.on), key = "ChannelLongPress-" + channelId;
+        const out = sheetAddRow(tree, props, "venus-ato-toggle", tr(active ? "Turn off auto-translate" : "Turn on auto-translate"), venusIcon(9415, "LanguageIcon"), () => atoToggle(id, !active), key);
+        return active ? sheetAddRow(out, props, "venus-ato-language", tr("Auto-translate language"), venusIcon(9415, "LanguageIcon"), () => atoOpenRule(id), key) : out;
+    });
+    function atoOpenRule(channelId) {
+        const ui = reviewUI();
+        if (!enabled("autoTranslateOutgoing") || !React || !RN || typeof ui.showSheet !== "function") return;
+        try { ui.showSheet({key:ATO_RULE_SHEET, content:el(AutoTranslateRuleSheet, {channelId:String(channelId)}), stackingBehavior:"stack"}); } catch (_) {}
+    }
+    function atoPickLanguage(options) {
+        const ui = reviewUI();
+        if (!React || !RN || typeof ui.showSheet !== "function") return;
+        try { ui.showSheet({key:ATO_LANG_SHEET, content:el(AutoTranslateLanguageSheet, options), stackingBehavior:"stack"}); } catch (_) {}
+    }
+    // The languages to pick from, with a search that looks at the name in Venus's language, the name in its own words and the code.
+    function AutoTranslateLanguageSheet(props) {
+        const ui = reviewUI(), Group = ui.TableRowGroup || RN.View, Row = ui.TableRow;
+        const [search, setSearch] = React.useState("");
+        if (!React || !RN) return null;
+        const close = () => hideReviewSheet(ui, ATO_LANG_SHEET), needle = search.trim().toLowerCase();
+        const items = TRANSLATE_LANGUAGES.map(code => ({code, name:atoLangLabel(code), native:TRANSLATE_NATIVE[code] || ""}))
+            .filter(item => !needle || item.name.toLowerCase().indexOf(needle) >= 0 || item.native.toLowerCase().indexOf(needle) >= 0 || item.code.toLowerCase() === needle)
+            .sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
+        const pick = code => { haptic("SELECTION"); close(); props.onPick(code); };
+        const rows = Row ? items.map(item => el(Row, {key:item.code, label:(props.current === item.code ? "✓ " : "") + item.name, subLabel:item.native && item.native !== item.name ? item.native : undefined, onPress:() => pick(item.code)})) : [];
+        const header = ui.Header ? el(ui.Header, {title:tr("Language"), trailing:ui.Close ? el(ui.Close, {onPress:close}) : undefined}) : null;
+        const content = el(RN.View, {style:{paddingHorizontal:12, paddingBottom:24, gap:12}},
+            rtrField(ui, "search", search, setSearch, tr("Search languages"), 40),
+            props.allowDefault && Row && !needle ? el(Group, {key:"default"}, el(Row, {key:"defaultRow", label:(!props.current ? "✓ " : "") + tr("Use the default language"), subLabel:atoLangLabel(settings.autoTranslateOutgoingLanguage), onPress:() => pick("")})) : null,
+            rows.length ? el(Group, {key:"languages"}, rows) : footnote("none", "Nothing matches your search."));
+        return serverEditScroll(ui, header, content);
+    }
+    // One chat's rule: the switch, its language, and taking the chat off the list.
+    function AutoTranslateRuleSheet(props) {
+        useSettings("autoTranslateOutgoing");
+        useSettings("autoTranslateOutgoingRules");
+        useSettings("autoTranslateOutgoingLanguage");
+        const ui = reviewUI(), Group = ui.TableRowGroup || RN.View, Row = ui.TableRow, Switch = ui.TableSwitchRow;
+        if (!React || !RN) return null;
+        const close = () => hideReviewSheet(ui, ATO_RULE_SHEET), rule = atoRule(props.channelId);
+        if (!rule) return serverEditScroll(ui, null, el(RN.View, {style:{padding:16, paddingBottom:32}}, footnote("gone", "This chat is not on the list.")));
+        const header = ui.Header ? el(ui.Header, {title:atoRuleLabel(rule), trailing:ui.Close ? el(ui.Close, {onPress:close}) : undefined}) : null;
+        const content = el(RN.View, {style:{paddingHorizontal:12, paddingBottom:24, gap:12}},
+            Switch ? el(Group, {key:"on"}, el(Switch, {key:"onRow", label:tr("Auto-translate in this chat"), value:!!rule.on, onValueChange:value => { haptic("SELECTION"); atoToggle(rule.id, !!value); }})) : null,
+            Row ? el(Group, {key:"language"}, el(Row, {key:"languageRow", label:tr("Language"), subLabel:rule.lang ? atoLangLabel(rule.lang) : tr("Default language") + ": " + atoLangLabel(settings.autoTranslateOutgoingLanguage),
+                icon:rowIcon(9415, "LanguageIcon"), onPress:() => { haptic("SELECTION"); atoPickLanguage({current:rule.lang, allowDefault:true, onPick:code => atoSetLang(rule.id, code)}); }})) : null,
+            Row ? el(Group, {key:"remove"}, el(Row, {key:"removeRow", label:tr("Remove this chat"), icon:rowIcon(5148, "TrashIcon"), variant:"danger",
+                onPress:() => { haptic("IMPACT_LIGHT"); atoSaveRules(atoRules().filter(item => item.id !== rule.id)); close(); }})) : null);
+        return serverEditScroll(ui, header, content);
+    }
+    // The sheet of one message being translated: its translation to edit and send, the original, and what else you can do.
+    function AutoTranslateSheet(props) {
+        const job = props.job, ui = reviewUI(), Group = ui.TableRowGroup || RN.View, Row = ui.TableRow, Text = inspectedExport(5187, "Text");
+        const [, tick] = React.useState(0), [edit, setEdit] = React.useState(null);
+        React.useEffect(() => {
+            job.open = true;
+            job.notify = () => { setEdit(null); tick(count => count + 1); };
+            return () => { job.open = false; job.notify = null; if (!job.done) atoFinish(job, "cancel"); };
+        }, [job]);
+        if (!React || !RN) return null;
+        const status = job.status, shown = edit != null ? edit : job.result, limit = Math.max(2000, job.text.length);
+        const tooLong = status === "preview" && shown.length > limit, empty = !shown.trim();
+        const cancel = () => { haptic("IMPACT_LIGHT"); atoFinish(job, "cancel"); };
+        const send = how => () => { haptic("SELECTION"); atoFinish(job, how, how === "translated" ? shown : undefined); };
+        const header = ui.Header ? el(ui.Header, {title:tr(status === "error" ? "Couldn't translate" : "Translated message"), trailing:ui.Close ? el(ui.Close, {onPress:cancel}) : undefined}) : null;
+        const label = (key, text) => Text ? el(Text, {key, variant:"text-md/medium", color:"text-default"}, text) : el(RN.Text, {key, style:{color:"#dbdee1", fontSize:15}}, text);
+        const box = el(ui.TextInput ? ui.TextInput : RN.TextInput, ui.TextInput ?
+            {key:"edit", value:shown, onChange:value => setEdit(String(value == null ? "" : value)), multiline:true, numberOfLines:6, accessibilityLabel:tr("Translation")} :
+            {key:"edit", value:shown, onChangeText:setEdit, multiline:true, style:{fontSize:16, padding:12, minHeight:120, color:"#f2f3f5"}});
+        const original = el(RN.View, {key:"original", style:{gap:6}}, groupTitle("originalTitle", "Your original text"), el(RN.View, {style:{paddingHorizontal:16}}, label("originalText", job.text)));
+        const content = el(RN.View, {style:{paddingHorizontal:12, paddingBottom:24, gap:12}},
+            status === "working" ? footnote("working", "Translating…") : null,
+            status === "error" ? footnote("why", job.error) : null,
+            status === "preview" ? el(RN.View, {key:"translation", style:{gap:6}}, groupTitle("translationTitle", tr("Translation to {language}", {language:atoLangLabel(job.lang)})), box) : null,
+            tooLong ? footnote("long", tr("This is longer than Discord allows ({n} characters). Shorten it to send it.", {n:limit})) : null,
+            status !== "working" ? original : null,
+            Row ? el(Group, {key:"actions"},
+                status === "preview" ? el(Row, {key:"sendTranslation", label:tr("Send translation"), icon:rowIcon(7144, "CircleCheckIcon"), disabled:empty || tooLong, onPress:send("translated")}) : null,
+                status === "error" ? el(Row, {key:"retry", label:tr("Try again"), icon:rowIcon(11632, "RetryIcon"), onPress:() => { haptic("SELECTION"); atoStart(job); }}) : null,
+                status !== "working" ? el(Row, {key:"sendOriginal", label:tr("Send original"), subLabel:tr("Sends your text as you wrote it."), icon:rowIcon(8480, "TextIcon"), onPress:send("original")}) : null,
+                el(Row, {key:"cancel", label:tr("Cancel"), subLabel:tr("Nothing is sent and your text comes back."), icon:rowIcon(6573, "CircleXIcon"), variant:"danger", onPress:cancel})) : null,
+            footnote("note", "The translation can be edited before it is sent."));
+        return serverEditScroll(ui, header, content);
+    }
+    // A text or secret setting with its own Save button: it can't be saved halfway, so typing is never refused.
+    function AutoTranslateField(props) {
+        useSettings(props.setting);
+        const ui = reviewUI(), Group = ui.TableRowGroup || RN.View, Row = ui.TableRow;
+        const [draft, setDraft] = React.useState(String(settings[props.setting] || ""));
+        if (!React || !RN) return null;
+        const saved = String(settings[props.setting] || ""), clean = props.clean(draft);
+        const dirty = clean !== undefined && clean !== saved, valid = clean !== undefined;
+        const save = () => { if (!valid) return; haptic("SELECTION"); if (setSetting(props.setting, clean)) { setDraft(clean); atoToast(props.savedText, null, venusIcon(7144, "CircleCheckIcon")); } };
+        const clear = () => { haptic("IMPACT_LIGHT"); setSetting(props.setting, ""); setDraft(""); };
+        const input = ui.TextInput ? el(ui.TextInput, {key:"input", value:draft, onChange:value => setDraft(String(value == null ? "" : value)), placeholder:tr(props.placeholder), maxLength:props.max, autoCorrect:false, autoCapitalize:"none", secureTextEntry:!!props.secret}) :
+            el(RN.TextInput, {key:"input", value:draft, onChangeText:setDraft, placeholder:tr(props.placeholder), maxLength:props.max, autoCorrect:false, autoCapitalize:"none", secureTextEntry:!!props.secret, style:{fontSize:16, padding:12, color:"#f2f3f5"}});
+        return el(RN.View, {key:props.setting, style:{gap:8}}, groupTitle(props.setting + "Title", props.title),
+            el(RN.View, {style:{paddingHorizontal:4}}, input),
+            !valid ? footnote("bad", props.bad) : null,
+            Row ? el(Group, {key:"actions"}, el(Row, {key:"save", label:tr("Save"), icon:rowIcon(7144, "CircleCheckIcon"), disabled:!dirty, onPress:save}),
+                saved ? el(Row, {key:"clear", label:tr(props.clearText), icon:rowIcon(5148, "TrashIcon"), variant:"danger", onPress:clear}) : null) : null);
+    }
+    async function atoSelfTest() {
+        const target = settings.autoTranslateOutgoingLanguage === "en" ? "es" : settings.autoTranslateOutgoingLanguage;
+        const sample = target === "es" ? "Hello, how are you today? **Nice** to meet you <@123456789012345678>!" : "Hola, ¿cómo estás hoy? **Mucho** gusto <@123456789012345678>!";
+        try {
+            const result = await atoTranslate(sample, target);
+            return {ok:true, text:result.text, target};
+        } catch (error) { return {ok:false, why:atoWhy(error)}; }
+    }
+    function AutoTranslateOutgoingSettings() {
+        ["", "Language", "Preview", "Provider", "Key", "Url", "Rules", "Commands"].forEach(part => useSettings("autoTranslateOutgoing" + part));
+        const ui = reviewUI();
+        const [busy, setBusy] = React.useState(false);
+        if (!React || !RN) return null;
+        const on = enabled("autoTranslateOutgoing"), Group = ui.TableRowGroup || RN.View, Row = ui.TableRow, Switch = ui.TableSwitchRow;
+        const provider = settings.autoTranslateOutgoingProvider, rules = atoRules();
+        const test = () => {
+            if (busy) return;
+            haptic("SELECTION"); setBusy(true);
+            atoSelfTest().then(result => {
+                setBusy(false);
+                if (result.ok) showProblem("The service works", tr("Test message translated to {language}:", {language:atoLangLabel(result.target)}) + "\n\n" + result.text);
+                else showProblem("The service didn't work", result.why);
+            });
+        };
+        const ruleRows = Row ? rules.map(rule => el(Row, {key:rule.id, label:atoRuleLabel(rule), subLabel:atoLangLabel(atoLangOf(rule)) + " · " + tr(rule.on ? "On" : "Off"),
+            icon:rowIcon(9415, "LanguageIcon"), onPress:() => { haptic("SELECTION"); atoOpenRule(rule.id); }})) : [];
+        const clearAll = () => confirmAction("Remove all chats?", "Auto-translate stops everywhere. Your language and service settings stay.", "Remove", () => { atoSaveRules([]); });
+        return settingsBody(ui, [
+            !on ? offCard("status", venusIcon(9415, "LanguageIcon"), "autoTranslateOutgoing") : null,
+            Row ? el(Group, {key:"language", title:tr("Language")}, el(Row, {key:"languageRow", label:tr("Default language"), subLabel:atoLangLabel(settings.autoTranslateOutgoingLanguage), icon:rowIcon(9415, "LanguageIcon"),
+                disabled:!on, onPress:() => { haptic("SELECTION"); atoPickLanguage({current:settings.autoTranslateOutgoingLanguage, onPick:code => setSetting("autoTranslateOutgoingLanguage", code)}); }})) : null,
+            Switch ? el(RN.View, {key:"options", style:{gap:12}},
+                switchRow(Switch, "autoTranslateOutgoingPreview", "Preview before sending", "Show the translation first, so you can edit it, send it, send your original text or cancel."),
+                switchRow(Switch, "autoTranslateOutgoingCommands", "Chat commands", "Type !tr to turn it on or off in a chat, !tr ja to pick a language, or !raw and a text to send that message as written.")) : null,
+            radioGroup(ui, "provider", "Translation service", "autoTranslateOutgoingProvider", on, ATO_PROVIDERS.map(value => [value, ATO_PROVIDER_LABEL[value],
+                value === "free" ? "Works without a key. Uses Google's free web service." : value === "google" ? "Needs your Google Cloud API key." : value === "deepl" ? "Needs your DeepL API key. Free keys end with :fx." : "Needs the address of a LibreTranslate server.",
+                rowIcon(value === "free" ? 9393 : 9415, value === "free" ? "GlobeEarthIcon" : "LanguageIcon")])),
+            provider === "google" || provider === "deepl" || provider === "libre" ? el(AutoTranslateField, {key:"key", setting:"autoTranslateOutgoingKey", title:"API key", placeholder:"API key", max:ATO_KEY_MAX, secret:true,
+                clean:atoKeyText, bad:"That key can't be used.", clearText:"Remove the key", savedText:"Key saved"}) : null,
+            provider === "libre" ? el(AutoTranslateField, {key:"url", setting:"autoTranslateOutgoingUrl", title:"Server address", placeholder:"https://translate.example.com", max:ATO_URL_MAX,
+                clean:atoUrlText, bad:"The address must start with http:// or https://.", clearText:"Remove the address", savedText:"Address saved"}) : null,
+            Row ? el(Group, {key:"test"}, el(Row, {key:"testRow", label:tr("Test the service"), subLabel:tr("Translates a sample message with the settings above."), icon:rowIcon(9415, "LanguageIcon"), disabled:busy, onPress:test})) : null,
+            ruleRows.length ? el(Group, {key:"rules", title:tr("Chats with auto-translate")}, ruleRows) : footnote("none", "No chats yet. Hold a channel or a DM and tap Turn on auto-translate, or type !tr in a chat."),
+            ruleRows.length && Row ? el(Group, {key:"clear"}, el(Row, {key:"clearRow", label:tr("Remove all chats"), icon:rowIcon(5148, "TrashIcon"), variant:"danger", onPress:clearAll})) : null,
+            footnote("privacy", "The text of the messages you send in these chats goes to the translation service you pick. Mentions, links, emojis and code are not translated and stay as they are."),
+            footnote("keyNote", "A key is saved on this phone with the other Venus settings and is only sent to its own service."),
+            footnote("limit", "If a translation comes back damaged, or the service can't be reached, nothing is sent until you choose: send your original text, try again, or cancel and get your text back.")]);
+    }
+    // Dialect and slang explainer: hold a message and tap Explain slang to see what the slang and abbreviations in it mean.
+    //  - The dictionary is on the phone (DSE_DATA below): each entry has its words, whether it is clear enough to underline in chat,
+    //    its meaning in Arabic and English, and an example. Your own entries (settings) come first and always win over the built-in ones.
+    //  - The sheet lists every known term found in the message, and has a search box for any word or phrase. A word that isn't known
+    //    can be added to your own entries from there. With "Look it up online" on, a word that isn't known can also be looked up on
+    //    a public site (Urban Dictionary or dictionaryapi.dev); the word you typed is the only thing that is sent. When Arabic is
+    //    shown, the English definition is also translated with Google's free web endpoint (the one Translate messages uses).
+    //  - "Highlight slang in messages" underlines the clear terms in chat the way Text replace changes a row's text before Discord draws
+    //    it: __term__ in the displayed copy of the message. The message itself, copying it and replying are untouched. Words that are
+    //    also ordinary words (bet, cap, based, w, l, ratio) are only found from the menu, never underlined.
+    //  - Code, links, mentions and emojis are never touched. Nothing is saved or sent except your own entries and what you search online.
+    const DSE_SHEET = "VenusDialectSlang", DSE_ENTRY_SHEET = "VenusDialectSlangEntry";
+    const DSE_TERM_CHARS = "A-Za-z0-9_\\u0600-\\u06FF:@#/\\\\";
+    // [words (| between them), underline in chat (1) or only in the menu (0), Arabic, English, example]
+    const DSE_DATA = [
+        ["fr|fr fr|frfr", 1, "اختصار for real: بجد، فعلاً. تُكرَّر للتأكيد.", "Short for \"for real\": seriously, truly. Doubled for emphasis.", "that game was so good fr fr"],
+        ["ngl", 1, "اختصار not gonna lie: بصراحة، ما راح أكذب عليك.", "Short for \"not gonna lie\": to be honest.", "ngl I didn't expect that ending"],
+        ["tbh", 1, "اختصار to be honest: بصراحة.", "Short for \"to be honest\".", "tbh I like the old version more"],
+        ["afaik", 1, "اختصار as far as I know: على حد علمي.", "Short for \"as far as I know\".", "afaik the server is down for maintenance"],
+        ["imo", 1, "اختصار in my opinion: برأيي.", "Short for \"in my opinion\".", "imo the second one looks better"],
+        ["imho", 1, "اختصار in my humble opinion: برأيي المتواضع. غالباً يُقال بشكل مبالغ فيه أو ساخر.", "Short for \"in my humble (or honest) opinion\". Often a bit sarcastic.", "imho that's overrated"],
+        ["smh", 1, "اختصار shaking my head: هز الرأس استنكاراً أو خيبة أمل.", "Short for \"shaking my head\": disappointment or disbelief.", "he forgot the password again smh"],
+        ["idk", 1, "اختصار I don't know: ما أدري.", "Short for \"I don't know\".", "idk what to play tonight"],
+        ["idc", 1, "اختصار I don't care: ما يهمني.", "Short for \"I don't care\".", "idc which one we pick"],
+        ["idgaf", 1, "نسخة أقوى (وفيها لفظ نابي) من idc: ما أبالي أبداً.", "A stronger (rude) version of idc: I really don't care.", "idgaf what they think"],
+        ["fyi", 1, "اختصار for your information: للعلم.", "Short for \"for your information\".", "fyi the event starts at 8"],
+        ["iykyk", 1, "اختصار if you know, you know: اللي يعرف يعرف. نكتة داخلية لا يفهمها الجميع.", "Short for \"if you know, you know\": an inside joke only some people get.", "that one server meme... iykyk"],
+        ["rn", 1, "اختصار right now: هسه، حالياً.", "Short for \"right now\".", "I'm busy rn"],
+        ["irl", 1, "اختصار in real life: بالحياة الحقيقية خارج الإنترنت.", "Short for \"in real life\": outside the internet.", "we should meet irl someday"],
+        ["pov", 1, "اختصار point of view: وجهة نظر. يُستعمل كبداية ميم أو مشهد تخيّلي: \"POV: ...\".", "Short for \"point of view\". Often starts a meme or imagined scene: \"POV: ...\".", "pov: you hear the alarm on a Monday"],
+        ["no cap|nocap", 1, "يعني بدون كذب، صدق. (cap = كذب)", "Means no lie, I'm serious. (cap = a lie)", "that was the best pizza ever, no cap"],
+        ["cap", 0, "يعني كذب أو مبالغة. \"That's cap\" = هذا كذب.", "Means a lie or an exaggeration. \"That's cap\" = that's a lie.", "you finished it in one hour? cap"],
+        ["bet", 0, "تعني: تمام، اتفقنا، أو موافق. وأحياناً تحدّي: \"أثبت لي\".", "Means okay, deal, sure. Sometimes a challenge: \"prove it\".", "\"meet at 9?\" \"bet\""],
+        ["lowkey", 1, "يعني بشكل سري أو بخفة: نوعاً ما، بيني وبينك.", "Means secretly or a little: kind of, quietly.", "I lowkey want to stay home"],
+        ["highkey", 1, "عكس lowkey: بشكل واضح وصريح، كثير.", "The opposite of lowkey: openly, a lot.", "I highkey love this song"],
+        ["ratio|ratioed", 0, "يعني إن الردود على رسالة أكثر من الإعجابات عليها، فتعتبر رأياً غير محبوب. تُكتب \"ratio\" كرد ساخر.", "When replies to a message outnumber its likes, so it counts as unpopular. People reply \"ratio\" as a joke.", "bad take, ratio"],
+        ["based", 0, "يعني واثق وأصيل ولا يهمه رأي الناس. تُقال أيضاً كموافقة على رأي.", "Means confident, authentic and not caring what others think. Also used to agree with someone.", "he said what everyone thinks. based"],
+        ["w|big w|dub", 0, "W = Win: فوز أو شي حلو. \"Big W\" = إنجاز كبير.", "W = win: something good or a success. \"Big W\" = a great win.", "got the day off, W"],
+        ["l|big l|took an l", 0, "L = Loss: خسارة أو شي سيئ.", "L = loss: a failure or something bad.", "missed the bus again, big L"],
+        ["brb", 1, "اختصار be right back: راجع بسرعة.", "Short for \"be right back\".", "brb getting water"],
+        ["bbl", 1, "اختصار be back later: راجع بعدين.", "Short for \"be back later\".", "bbl, dinner time"],
+        ["gtg|g2g", 1, "اختصار got to go: لازم أروح.", "Short for \"got to go\".", "gtg, talk tomorrow"],
+        ["ttyl", 1, "اختصار talk to you later: نحجي بعدين.", "Short for \"talk to you later\".", "ttyl, bye"],
+        ["afk", 1, "اختصار away from keyboard: مو موجود قدام الجهاز مؤقتاً.", "Short for \"away from keyboard\": not here for a moment.", "afk for 5 min"],
+        ["ily", 1, "اختصار I love you: أحبك.", "Short for \"I love you\".", "ily guys"],
+        ["ilysm", 1, "اختصار I love you so much: أحبك مرة.", "Short for \"I love you so much\".", "thanks for everything, ilysm"],
+        ["omw", 1, "اختصار on my way: بالطريق.", "Short for \"on my way\".", "omw, 5 minutes"],
+        ["wyd", 1, "اختصار what are you doing: شتسوي؟", "Short for \"what are you doing?\"", "hey, wyd tonight?"],
+        ["wbu|hbu", 1, "اختصار what/how about you: وانت؟ شكو عندك؟", "Short for \"what/how about you?\"", "I'm good, hbu?"],
+        ["hmu", 1, "اختصار hit me up: كلمني أو راسلني.", "Short for \"hit me up\": contact me.", "hmu if you want to play"],
+        ["dm|dms", 0, "رسالة خاصة (Direct Message).", "A direct (private) message.", "dm me the link"],
+        ["tl;dr|tldr", 1, "اختصار too long; didn't read: طويل ولم أقرأه. يُكتب قبل ملخص قصير.", "Short for \"too long; didn't read\". Introduces a short summary.", "tldr: the update fixes the bug"],
+        ["tfw", 1, "اختصار that feeling when: ذاك الشعور لما...", "Short for \"that feeling when...\".", "tfw the code finally works"],
+        ["mfw", 1, "اختصار my face when: وجهي لما...", "Short for \"my face when...\".", "mfw I see the bill"],
+        ["ikr", 1, "اختصار I know, right: أدري، صح؟ (موافقة بحماس)", "Short for \"I know, right?\": enthusiastic agreement.", "this song is amazing. ikr!"],
+        ["icymi", 1, "اختصار in case you missed it: إذا فاتك.", "Short for \"in case you missed it\".", "icymi, the stream is tomorrow"],
+        ["nvm", 1, "اختصار never mind: لا تهتم، انسَ الموضوع.", "Short for \"never mind\".", "nvm, I found it"],
+        ["np", 0, "اختصار no problem: ولا يهمك.", "Short for \"no problem\".", "thanks! np"],
+        ["ty|tysm", 0, "اختصار thank you / thank you so much: شكراً.", "Short for \"thank you\" / \"thank you so much\".", "tysm for the help"],
+        ["thx", 0, "اختصار thanks: شكراً.", "Short for \"thanks\".", "thx!"],
+        ["pls|plz", 0, "اختصار please: من فضلك.", "Short for \"please\".", "pls help"],
+        ["ofc", 0, "اختصار of course: أكيد.", "Short for \"of course\".", "ofc I'll join"],
+        ["obv", 1, "اختصار obviously: واضح، طبعاً.", "Short for \"obviously\".", "obv he won"],
+        ["jk", 0, "اختصار just kidding: أمزح.", "Short for \"just kidding\".", "you're late. jk"],
+        ["lol", 0, "اختصار laughing out loud: أضحك (ضحك عادي).", "Short for \"laughing out loud\".", "that was funny lol"],
+        ["lmao|lmfao", 0, "ضحك قوي (فيها لفظ نابي مخفي): أموت من الضحك.", "Strong laughter (the full form is rude): laughing very hard.", "lmao what a clip"],
+        ["rofl", 1, "اختصار rolling on the floor laughing: أتمرغ من الضحك.", "Short for \"rolling on the floor laughing\".", "rofl that fail"],
+        ["omg", 0, "اختصار oh my god: يا إلهي. للدهشة.", "Short for \"oh my god\": surprise.", "omg you won!"],
+        ["oml", 1, "اختصار oh my lord / oh my life: يا إلهي. نسخة أخف.", "Short for \"oh my lord\": a lighter omg.", "oml I can't believe it"],
+        ["wtf", 1, "تعبير استنكار قوي (فيه لفظ نابي): شنو هذا؟!", "A strong (rude) \"what the f***\": shock or anger.", "wtf happened here"],
+        ["wth", 1, "نسخة مهذبة من wtf: شنو هذا بحق الله؟", "A politer wtf: \"what the heck\".", "wth is going on"],
+        ["ffs", 1, "تعبير انزعاج (فيه لفظ نابي): من أجل الله!", "An annoyed (rude) \"for f***'s sake\".", "ffs not again"],
+        ["rip", 1, "اختصار rest in peace: رحمه الله. يُقال أيضاً بسخرية عند خسارة شي.", "Short for \"rest in peace\". Also joking when something is lost.", "my phone battery, rip"],
+        ["gg|ggs", 1, "اختصار good game: لعبة حلوة. تُقال بنهاية اللعبة، وأحياناً بسخرية.", "Short for \"good game\". Said at the end of a match, sometimes sarcastically.", "gg, well played"],
+        ["wp", 1, "اختصار well played: لعب ممتاز.", "Short for \"well played\".", "wp everyone"],
+        ["ez", 1, "اختصار easy: سهل. أحياناً تُقال استفزازاً للخصم.", "Short for \"easy\". Sometimes said to taunt the other team.", "that round was ez"],
+        ["glhf", 1, "اختصار good luck, have fun: حظ سعيد واستمتع.", "Short for \"good luck, have fun\".", "glhf everyone"],
+        ["gn", 0, "اختصار good night: تصبح على خير.", "Short for \"good night\".", "gn guys"],
+        ["gm", 0, "اختصار good morning: صباح الخير.", "Short for \"good morning\".", "gm everyone"],
+        ["bruh", 1, "كلمة استغراب أو خيبة أمل أو ضحك: يا أخي!", "A word for disbelief, disappointment or laughter: \"man...\".", "bruh, you did that again"],
+        ["sus", 1, "اختصار suspicious: مشبوه. من لعبة Among Us.", "Short for \"suspicious\". Popular from Among Us.", "that move was sus"],
+        ["yeet", 1, "يعني رمي شي بقوة. تُقال أيضاً بحماس.", "Means to throw something with force. Also shouted for fun.", "yeet the box out of the window"],
+        ["vibe~|vibes~", 0, "الجو أو الإحساس العام لمكان أو شخص. \"vibing\" = مستمتع بالجو.", "The mood or feeling of a place or person. \"Vibing\" = enjoying the mood.", "this playlist has good vibes"],
+        ["slay|slaying", 1, "يعني أبدعت أو كان أداؤك رائعاً.", "Means you did great or looked amazing.", "new profile picture? slay"],
+        ["rizz", 1, "الكاريزما والقدرة على جذب الناس (خصوصاً بالمغازلة). من كلمة charisma.", "Charm and the ability to attract people (especially flirting). From \"charisma\".", "he has unspoken rizz"],
+        ["sigma", 0, "ميم عن شخصية قوية ومستقلة. تُستعمل بسخرية كثيراً.", "A meme about a strong, independent personality. Often used jokingly.", "sigma grindset"],
+        ["skibidi", 0, "كلمة بلا معنى محدد، من ميم Skibidi Toilet. تُستعمل للمزح.", "A word with no fixed meaning, from the Skibidi Toilet meme. Used as a joke.", "what the skibidi is that"],
+        ["mid~", 0, "يعني عادي أو متوسط، مو حلو. فيها ازدراء خفيف.", "Means average or mediocre, not good. A little dismissive.", "the movie was mid"],
+        ["goat", 0, "اختصار greatest of all time: الأفضل على الإطلاق.", "Short for \"greatest of all time\".", "he's the goat"],
+        ["simp", 0, "شخص يبالغ في الاهتمام بشخص يعجبه بطريقة تُحرجه. غالباً للسخرية.", "Someone who over-does attention for someone they like. Usually teasing.", "stop simping"],
+        ["stan", 0, "معجب متحمس جداً بشخص أو شي. من أغنية Stan.", "A very enthusiastic fan. From the song \"Stan\".", "I stan this band"],
+        ["salty~", 0, "منزعج أو معصّب من شي بسيط، خصوصاً بعد خسارة.", "Annoyed or bitter, often after losing.", "he's salty about the loss"],
+        ["flex~", 0, "التباهي بشي تملكه أو تقدر عليه.", "To show off something you have or can do.", "nice flex"],
+        ["drip~", 0, "ستايل ملابس أنيق وجذاب.", "Stylish, impressive clothing.", "new drip, check it out"],
+        ["cringe", 0, "شي محرج أو مزعج بشكل غير مريح.", "Something embarrassing or awkward to watch.", "that video is cringe"],
+        ["cope|coping", 0, "تبرير لتخفيف خيبة أمل، وغالباً تُقال لشخص يخادع نفسه.", "Making excuses to feel better about a letdown. Said about someone fooling themselves.", "that's just cope"],
+        ["copium", 0, "مادة خيالية يستنشقها اللي يتعزى بتفاؤل غير واقعي. (cope + opium)", "An imaginary drug of unrealistic comfort. (cope + opium)", "huffing copium"],
+        ["hopium", 0, "أمل مبالغ فيه بشي غير مرجّح.", "Over-hopeful belief in something unlikely.", "pure hopium"],
+        ["seethe", 0, "يعني يغلي من الغضب. تُقال ساخرة: \"cope and seethe\".", "Means boiling with anger. Said mockingly: \"cope and seethe\".", "cope and seethe"],
+        ["mald|malding", 0, "يعني يغضب بشدة بشكل مبالغ (كأنه يصير أصلع من العصبية).", "Means getting extremely angry (as if going bald from rage).", "he's malding rn"],
+        ["ate~|ate that|ate and left no crumbs", 0, "يعني أبدع بشكل كامل وما ترك مجالاً للنقد.", "Means someone did something perfectly, with nothing to criticize.", "her performance? she ate"],
+        ["periodt|period~", 0, "كلمة تأكيد للنهاية: هذا قراري وما فيه نقاش.", "Adds finality: that's it, no arguing.", "I'm not going, periodt"],
+        ["bffr", 1, "اختصار be for f***ing real: كن جاداً! (فيها لفظ نابي)", "Short for \"be for real\" (rude version): get serious.", "bffr, that's not true"],
+        ["deadass", 1, "يعني بجد وبدون مزح (عامية نيويورك).", "Means seriously, no joke (New York slang).", "deadass the best burger"],
+        ["bussin", 1, "يعني لذيذ جداً أو ممتاز جداً.", "Means extremely tasty or excellent.", "this food is bussin"],
+        ["sheesh", 1, "تعبير إعجاب أو دهشة.", "An exclamation of admiration or surprise.", "sheesh, nice play"],
+        ["yap|yapping|yapper", 0, "الكلام الكثير بلا فائدة. \"yapper\" = ثرثار.", "Talking a lot without saying much. \"Yapper\" = someone who talks too much.", "stop yapping"],
+        ["touch grass", 1, "نصيحة ساخرة لمن يقضي وقتاً طويلاً بالإنترنت: اطلع برا واستمتع بالطبيعة.", "A joking tip for someone too online: go outside.", "you need to touch grass"],
+        ["chronically online", 1, "شخص يقضي وقتاً طويلاً بالإنترنت فصار كلامه وتفكيره بنفس جو المنصات.", "Someone who spends so much time online that they think like the internet.", "that take is chronically online"],
+        ["npc", 0, "شخصية غير لاعبة. يُقال للشخص الذي يتصرف بشكل آلي ويكرر كلام غيره.", "Non-player character. Said about someone acting robotic or repeating others.", "he's acting like an npc"],
+        ["main character", 0, "شخص يتصرف وكأن كل شي يدور حوله. \"main character energy\".", "Someone acting like everything revolves around them. \"Main character energy\".", "she has main character energy"],
+        ["the ick|ick", 0, "شعور مفاجئ بالنفور من شخص كنت معجباً به بسبب تصرف بسيط.", "A sudden turn-off about someone you liked, caused by a small thing.", "he chewed loudly and I got the ick"],
+        ["situationship", 0, "علاقة غير محددة: أكثر من صداقة وأقل من ارتباط رسمي.", "An undefined relationship: more than friends, less than official.", "it's a situationship"],
+        ["ghosting|ghosted", 0, "قطع التواصل فجأة بدون تفسير.", "Cutting off contact suddenly without explanation.", "she ghosted me"],
+        ["spill the tea|tea~", 0, "يعني احكِ الأخبار أو الفضائح. \"tea\" = قيل وقال أو معلومات مثيرة.", "Means share the gossip. \"Tea\" = gossip or juicy information.", "spill the tea!"],
+        ["shook~", 0, "مصدوم أو متفاجئ جداً.", "Shocked or very surprised.", "I'm shook"],
+        ["snatched", 0, "يعني منظره رائع ومرتب.", "Means looking great and put-together.", "that outfit is snatched"],
+        ["no shot", 1, "يعني مستحيل، ما أصدق.", "Means no way, I don't believe it.", "no shot you did that"],
+        ["fam~", 0, "اختصار family: صديق مقرّب. تُقال للأصدقاء.", "Short for \"family\": a close friend.", "hey fam"],
+        ["bro~|bruv", 0, "أخي. تُقال للأصدقاء ولو كانوا بنات أحياناً.", "Brother. Used for friends, sometimes of any gender.", "bro what"],
+        ["ong|on god", 1, "اختصار on god: أقسم، صدق. (للتأكيد)", "Short for \"on god\": I swear, for real.", "I'm not lying, on god"],
+        ["istg", 1, "اختصار I swear to god: أقسم.", "Short for \"I swear to god\".", "istg I'll leave"],
+        ["fomo", 1, "اختصار fear of missing out: الخوف من تفويت شي ممتع.", "Short for \"fear of missing out\".", "I joined because of fomo"],
+        ["yolo", 1, "اختصار you only live once: تعيش مرة وحدة بس.", "Short for \"you only live once\".", "let's go, yolo"],
+        ["ftw", 1, "اختصار for the win: يحيا... (تأييد).", "Short for \"for the win\": hooray for...", "pizza ftw"],
+        ["fml", 1, "اختصار f*** my life: يا حظي (فيها لفظ نابي).", "Short for \"f*** my life\" (rude): my luck is terrible.", "missed the train again, fml"],
+        ["smth", 1, "اختصار something: شي.", "Short for \"something\".", "I need smth to eat"],
+        ["ppl", 1, "اختصار people: ناس.", "Short for \"people\".", "ppl are online now"],
+        ["tho", 1, "اختصار though: لكن، مع ذلك.", "Short for \"though\".", "it's fine tho"],
+        ["bc~|cuz", 0, "اختصار because: لأن.", "Short for \"because\".", "I stayed bc it was fun"],
+        ["b4", 1, "اختصار before: قبل.", "Short for \"before\".", "see you b4 the game"],
+        ["tmr|tmrw", 1, "اختصار tomorrow: بكرة.", "Short for \"tomorrow\".", "tmrw at 6"],
+        ["wya", 1, "اختصار where you at: وين انت؟", "Short for \"where you at?\"", "wya? we're waiting"],
+        ["ig~", 0, "اختصار I guess: أظن. وأحياناً Instagram.", "Short for \"I guess\". Sometimes Instagram.", "it's fine ig"],
+        ["ts~|tspmo", 0, "ts = this shit، وهي كلمة نابية تُستعمل بدل \"هذا\". tspmo = this shit pisses me off.", "ts = \"this s***\" (rude), used instead of \"this\". tspmo = \"this s*** pisses me off\".", "ts is so annoying"],
+        ["lfg", 0, "في الألعاب: looking for group: أبحث عن فريق. وأحياناً \"Let's f***ing go\" للحماس.", "In games: \"looking for group\". Sometimes \"let's f***ing go\" as a cheer.", "lfg! we won"],
+        ["vc", 0, "قناة صوتية أو محادثة صوتية (Voice Chat).", "A voice channel or voice chat.", "join vc"],
+        ["ping~|pinged~", 0, "منشن أو إشعار شخص. وبالشبكات: سرعة الاستجابة.", "To mention or notify someone. In networks: response delay.", "ping me when you're ready"],
+        ["pog|poggers|pogchamp", 0, "تعبير حماس وإعجاب من منصة Twitch.", "An expression of excitement and praise, from Twitch.", "that play was poggers"],
+        ["kek|kekw", 0, "ضحك. kekw إيموجي ضحك من Twitch.", "Laughter. KEKW is a Twitch laughing emote.", "kek that was funny"],
+        ["sadge", 0, "إيموجي حزين من Twitch.", "A sad Twitch emote.", "no more pizza. sadge"],
+        ["noob|newb", 0, "لاعب جديد أو ضعيف المستوى.", "A beginner or weak player.", "don't be a noob"],
+        ["nerf", 0, "تقليل قوة شخصية أو سلاح بتحديث اللعبة.", "To weaken a character or item in a game update.", "they nerfed my main"],
+        ["buff~", 0, "تقوية شخصية أو سلاح بتحديث اللعبة.", "To strengthen a character or item in a game update.", "the sword got buffed"],
+        ["op~", 0, "اختصار overpowered: قوي بشكل غير عادل. وفي المنتديات: original poster صاحب المنشور.", "Short for \"overpowered\". In forums: \"original poster\".", "this weapon is op"],
+        ["smurf", 0, "حساب ثانٍ للاعب محترف ليلعب ضد مبتدئين.", "A second account used by a strong player to face weaker ones.", "he's a smurf"],
+        ["carry~|carried~", 0, "يتحمل الفريق ويفوز بفضله.", "To win a game for the team by playing very well.", "you carried us"],
+        ["tilt|tilted", 0, "الانفعال أو العصبية التي تضعف اللعب بعد خسارة.", "Being emotional after losing, which makes you play worse.", "I'm tilted"],
+        ["clutch", 0, "أداء حاسم بلحظة صعبة تنقذ الموقف.", "A decisive play in a tense moment that saves the game.", "that clutch was insane"],
+        ["throw~|throwing~", 0, "تعمّد الخسارة أو التفريط بفوز مضمون.", "Losing a game you should have won, on purpose or by carelessness.", "he threw the match"],
+        ["wallah|wlh", 1, "كلمة عربية تكتب بحروف لاتينية: والله، للتأكيد.", "Arabic chat word: \"I swear by God\", used for emphasis.", "wallah it's true"],
+        ["yalla|yala", 1, "كلمة عربية: يلا، هيّا، خلينا نبدي.", "Arabic chat word: come on, let's go.", "yalla let's play"],
+        ["habibi|habibti", 1, "كلمة عربية: حبيبي أو حبيبتي. تُقال للأصدقاء أيضاً.", "Arabic word: \"my dear\" (m/f). Also said to friends.", "thanks habibi"],
+        ["inshallah|inshaallah", 1, "كلمة عربية: إن شاء الله.", "Arabic phrase: \"God willing\".", "inshallah see you tomorrow"],
+        ["mashallah|masha'allah", 1, "كلمة عربية: ما شاء الله. للإعجاب أو الدعاء ضد الحسد.", "Arabic phrase: \"as God willed\", for admiration.", "mashallah, great work"],
+        ["khalas|khallas", 1, "كلمة عربية: خلاص، انتهى، كفى.", "Arabic word: enough, finished, done.", "khalas, let's stop"],
+        ["akhi|akhy|ya akhi", 1, "كلمة عربية: أخي. تُقال للأصدقاء.", "Arabic word: \"my brother\". Said to friends.", "akhi, help me"]
+    ];
+    const dseCache = {key:null, builtin:null, all:null, inline:null, map:null};
+    function dseText(value) {
+        let raw = null;
+        try { raw = typeof value === "string" ? JSON.parse(value) : null; } catch (_) {}
+        if (!Array.isArray(raw)) return undefined;
+        const out = [], seen = new Set();
+        raw.forEach(item => {
+            if (out.length >= DSE_MAX || !item || typeof item !== "object") return;
+            const term = typeof item.term === "string" ? item.term.replace(/\s+/g, " ").trim().slice(0, DSE_TERM_MAX) : "";
+            const ar = typeof item.ar === "string" ? item.ar.trim().slice(0, 400) : "", en = typeof item.en === "string" ? item.en.trim().slice(0, 400) : "";
+            const key = term.toLowerCase();
+            if (!term || !(ar || en) || seen.has(key)) return;
+            seen.add(key);
+            let id = typeof item.id === "string" && /^[a-z0-9]{4,12}$/.test(item.id) ? item.id : "";
+            while (!id || out.some(entry => entry.id === id)) id = Math.random().toString(36).slice(2, 8);
+            out.push({id, term, ar, en, ex:typeof item.ex === "string" ? item.ex.trim().slice(0, 240) : ""});
+        });
+        return JSON.stringify(out);
+    }
+    const dseCustomCache = {text:null, list:[]};
+    function dseCustom() {
+        if (dseCustomCache.text === settings.dialectSlangCustom) return dseCustomCache.list;
+        let list = [];
+        try { const parsed = JSON.parse(settings.dialectSlangCustom); if (Array.isArray(parsed)) list = parsed; } catch (_) {}
+        dseCustomCache.text = settings.dialectSlangCustom; dseCustomCache.list = list;
+        return list;
+    }
+    function dseSaveCustom(list) { return setSetting("dialectSlangCustom", JSON.stringify(list)); }
+    function dseEscape(text) { return text.replace(/[.*+?^${}()|[\]\\\/]/g, "\\$&"); }
+    // Every entry (yours first), the table from a word to its entry, and the two patterns that find words in a message.
+    function dseIndex() {
+        const key = String(settings.dialectSlangCustom);
+        if (dseCache.key === key && dseCache.all) return dseCache;
+        if (!dseCache.builtin) dseCache.builtin = DSE_DATA.map(row => {
+            const raw = row[0].split("|");
+            return {terms:raw.map(term => term.replace(/~$/, "")), weak:new Set(raw.filter(term => /~$/.test(term)).map(term => term.slice(0, -1))), inline:row[1] === 1, ar:row[2], en:row[3], ex:row[4], custom:false};
+        });
+        const custom = dseCustom().map(item => ({id:item.id, terms:[item.term], weak:new Set(), inline:true, ar:item.ar, en:item.en, ex:item.ex, custom:true}));
+        const all = custom.concat(dseCache.builtin), map = new Map();
+        all.forEach(entry => entry.terms.forEach(term => { const low = term.toLowerCase(); if (!map.has(low)) map.set(low, entry); }));
+        const pattern = inlineOnly => {
+            const words = [];
+            all.forEach(entry => { if (!inlineOnly || entry.inline) entry.terms.forEach(term => { if (!entry.weak.has(term)) words.push(term); }); });
+            const unique = Array.from(new Set(words.map(word => word.toLowerCase()))).sort((a, b) => b.length - a.length);
+            if (!unique.length) return null;
+            return new RegExp("(^|[^" + DSE_TERM_CHARS + "])(" + unique.map(word => dseEscape(word).replace(/ /g, "\\s+")).join("|") + ")(?=$|[^" + DSE_TERM_CHARS + "])", "gi");
+        };
+        dseCache.key = key; dseCache.all = all; dseCache.map = map; dseCache.find = pattern(false); dseCache.inline = pattern(true);
+        return dseCache;
+    }
+    // The text with code, links, mentions and emojis cut out: [piece, isText] in order.
+    const DSE_SKIP = /(```[\s\S]*?```|`[^`\n]+`|<[^>\s]+>|https?:\/\/\S+)/;
+    // Every known term in a text, once each, in the order they appear: [{entry, word}].
+    function dseFind(text) {
+        const index = dseIndex(), out = [], seen = new Set();
+        if (!index.find || typeof text !== "string") return out;
+        text.split(DSE_SKIP).forEach((piece, i) => {
+            if (i % 2 || !piece) return;
+            index.find.lastIndex = 0;
+            let hit;
+            while ((hit = index.find.exec(piece))) {
+                const entry = index.map.get(hit[2].toLowerCase().replace(/\s+/g, " "));
+                if (entry && !seen.has(entry)) { seen.add(entry); out.push({entry, word:hit[2].replace(/\s+/g, " ")}); }
+                if (hit[0].length === 0) index.find.lastIndex++;
+            }
+        });
+        return out;
+    }
+    // A word marked with ~ in the data is a normal word too (ate, tea, flex): it is found by search, but never picked out of a message.
+    // Search by word: the exact word first, then words that start with it, then words or English meanings that contain it.
+    function dseSearch(query) {
+        const low = query.trim().toLowerCase().replace(/\s+/g, " "), index = dseIndex(), out = [];
+        if (!low) return out;
+        const add = (entry, rank) => { if (!out.some(item => item.entry === entry)) out.push({entry, word:entry.terms[0], rank}); };
+        index.all.forEach(entry => { if (entry.terms.some(term => term.toLowerCase() === low)) add(entry, 0); });
+        index.all.forEach(entry => { if (entry.terms.some(term => term.toLowerCase().indexOf(low) === 0)) add(entry, 1); });
+        index.all.forEach(entry => { if (entry.terms.some(term => term.toLowerCase().indexOf(low) >= 0) || low.length > 3 && (entry.en.toLowerCase().indexOf(low) >= 0 || entry.ar.indexOf(low) >= 0)) add(entry, 2); });
+        return out.slice(0, 25);
+    }
+    // The text with the clear terms underlined (__term__), for the chat row. The same text back when there is nothing to underline.
+    function dseUnderline(text) {
+        const index = dseIndex();
+        if (!index.inline || typeof text !== "string" || text.length < 2) return text;
+        const parts = text.split(DSE_SKIP);
+        let changed = false;
+        for (let i = 0; i < parts.length; i += 2) {
+            index.inline.lastIndex = 0;
+            const next = parts[i].replace(index.inline, (all, before, word) => "" + before + "__" + word + "__");
+            if (next !== parts[i]) { parts[i] = next; changed = true; }
+        }
+        return changed ? parts.join("") : text;
+    }
+    const dseRows = new WeakMap();
+    function dseRow(row) {
+        if (!row || row.rowType !== 1 || !row.message || !enabled("dialectSlang") || !settings.dialectSlangInline) return row;
+        const stamp = settings.dialectSlangCustom, hit = dseRows.get(row);
+        if (hit && hit.stamp === stamp) return hit.row;
+        let message = row.message;
+        try {
+            if (typeof message.content === "string" && message.content) {
+                const content = dseUnderline(message.content);
+                if (content !== message.content) message = copyWith(message, "content", content);
+            }
+        } catch (_) { message = row.message; }
+        const out = message === row.message ? row : copyWith(row, "message", message);
+        dseRows.set(row, {stamp, row:out});
+        return out;
+    }
+    function dseSheetRow(orig, self, args) {
+        const tree = orig.apply(self, args), props = args[0], message = props && props.message;
+        if (!enabled("dialectSlang") || !React || !tree || !message || !message.id) return tree;
+        if (message.type !== 0 && message.type !== 19 || typeof message.content !== "string" || !message.content.trim()) return tree;
+        return sheetAddRow(tree, props, "venus-dialect-slang", tr("Explain slang"), venusIcon(9415, "LanguageIcon"), () => dseOpen(message.content));
+    }
+    function dseOpen(text) {
+        const ui = reviewUI();
+        if (!enabled("dialectSlang") || !React || !RN || typeof ui.showSheet !== "function") return;
+        try { ui.showSheet({key:DSE_SHEET, content:el(DialectSlangSheet, {text:typeof text === "string" ? text : ""}), stackingBehavior:"stack"}); } catch (_) {}
+    }
+    function dseOpenEntry(id, term) {
+        const ui = reviewUI();
+        if (!enabled("dialectSlang") || !React || !RN || typeof ui.showSheet !== "function") return;
+        try { ui.showSheet({key:DSE_ENTRY_SHEET, content:el(DialectSlangEntrySheet, {id, term:term || ""}), stackingBehavior:"stack"}); } catch (_) {}
+    }
+    // One online answer for a word: {definition, example, source, ar} or null when the site has nothing. Kept until Discord restarts.
+    const dseOnlineCache = new Map();
+    function dseClean(text, max) { return String(text || "").replace(/[\[\]]/g, "").replace(/\s+/g, " ").trim().slice(0, max); }
+    async function dseOnline(term) {
+        const provider = settings.dialectSlangProvider, key = provider + "\u0000" + term.toLowerCase();
+        if (dseOnlineCache.has(key)) return dseOnlineCache.get(key);
+        let result = null;
+        try {
+            if (provider === "dictionary") {
+                if (/\s/.test(term.trim())) return null;
+                const data = await atoFetchJson("https://api.dictionaryapi.dev/api/v2/entries/en/" + encodeURIComponent(term.trim()), {method:"GET", headers:{accept:"application/json"}});
+                const meaning = Array.isArray(data) && data[0] && Array.isArray(data[0].meanings) ? data[0].meanings[0] : null;
+                const def = meaning && Array.isArray(meaning.definitions) ? meaning.definitions[0] : null;
+                if (def && def.definition) result = {definition:dseClean(def.definition, 400), example:dseClean(def.example, 240), source:"dictionaryapi.dev", ar:""};
+            } else {
+                const data = await atoFetchJson("https://api.urbandictionary.com/v0/define?term=" + encodeURIComponent(term.trim()), {method:"GET", headers:{accept:"application/json"}});
+                const list = data && Array.isArray(data.list) ? data.list.slice(0, 5) : [];
+                list.sort((a, b) => ((b.thumbs_up || 0) - (b.thumbs_down || 0)) - ((a.thumbs_up || 0) - (a.thumbs_down || 0)));
+                if (list[0] && list[0].definition) result = {definition:dseClean(list[0].definition, 400), example:dseClean(list[0].example, 240), source:"Urban Dictionary", ar:""};
+            }
+        } catch (error) {
+            if (!(error && error.message === "HTTP 404")) throw error;
+            result = null;
+        }
+        // Arabic: the English definition through the free web translation. If it fails, the English is still shown.
+        if (result && settings.dialectSlangLanguage !== "en") {
+            try {
+                const answer = await translateRequest([escapeTranslate(result.definition)], "ar", 0);
+                if (answer && answer[0] && typeof answer[0].text === "string") result.ar = atoDecode(answer[0].text).trim();
+            } catch (_) {}
+        }
+        dseOnlineCache.set(key, result);
+        return result;
+    }
+    function dseCard(Text, key, title, lines, example, note) {
+        const line = (k, text, variant, color) => Text ? el(Text, {key:k, variant, color}, text) : el(RN.Text, {key:k, style:{color:color === "text-muted" ? "#949ba4" : "#dbdee1", fontSize:variant === "text-md/semibold" ? 16 : 14, fontWeight:variant === "text-md/semibold" ? "600" : "400"}}, text);
+        return el(RN.View, {key, style:{padding:12, borderRadius:12, gap:6, backgroundColor:"#4e50584d"}},
+            line("title", title, "text-md/semibold", "text-default"),
+            note ? line("note", note, "text-xs/medium", "text-muted") : null,
+            lines.map((text, i) => line("l" + i, text, "text-sm/medium", "text-default")),
+            example ? line("example", tr("Example:") + " " + example, "text-sm/medium", "text-muted") : null);
+    }
+    function dseEntryCard(Text, item) {
+        const mode = settings.dialectSlangLanguage, entry = item.entry, lines = [];
+        if (mode !== "en" && entry.ar) lines.push(entry.ar);
+        if (mode !== "ar" && entry.en) lines.push(entry.en);
+        const others = entry.terms.filter(term => term.toLowerCase() !== item.word.toLowerCase());
+        const note = (entry.custom ? tr("Your entry") : "") + (entry.custom && others.length ? " · " : "") + (others.length ? tr("Also:") + " " + others.join(", ") : "");
+        return dseCard(Text, entry.terms.join("|") + item.word, item.word, lines, entry.ex, note || undefined);
+    }
+    function DialectSlangSheet(props) {
+        ["", "Language", "Custom", "Online", "Provider"].forEach(part => useSettings("dialectSlang" + part));
+        const ui = reviewUI(), Group = ui.TableRowGroup || RN.View, Row = ui.TableRow, Text = inspectedExport(5187, "Text");
+        const [search, setSearch] = React.useState(""), [online, setOnline] = React.useState(null);
+        if (!React || !RN) return null;
+        const close = () => hideReviewSheet(ui, DSE_SHEET), needle = search.trim();
+        const items = needle ? dseSearch(needle) : dseFind(props.text);
+        const lookup = () => {
+            if (!needle) return;
+            haptic("SELECTION");
+            const term = needle;
+            setOnline({term, status:"loading"});
+            dseOnline(term).then(result => setOnline({term, status:result ? "done" : "none", result}), () => setOnline({term, status:"error"}));
+        };
+        const header = ui.Header ? el(ui.Header, {title:tr("Explain slang"), trailing:ui.Close ? el(ui.Close, {onPress:close}) : undefined}) : null;
+        const showOnline = online && online.term === needle ? online : null;
+        const onlineCard = showOnline && showOnline.status === "done" ? dseCard(Text, "online", showOnline.term,
+            (settings.dialectSlangLanguage !== "en" && showOnline.result.ar ? [showOnline.result.ar] : []).concat(settings.dialectSlangLanguage !== "ar" || !showOnline.result.ar ? [showOnline.result.definition] : []),
+            showOnline.result.example, tr("Online: {source}. Not checked by anyone here.", {source:showOnline.result.source})) : null;
+        const content = el(RN.View, {style:{paddingHorizontal:12, paddingBottom:24, gap:12}},
+            rtrField(ui, "search", search, text => { setSearch(text); setOnline(null); }, tr("Look up a word or phrase"), 60),
+            items.length ? el(RN.View, {key:"cards", style:{gap:10}}, items.map(item => dseEntryCard(Text, item))) :
+                footnote("none", needle ? "Not in the dictionary." : props.text ? "No known slang was found in this message. Type a word above to look it up." : "Type a word above to look it up."),
+            Row && settings.dialectSlangOnline && needle ? el(Group, {key:"online"}, el(Row, {key:"onlineRow", label:tr("Look it up online"), subLabel:tr("Sends only the word you typed."), icon:rowIcon(9393, "GlobeEarthIcon"),
+                disabled:!!showOnline && showOnline.status === "loading", onPress:lookup})) : null,
+            showOnline && showOnline.status === "loading" ? footnote("loading", "Looking it up…") : null,
+            showOnline && showOnline.status === "none" ? footnote("noOnline", "The site has nothing for this word.") : null,
+            showOnline && showOnline.status === "error" ? footnote("onlineError", "Couldn't reach the site. Check your connection.") : null,
+            onlineCard,
+            needle && !items.length && Row ? el(Group, {key:"add"}, el(Row, {key:"addRow", label:tr("Add to my entries"), subLabel:tr("Save your own meaning for this word."), icon:rowIcon(10621, "PlusLargeIcon"),
+                onPress:() => { haptic("SELECTION"); dseOpenEntry(null, needle); }})) : null,
+            !settings.dialectSlangOnline && needle ? footnote("onlineOff", "Turn on \"Look it up online\" in the settings to search words that are not here.") : null);
+        return serverEditScroll(ui, header, content);
+    }
+    function DialectSlangEntrySheet(props) {
+        useSettings("dialectSlang");
+        useSettings("dialectSlangCustom");
+        const ui = reviewUI(), Group = ui.TableRowGroup || RN.View, Row = ui.TableRow;
+        const old = props.id ? dseCustom().find(item => item.id === props.id) || null : null;
+        const [entry, setEntry] = React.useState(() => old ? Object.assign({}, old) : {id:"", term:props.term || "", ar:"", en:"", ex:""});
+        if (!React || !RN) return null;
+        const close = () => hideReviewSheet(ui, DSE_ENTRY_SHEET), set = patch => setEntry(Object.assign({}, entry, patch));
+        const term = entry.term.replace(/\s+/g, " ").trim();
+        const taken = !!term && dseCustom().some(item => item.id !== entry.id && item.term.toLowerCase() === term.toLowerCase());
+        const ready = !!term && !!(entry.ar.trim() || entry.en.trim()) && !taken;
+        const save = () => {
+            if (!ready) return;
+            haptic("SELECTION");
+            const list = dseCustom().slice(), next = Object.assign({}, entry, {term}), at = next.id ? list.findIndex(item => item.id === next.id) : -1;
+            if (at >= 0) list[at] = next;
+            else if (list.length >= DSE_MAX) { reviewToast(ui, "You can have up to 300 entries.", venusIcon(6573, "CircleXIcon")); return; }
+            else list.push(Object.assign(next, {id:Math.random().toString(36).slice(2, 8)}));
+            reviewToast(ui, dseSaveCustom(list) ? "Entry saved" : "Couldn't save the entry", venusIcon(7144, "CircleCheckIcon"));
+            close();
+        };
+        const remove = () => { haptic("IMPACT_LIGHT"); dseSaveCustom(dseCustom().filter(item => item.id !== entry.id)); close(); };
+        const header = ui.Header ? el(ui.Header, {title:tr(old ? "Edit entry" : "New entry"), trailing:ui.Close ? el(ui.Close, {onPress:close}) : undefined}) : null;
+        const content = el(RN.View, {style:{paddingHorizontal:12, paddingBottom:24, gap:12}},
+            rtrField(ui, "term", entry.term, value => set({term:value}), tr("The word or phrase"), DSE_TERM_MAX),
+            taken ? footnote("taken", "You already have an entry for this word.") : null,
+            rtrField(ui, "ar", entry.ar, value => set({ar:value}), tr("Meaning in Arabic"), 400),
+            rtrField(ui, "en", entry.en, value => set({en:value}), tr("Meaning in English"), 400),
+            rtrField(ui, "ex", entry.ex, value => set({ex:value}), tr("Example (optional)"), 240),
+            footnote("note", "Your entries are underlined in chat too when highlighting is on, and they win over the built-in ones."),
+            Row ? el(Group, {key:"actions"}, el(Row, {key:"save", label:tr("Save"), icon:rowIcon(7144, "CircleCheckIcon"), disabled:!ready, onPress:save}),
+                old ? el(Row, {key:"remove", label:tr("Delete entry"), icon:rowIcon(5148, "TrashIcon"), variant:"danger", onPress:remove}) : null) : null);
+        return serverEditScroll(ui, header, content);
+    }
+    function dseImport() {
+        const ui = reviewUI(), clip = ui.clipboard || RN && RN.Clipboard;
+        if (!clip || typeof clip.getString !== "function") return;
+        Promise.resolve().then(() => clip.getString()).then(text => {
+            const parsed = typeof text === "string" ? dseText(text.trim()) : undefined, add = parsed ? JSON.parse(parsed) : [];
+            if (!add.length) { showProblem("Couldn't import", tr("Your clipboard has no entries. Copy some first.")); return; }
+            const list = dseCustom().slice(), terms = new Set(list.map(item => item.term.toLowerCase()));
+            let added = 0;
+            add.forEach(item => { if (list.length >= DSE_MAX || terms.has(item.term.toLowerCase())) return; terms.add(item.term.toLowerCase()); list.push(item); added += 1; });
+            if (!added) { showProblem("Couldn't import", tr("Those entries are already here.")); return; }
+            dseSaveCustom(list);
+            reviewToast(ui, "Entries imported", venusIcon(7144, "CircleCheckIcon"));
+        }).catch(() => showProblem("Couldn't import", tr("Your clipboard has no entries. Copy some first.")));
+    }
+    function dseExport() {
+        const ui = reviewUI(), clip = ui.clipboard || RN && RN.Clipboard;
+        try { clip.setString(JSON.stringify(dseCustom(), null, 2)); } catch (_) { return; }
+        reviewToast(ui, "Entries copied", venusIcon(7144, "CircleCheckIcon"));
+    }
+    function DialectSlangSettings() {
+        ["", "Inline", "Language", "Online", "Provider", "Custom"].forEach(part => useSettings("dialectSlang" + part));
+        const ui = reviewUI();
+        if (!React || !RN) return null;
+        const on = enabled("dialectSlang"), Group = ui.TableRowGroup || RN.View, Row = ui.TableRow, Switch = ui.TableSwitchRow, list = dseCustom();
+        const rows = Row ? list.map(item => el(Row, {key:item.id, label:item.term, subLabel:(item.ar || item.en).slice(0, 70), icon:rowIcon(9415, "LanguageIcon"), onPress:() => { haptic("SELECTION"); dseOpenEntry(item.id); }})) : [];
+        return settingsBody(ui, [
+            !on ? offCard("status", venusIcon(9415, "LanguageIcon"), "dialectSlang") : null,
+            Switch ? el(Group, {key:"inline", title:tr("Where it shows")}, switchRow(Switch, "dialectSlangInline", "Highlight slang in messages", "Underline known slang and abbreviations in chat. With it off, slang is explained only from the message menu.")) : null,
+            footnote("inlineNote", "Only clear terms like ngl, tbh or iykyk are underlined. Words that are also normal words, like bet, cap, based, W and L, are explained from the menu only. Messages already on screen change when you reopen the chat."),
+            radioGroup(ui, "language", "Explanation language", "dialectSlangLanguage", on, [["both", "Arabic and English", undefined, rowIcon(9415, "LanguageIcon")], ["ar", "Arabic", undefined, rowIcon(9415, "LanguageIcon")], ["en", "English", undefined, rowIcon(9415, "LanguageIcon")]]),
+            Switch ? el(Group, {key:"online", title:tr("Look it up online")}, switchRow(Switch, "dialectSlangOnline", "Look it up online", "For a word that is not in the dictionary, show a \"Look it up online\" button in the sheet.")) : null,
+            settings.dialectSlangOnline ? radioGroup(ui, "provider", "Online source", "dialectSlangProvider", on, [["urban", "Urban Dictionary", "Best for slang. Written by its users, so it can be rude or wrong.", rowIcon(9393, "GlobeEarthIcon")],
+                ["dictionary", "dictionaryapi.dev", "Plain English dictionary. One word at a time.", rowIcon(9393, "GlobeEarthIcon")]]) : null,
+            settings.dialectSlangOnline ? footnote("onlineNote", "Only the word you typed is sent, and only when you tap the button. With Arabic on, the English meaning is also sent to Google's free translation to get an Arabic one.") : null,
+            Row ? el(Group, {key:"lookup"}, el(Row, {key:"lookupRow", label:tr("Look up a word"), subLabel:tr("Open the lookup without a message."), icon:rowIcon(9415, "LanguageIcon"), disabled:!on, onPress:() => { haptic("SELECTION"); dseOpen(""); }})) : null,
+            rows.length ? el(Group, {key:"entries", title:tr("My entries")}, rows) : footnote("none", "No entries yet. Add your own slang or dialect words with their meaning."),
+            Row ? el(Group, {key:"actions"}, el(Row, {key:"add", label:tr("Add entry"), icon:rowIcon(10621, "PlusLargeIcon"), disabled:!on || list.length >= DSE_MAX, onPress:() => { haptic("SELECTION"); dseOpenEntry(null, ""); }}),
+                el(Row, {key:"import", label:tr("Import from clipboard"), subLabel:tr("Entries copied from here, as a backup or from a friend."), icon:rowIcon(5141, "CopyIcon"), disabled:!on, onPress:dseImport}),
+                list.length ? el(Row, {key:"export", label:tr("Copy my entries"), icon:rowIcon(5141, "CopyIcon"), onPress:dseExport}) : null) : null,
+            footnote("how", "Hold a message and tap Explain slang. The dictionary is on your phone and works without internet.")]);
+    }
     // Radial status (an idea from the RadialStatus theme by DiscordStyles): the status dot on an avatar becomes a colored ring around it.
     // Discord's Avatar (15194) takes status, streaming, isMobileOnline and size ("small", "normal", ...). The hook draws the avatar without
     // its dot and without the notch the dot cuts out, shrinks it a little, and draws the ring in the room that leaves. The component keeps
@@ -24524,7 +25480,7 @@
             onBeginFocus:mdBarWrap(props.onBeginFocus, mdBarFocus, "begin"),
             onEndBlur:mdBarWrap(props.onEndBlur, mdBarBlur, "end")});
     }
-    function chatInputProps(props) { return quoteSelectionProps(quickRepliesProps(markdownBarProps(clickableMentionsProps(props)))); }
+    function chatInputProps(props) { return autoTranslateOutgoingProps(quoteSelectionProps(quickRepliesProps(markdownBarProps(clickableMentionsProps(props))))); }
     // The chat input's ref (replaceRange and friends) is made by Discord's useChatInputRefs hook (12848) and handed on inside
     // ChatInput, so it's taken from that hook's result.
     function markdownBarRefs(orig, self, args) {
@@ -26372,6 +27328,7 @@
                 if (features.localEdit) exports = hookComponent(exports, localEditSheet);
                 if (features.viewRaw) exports = hookComponent(exports, viewRawMessageSheet);
                 if (features.quoteSelection) exports = hookComponent(exports, qsSheetRow);
+                if (features.dialectSlang) exports = hookComponent(exports, dseSheetRow);
                 return features.bulkDelete ? hookComponent(exports, bulkDeleteSheet) : exports;
             case 9561: return features.splitMessages ? maxLengthModule(exports) : exports;
             case 17538: return (features.youBarSettings || features.accountSwitcher) ? hookComponent(exports, youBarButtons) : exports;
@@ -26379,7 +27336,7 @@
             case 1266: if (features.pastelize) pastelHash = typeof exports === "function" ? exports : exports.default; return exports;
             case 2128: if (features.pastelize) guildMembers = exports.default; if (features.timeoutDuration && exports && exports.default) timeoutTag.members = exports.default; return exports;
             case 8013:
-                if ((features.pastelize || features.noDelete || features.translate || features.messageHighlight || features.bulkDelete || features.textReplace || features.staffTag || features.timeoutDuration || features.voiceDownload || features.localEdit) && exports.default && exports.default.prototype)
+                if ((features.pastelize || features.noDelete || features.translate || features.messageHighlight || features.bulkDelete || features.textReplace || features.staffTag || features.timeoutDuration || features.voiceDownload || features.localEdit || features.dialectSlang) && exports.default && exports.default.prototype)
                     hookExport(exports.default.prototype, "generate", messageRow);
                 return exports;
             case 5207: if (features.platformIndicators || features.userNotif || features.radialStatus) { presenceStore = exports.default; if (features.userNotif) userNotifSeedStatuses(); } return exports;
@@ -26499,6 +27456,7 @@
                 if (features.dmCategories) exports = hookComponent(exports, dmcSheet);
                 if (features.chatExport) exports = hookComponent(exports, cexSheet);
                 if (features.channelPermissions) exports = hookComponent(exports, cpSheet);
+                if (features.autoTranslateOutgoing) exports = hookComponent(exports, atoSheet);
                 return features.viewRaw ? hookComponent(exports, viewRawChannelMenu) : exports;
             case 17245: {
                 const menu = features.chatExport ? hookComponent(exports, cexThreadSheet) : exports;
@@ -26548,12 +27506,12 @@
             case 13422: return features.guildLurk ? hookComponent(exports, invitePreviewDetails) : exports;
             case 7290: return features.silentLeave && exports && exports.default ? replaceValue(exports, "default", hookExport(exports.default, "closePrivateChannel", silentLeaveClose)) : exports;
             case 12337: {
-                if ((features.clickableMentions || features.markdownBar || features.quickReplies || features.quoteSelection) && exports && exports.default) exports = replaceValue(exports, "default", propsComponent(exports.default, chatInputProps));
+                if ((features.clickableMentions || features.markdownBar || features.quickReplies || features.quoteSelection || features.autoTranslateOutgoing) && exports && exports.default) exports = replaceValue(exports, "default", propsComponent(exports.default, chatInputProps));
                 return features.expandBar && exports && typeof exports.default === "function" ? replaceValue(exports, "default", expandBarWrap(exports.default)) : exports;
             }
             case 12338: return features.expandBar ? expandBarHeights(exports) : exports;
             case 12887: return features.expandBar ? hookExport(exports, "default", expandBarHeightHook) : exports;
-            case 12848: return features.markdownBar || features.quickReplies || features.quoteSelection ? hookExport(exports, "default", markdownBarRefs) : exports;
+            case 12848: return features.markdownBar || features.quickReplies || features.quoteSelection || features.autoTranslateOutgoing ? hookExport(exports, "default", markdownBarRefs) : exports;
             case 12818:
                 if (features.expandBar) exports = hookComponent(exports, expandBarPill);
                 return features.markdownBar ? hookComponent(exports, markdownBarChatInput) : exports;
@@ -26660,6 +27618,8 @@
                 }
                 // Under the other edit hooks: it only ever sees the final text.
                 if (features.silentEdit) actions = hookExport(actions, "editMessage", silentEdit);
+                // Inside Text replace and Quick replies (the final words are translated), outside Send long messages (a long translation is split).
+                if (features.autoTranslateOutgoing) actions = hookExport(actions, "sendMessage", atoSend);
                 // Outermost, so Send long messages splits (and Nitro links converts) a message whose links are already fixed.
                 if (features.fixEmbeds) {
                     actions = hookExport(actions, "sendMessage", fixEmbedsSend);
