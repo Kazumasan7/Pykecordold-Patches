@@ -22321,13 +22321,13 @@
     }
     // Custom RPC: shows your own activity ("Playing ...") on your profile. Unlike the original it
     // keeps a list: each RPC is sent to Discord's LocalActivityStore under its own socketId, so several show at the same time.
-    // An RPC is {id, on, name, type, details, state, appId, large, largeText, small, smallText, b1l, b1u, b2l, b2u, ts, tsText, anchor,
+    // An RPC is {id, on, name, type, details, state, appId, large, small, b1l, b1u, b2l, b2u, ts, tsText, anchor,
     // started, partySize, partyMax, stream}.
     const CRPC_MAX = 5, CRPC_TEXT = 128, CRPC_URL = 512, CRPC_TYPES = [0, 1, 2, 3, 5], CRPC_TYPE_LABEL = {0:"Playing", 1:"Streaming", 2:"Listening to", 3:"Watching", 5:"Competing in"};
     const CRPC_TS = ["since", "midnight", "elapsed", "remaining", "off"], CRPC_TS_LABEL = {since:"Since turned on", midnight:"Same as your clock (since midnight)", elapsed:"Custom elapsed time", remaining:"Time remaining", off:"No time"};
     function crpcStr(value, max) { return typeof value === "string" ? value.trim().slice(0, max) : ""; }
     function crpcNew() {
-        return {id:Math.random().toString(36).slice(2, 8), on:true, name:"", type:0, details:"", state:"", appId:"", large:"", largeText:"", small:"", smallText:"",
+        return {id:Math.random().toString(36).slice(2, 8), on:true, name:"", type:0, details:"", state:"", appId:"", large:"", small:"",
             b1l:"", b1u:"", b2l:"", b2u:"", ts:"since", tsText:"", anchor:0, started:Date.now(), partySize:"", partyMax:"", stream:"", detailsUrl:"", stateUrl:"", largeUrl:"", smallUrl:""};
     }
     function crpcText(value) {
@@ -22342,7 +22342,7 @@
             seen.add(id);
             const t = crpcStr, num = v => /^\d{1,6}$/.test(String(v == null ? "" : v).trim()) ? String(v).trim() : "";
             out.push({id, on:item.on !== false, name:t(item.name, CRPC_TEXT), type:CRPC_TYPES.indexOf(item.type) >= 0 ? item.type : 0, details:t(item.details, CRPC_TEXT), state:t(item.state, CRPC_TEXT),
-                appId:/^\d{17,20}$/.test(t(item.appId, 30)) ? t(item.appId, 30) : "", large:t(item.large, CRPC_URL), largeText:t(item.largeText, CRPC_TEXT), small:t(item.small, CRPC_URL), smallText:t(item.smallText, CRPC_TEXT),
+                appId:/^\d{17,20}$/.test(t(item.appId, 30)) ? t(item.appId, 30) : "", large:t(item.large, CRPC_URL), small:t(item.small, CRPC_URL),
                 b1l:t(item.b1l, 32), b1u:t(item.b1u, CRPC_URL), b2l:t(item.b2l, 32), b2u:t(item.b2u, CRPC_URL), ts:CRPC_TS.indexOf(item.ts) >= 0 ? item.ts : "since", tsText:t(item.tsText, 20),
                 anchor:typeof item.anchor === "number" && isFinite(item.anchor) ? item.anchor : 0, started:typeof item.started === "number" && item.started > 0 ? item.started : Date.now(),
                 partySize:num(item.partySize), partyMax:num(item.partyMax), stream:t(item.stream, CRPC_URL), detailsUrl:t(item.detailsUrl, CRPC_URL), stateUrl:t(item.stateUrl, CRPC_URL),
@@ -22402,10 +22402,10 @@
         return String(text).replace(/\{(time|time12|date|day)\}/g, (all, key) => key === "time" ? two(d.getHours()) + ":" + two(d.getMinutes()) :
             key === "time12" ? h12 + ":" + two(d.getMinutes()) + (d.getHours() < 12 ? " AM" : " PM") : key === "date" ? d.getFullYear() + "-" + two(d.getMonth() + 1) + "-" + two(d.getDate()) : CRPC_DAYS[d.getDay()]);
     }
-    function crpcHasVars(p) { return /\{(time|time12|date|day)\}/.test([p.name, p.details, p.state, p.largeText, p.smallText].join("|")); }
+    function crpcHasVars(p) { return /\{(time|time12|date|day)\}/.test([p.name, p.details, p.state].join("|")); }
     function crpcActivity(p, now) {
         const raw = p;
-        p = Object.assign({}, raw, {name:crpcVars(raw.name, now), details:crpcVars(raw.details, now), state:crpcVars(raw.state, now), largeText:crpcVars(raw.largeText, now), smallText:crpcVars(raw.smallText, now)});
+        p = Object.assign({}, raw, {name:crpcVars(raw.name, now), details:crpcVars(raw.details, now), state:crpcVars(raw.state, now)});
         const appId = p.appId || null, a = {name:p.name || "Custom RPC", type:p.type, flags:1, created_at:p.started || now, application_id:appId || crpcFakeApp(p.id)};
         if (p.details) a.details = p.details;
         if (p.state) a.state = p.state;
@@ -22418,10 +22418,9 @@
         const large = crpcAsset(appId, p.large);
         if (large) {
             a.assets = {large_image:large};
-            if (p.largeText) a.assets.large_text = p.largeText;
             if (crpcWebUrl(p.largeUrl)) a.assets.large_url = p.largeUrl;
             const small = crpcAsset(appId, p.small);
-            if (small) { a.assets.small_image = small; if (p.smallText) a.assets.small_text = p.smallText; if (crpcWebUrl(p.smallUrl)) a.assets.small_url = p.smallUrl; }
+            if (small) { a.assets.small_image = small; if (crpcWebUrl(p.smallUrl)) a.assets.small_url = p.smallUrl; }
         }
         const buttons = [[p.b1l, p.b1u], [p.b2l, p.b2u]].filter(pair => pair[0] && crpcWebUrl(pair[1]));
         if (appId && buttons.length) { a.buttons = buttons.map(pair => pair[0]); a.metadata = {button_urls:buttons.map(pair => pair[1])}; }
@@ -22572,8 +22571,8 @@
             rpc.type === 1 ? rpcBlock("stream", "Stream link", field("stream", "Twitch or YouTube link", CRPC_URL), footnote("streamNote", "Discord shows Streaming only for Twitch and YouTube links.")) : null,
             rpcBlock("app", "Application ID", field("appId", "Application ID (17 to 20 digits)", 20), badApp ? footnote("appBad", "The application ID must be 17 to 20 digits. It is ignored until it is.") : null,
                 footnote("appNote", "Needed for images from links and for buttons. Create an application at discord.com/developers and copy its ID.")),
-            rpcBlock("images", "Images", field("large", "Large image (link or asset name)", CRPC_URL), field("largeText", "Large image text"), field("largeUrl", "Large image click link (optional)", CRPC_URL),
-                field("small", "Small image (link or asset name)", CRPC_URL), field("smallText", "Small image text"), field("smallUrl", "Small image click link (optional)", CRPC_URL),
+            rpcBlock("images", "Images", field("large", "Large image (link or asset name)", CRPC_URL), field("largeUrl", "Large image click link (optional)", CRPC_URL),
+                field("small", "Small image (link or asset name)", CRPC_URL), field("smallUrl", "Small image click link (optional)", CRPC_URL),
                 footnote("imgNote", "The small image shows only on top of a large one."),
                 badImage(rpc.large) || badImage(rpc.small) ? footnote("imgBad", "Discord links and Imgur pages don't work. Upload the image to a host like Imgur and use the direct image link (i.imgur.com/...).") : null),
             rpcBlock("buttons", "Buttons", field("b1l", "Button 1 label", 32), field("b1u", "Button 1 link", CRPC_URL), field("b2l", "Button 2 label", 32), field("b2u", "Button 2 link", CRPC_URL),
@@ -25746,23 +25745,42 @@
         }
         return wfCache.list;
     }
-    const WF_CHAR = /[0-9a-z_؀-ۿ]/;
-    // The first listed word found in content, or null.
-    function wfHit(content) {
-        wfList();
-        const text = wfNorm(content), words = wfCache.norm, whole = settings.wordFilterWhole;
-        for (let i = 0; i < words.length; i++) {
-            const word = words[i];
-            if (!word) continue;
-            let at = text.indexOf(word);
-            while (at >= 0) {
-                if (!whole) return wfCache.list[i];
-                const before = at > 0 ? text.charAt(at - 1) : "", after = text.charAt(at + word.length);
-                if (!(before && WF_CHAR.test(before)) && !(after && WF_CHAR.test(after))) return wfCache.list[i];
-                at = text.indexOf(word, at + 1);
-            }
+    const WF_CHAR = "0-9a-z_\\u0600-\\u06FF", WF_MARKS = "[\\u064B-\\u065F\\u0670\\u0640]*";
+    const wfRegex = {stamp:null, re:null};
+    // One pattern for the whole list. A word matches its other spellings too (hamza forms of alef, alef maqsura for ya, ta
+    // marbuta for ha, with or without diacritics). With "whole words only" a match must not touch another letter or digit.
+    function wfPattern(word) {
+        const folded = wfNorm(word).replace(/\s+/g, " ").trim();
+        let out = "";
+        for (let i = 0; i < folded.length; i++) {
+            const c = folded.charAt(i);
+            out += (i ? WF_MARKS : "") + (c === " " ? "\\s+" : c === "ا" ? "[اأإآٱ]" : c === "ي" ? "[يى]" : c === "ه" ? "[هة]" : c.replace(/[.*+?^${}()|[\]\\\/-]/g, "\\$&"));
         }
-        return null;
+        return out;
+    }
+    function wfCompile() {
+        const stamp = settings.wordFilterWords + "|" + settings.wordFilterWhole;
+        if (wfRegex.stamp === stamp) return wfRegex.re;
+        let re = null;
+        try {
+            const parts = wfList().map(wfPattern).filter(Boolean).sort((x, y) => y.length - x.length);
+            if (parts.length) re = new RegExp("(^|[^" + WF_CHAR + "])(" + parts.join("|") + ")" + (settings.wordFilterWhole ? "(?![" + WF_CHAR + "])" : ""), "gi");
+            if (re && !settings.wordFilterWhole) re = new RegExp("()(" + parts.join("|") + ")", "gi");
+        } catch (_) { re = null; }
+        wfRegex.stamp = stamp; wfRegex.re = re;
+        return re;
+    }
+    // The text with only the listed words covered: blurred (a spoiler) or replaced by blocks.
+    function wfCover(content) {
+        const re = wfCompile();
+        if (!re) return content;
+        const hide = settings.wordFilterMode === "hide";
+        re.lastIndex = 0;
+        return content.replace(re, (all, before, word) => before + (hide ? "█".repeat(Math.min(Math.max(word.length, 3), 10)) : "||" + word.replace(/\|\|/g, "") + "||"));
+    }
+    function msgAuthorId(message) {
+        const author = message && message.author;
+        return String(author && author.id || message && (message.authorId || message.author_id) || "");
     }
     const wfRows = new WeakMap();
     function wfRow(row) {
@@ -25775,13 +25793,10 @@
         try {
             const message = row.message;
             if (typeof message.content === "string" && message.content) {
-                const me = currentUser(), mine = !!(me && message.author && message.author.id === me.id);
-                if ((!mine || settings.wordFilterOwn) && wfHit(message.content) !== null) {
-                    const hide = settings.wordFilterMode === "hide";
-                    let next = copyWith(message, "content", hide ? "-# " + tr("Hidden by Word filter") : "||" + message.content.replace(/\|\|/g, "") + "||");
-                    if (Array.isArray(next.embeds) && next.embeds.length) next = copyWith(next, "embeds", []);
-                    if (hide && Array.isArray(next.attachments) && next.attachments.length) next = copyWith(next, "attachments", []);
-                    out = copyWith(row, "message", next);
+                const me = currentUser(), mine = !!(me && msgAuthorId(message) === me.id);
+                if (!mine || settings.wordFilterOwn) {
+                    const covered = wfCover(message.content);
+                    if (covered !== message.content) out = copyWith(row, "message", copyWith(message, "content", covered));
                 }
             }
         } catch (_) { out = row; }
@@ -25804,7 +25819,7 @@
         const rows = Row ? list.map(word => el(Row, {key:"w:" + word, label:word, icon:rowIcon(5148, "TrashIcon"), onPress:() => { haptic("SELECTION"); nbSave("wordFilterWords", list.filter(item => item !== word)); }})) : [];
         return settingsBody(ui, [
             !on ? offCard("status", venusIcon(6573, "CircleXIcon"), "wordFilter") : null,
-            radioGroup(ui, "mode", "What to do with them", "wordFilterMode", on, [["blur", "Blur the message", "It becomes a spoiler. Tap it to read.", rowIcon(6573, "CircleXIcon")], ["hide", "Hide the message", "Shows a short note instead of the text.", rowIcon(6573, "CircleXIcon")]]),
+            radioGroup(ui, "mode", "What to do with them", "wordFilterMode", on, [["blur", "Blur the word", "Only the word becomes a spoiler. Tap it to read.", rowIcon(6573, "CircleXIcon")], ["hide", "Hide the word", "Only the word is replaced by blocks.", rowIcon(6573, "CircleXIcon")]]),
             Switch ? el(Group, {key:"options", title:tr("Matching")},
                 switchRow(Switch, "wordFilterWhole", "Whole words only", "A word only counts when it stands alone, so \"ass\" doesn't catch \"class\"."),
                 switchRow(Switch, "wordFilterOwn", "Also my own messages", "Filter what you wrote too. Off: only other people's messages.")) : null,
@@ -26079,10 +26094,11 @@
     }
     function tzSheetRow(orig, self, args) {
         const tree = orig.apply(self, args), props = args[0], message = props && props.message;
-        if (!enabled("userTimezones") || !React || !tree || !message || !message.author || !message.author.id) return tree;
-        const author = message.author, entry = tzMap()[author.id];
+        const authorId = msgAuthorId(message);
+        if (!enabled("userTimezones") || !React || !tree || !message || !authorId) return tree;
+        const author = message.author || (userStore && typeof userStore.getUser === "function" ? userStore.getUser(authorId) : null) || {}, entry = tzMap()[authorId];
         const label = entry ? tr("Their time: {time}", {time:tzClock(entry.o)}) : tr("Set timezone");
-        return sheetAddRow(tree, props, "venus-user-timezone", label, venusIcon(14205, "UserClockIcon"), () => tzOpen(author.id, tzName(author)));
+        return sheetAddRow(tree, props, "venus-user-timezone", label, venusIcon(14205, "UserClockIcon"), () => tzOpen(authorId, tzName(author)));
     }
     function TimezoneSheet(props) {
         useSettings("userTimezones");
