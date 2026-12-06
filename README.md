@@ -81,7 +81,13 @@ You can also import `patches-<version>.mpp` from [Releases](https://github.com/V
 | | Text replace | Swap words or links for others automatically, in messages you send and in messages you read. |
 | | Custom status presets | Save custom statuses as presets and set one with a single tap. |
 | | Better role menu | Hold a role on a profile to copy its color or open its icon. |
-| | Showmeyourname | Choose which name you see for everyone: username, display name, friend nickname or server nickname, and where. |
+| | Custom nickname | Choose which name you see for everyone: username, display name, friend nickname or server nickname, and where. |
+| | Word filter | Blur or hide messages that contain words you choose. |
+| | Timestamp builder | A clock button on the message bar. Pick a date and time and it is inserted so everyone sees it in their own time. |
+| | Character counter | Shows how many characters you typed, above the message box. |
+| | Keep unsent drafts | Saves what you type in each chat and puts it back if Discord lost it. |
+| | User time zones | Set a person's time zone and see their local time when you hold their message. |
+| | Mute new servers | Every server you join is muted right away. |
 | | DM categories | Make your own categories for DMs and group DMs. Hold a chat and tap Set Category to sort it into your own categories |
 | | Markdown bar | A bar above the keyboard with buttons for bold, italic, headings, lists, quotes, links and code |
 | | Show permissions | What someone can do in a server, from the menu on their profile |
