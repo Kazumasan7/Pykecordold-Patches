@@ -77,7 +77,10 @@
     if (features.chatExport) selectModules([10596, 17245, 10780]);
     if (features.dmCategories) selectModules([17165, 2068, 1392, 10596, 17174, 17160]);
     if (features.showMeYourName) selectModules([14015, 5509, 5883, 12827, 10523, 11163, 5502, 7635, 8150]);
-    if (features.markdownBar) selectModules([12337, 12818, 12848]);
+    if (features.markdownBar || features.timestampBuilder || features.composerCounter || features.persistentDrafts) selectModules([12337, 12818, 12848]);
+    if (features.wordFilter) selectModules([8013]);
+    if (features.userTimezones) selectModules([9978]);
+    if (features.autoMuteNewServers) selectModules([584, 1392]);
     if (features.platformSpoof) selectModules([14713]);
     if (features.guildLurk) targetModules[13422] = 1;
     if (features.quietReplies) selectModules([1392, 5532, 9990]);
@@ -114,7 +117,7 @@
         accountSwitcher:false, accountSwitcherYouBar:true, accountSwitcherShare:false, accountSwitcherNotify:true, appIcons:false, nitroThemes:false, customThemes:false, customThemesBackground:true, materialYou:false, materialYouColor:"wallpaper", materialYouTint:"balanced",
         iconPacks:false, iconPacksTheme:true,
         messageHighlight:false, messageHighlightThickness:2, messageHighlightBrightness:50, messageHighlightPingColor:"default", serverInfo:false, serverInfoFriends:true, serverEdit:false,
-        fixEmbeds:false, fixEmbedsSites:"", fixEmbedsOptions:"", tenorGifs:false, tenorGifsSource:"both", hideBlocked:false, hideBlockedBlocked:true, hideBlockedIgnored:true, hideBlockedReplies:false, hideBlockedCloseDms:false, bulkDelete:false, bulkDeleteConfirm:true, bulkDeleteIncludeCached:true, experiments:false, noHandsfree:false, voiceOptions:false, voiceOptionsVolume:false, voiceOptionsVolumeLevel:50, voiceOptionsOutput:"default", voiceOptionsJoinSound:true, voiceOptionsLeaveSound:true, voiceOptionsSoundVolume:100, voiceOptionsExit:false, voiceOptionsExitSound:"", cleanChannels:false, cleanChannelsEmoji:true, cleanChannelsSymbols:true, cleanChannelsFonts:true, cleanChannelsSpaces:false, anonFiles:false, staffTag:false, staffTagOwner:true, staffTagAdmin:true, staffTagManager:true, staffTagMod:true, staffTagCrown:true, removedAlerts:false, removedAlertsFriends:true, removedAlertsServers:true, removedAlertsClosed:true, removedAlertsPush:false, fullImages:false, fullImagesChat:true, fullImagesViewer:true, fullImagesGifs:false, fullImagesAvatars:true, alwaysTrust:false, alwaysTrustLinks:true, alwaysTrustFiles:true, noConfirmPin:false, clickableMentions:false, expandBar:false, expandBarSending:true, expandBarChats:true, silentLeave:false, silentEdit:false, silentEditNotice:true, silentDelete:false, localEdit:false, localEditMark:true, guildLurk:false, guildLurkIds:"", quietReplies:false, viewRaw:false, viewRawMessages:true, viewRawChannels:true, viewRawServers:true, viewRawPeople:true, viewRawRoles:true, viewRawHideContact:true, viewRawWrap:true, timeoutDuration:false, dndBanners:false, voiceDownload:false, cloneExpressions:false, listenAlong:false, listenAlongOffset:0, backgroundMedia:false, backgroundMediaAudio:true, backgroundMediaVideo:true, backgroundMediaSkip:10, voiceSpeed:false, voiceSpeedDefault:1, voiceSpeedRemember:true, voiceSpeedShowSkip:true, voiceSpeedSkip:10, voiceSpeedOnlyActive:false, voiceSpeedMinLength:0, landscapeFull:false, quietRepliesGuilds:true, quietRepliesGroups:true, quietRepliesMentioned:false, compressUploads:false, compressUploadsPhotos:true, compressUploadsVideos:true, compressUploadsAudio:true, hideAnything:false, hideAnythingSpots:"", fakeDeafen:false, fakeDeafenMuteMic:true, showPerms:false, showPermsInvert:false, showPermsOnlyAdmin:false, showPermsAdminAll:true, showPermsDot:true, showPermsCount:true, showPermsOnlyKey:false, markdownBar:false, showMeYourName:false, betterRoleContext:false, customStatusPresets:false, customStatusPresetsList:"[]", textReplace:false, textReplaceRules:"[]", customRpc:false, customRpcList:"[]", quickReplies:false, quickRepliesList:"[]", channelPermissions:false, channelPermissionsVoice:true, channelPermissionsRaw:false, quoteSelection:false, quoteSelectionAction:"ask", quoteSelectionKeepReply:true, quoteSelectionAddQuote:true, quoteSelectionAuthor:false, quoteSelectionStyle:"lines", requestFilter:false, requestFilterAction:"notify", requestFilterDryRun:true, requestFilterNoMutualServers:false, requestFilterMinMutual:0, requestFilterMinAge:0, requestFilterNoMutualFriends:false, requestFilterLog:"[]", autoTranslateOutgoing:false, autoTranslateOutgoingLanguage:"en", autoTranslateOutgoingPreview:true, autoTranslateOutgoingCommands:true, autoTranslateOutgoingProvider:"free", autoTranslateOutgoingKey:"", autoTranslateOutgoingUrl:"", autoTranslateOutgoingRules:"[]", dialectSlang:false, dialectSlangInline:false, dialectSlangLanguage:"both", dialectSlangOnline:false, dialectSlangProvider:"urban", dialectSlangCustom:"[]", textReplaceCode:true, chatExport:false, chatExportPrefs:"{}", radialStatus:false, radialStatusColors:"{}", radialStatusOffline:true, radialStatusChat:true, radialStatusGap:true, radialStatusThick:false, restartButton:false, restartButtonConfirm:true, showToken:false, showTokenConfirm:true, dmCategories:false, dmCategoriesList:"[]", dmCategoriesChip:false, dmCategoriesHeaders:false, showMeYourNameOrder:"custom,friend,server,display,username", showMeYourNameCustom:"{}", showMeYourNameUseCustom:true, showMeYourNameMode:"all", showMeYourNameUseServer:true, showMeYourNameUseFriend:true, showMeYourNameUseDisplay:true, showMeYourNameUseUsername:true, showMeYourNameMessages:true, showMeYourNameReplies:true, showMeYourNameMembers:true, showMeYourNameMentions:true, showMeYourNameTyping:true, showMeYourNameOther:true, language:"auto", hiddenFeatures:"",
+        fixEmbeds:false, fixEmbedsSites:"", fixEmbedsOptions:"", tenorGifs:false, tenorGifsSource:"both", hideBlocked:false, hideBlockedBlocked:true, hideBlockedIgnored:true, hideBlockedReplies:false, hideBlockedCloseDms:false, bulkDelete:false, bulkDeleteConfirm:true, bulkDeleteIncludeCached:true, experiments:false, noHandsfree:false, voiceOptions:false, voiceOptionsVolume:false, voiceOptionsVolumeLevel:50, voiceOptionsOutput:"default", voiceOptionsJoinSound:true, voiceOptionsLeaveSound:true, voiceOptionsSoundVolume:100, voiceOptionsExit:false, voiceOptionsExitSound:"", cleanChannels:false, cleanChannelsEmoji:true, cleanChannelsSymbols:true, cleanChannelsFonts:true, cleanChannelsSpaces:false, anonFiles:false, staffTag:false, staffTagOwner:true, staffTagAdmin:true, staffTagManager:true, staffTagMod:true, staffTagCrown:true, removedAlerts:false, removedAlertsFriends:true, removedAlertsServers:true, removedAlertsClosed:true, removedAlertsPush:false, fullImages:false, fullImagesChat:true, fullImagesViewer:true, fullImagesGifs:false, fullImagesAvatars:true, alwaysTrust:false, alwaysTrustLinks:true, alwaysTrustFiles:true, noConfirmPin:false, clickableMentions:false, expandBar:false, expandBarSending:true, expandBarChats:true, silentLeave:false, silentEdit:false, silentEditNotice:true, silentDelete:false, localEdit:false, localEditMark:true, guildLurk:false, guildLurkIds:"", quietReplies:false, viewRaw:false, viewRawMessages:true, viewRawChannels:true, viewRawServers:true, viewRawPeople:true, viewRawRoles:true, viewRawHideContact:true, viewRawWrap:true, timeoutDuration:false, dndBanners:false, voiceDownload:false, cloneExpressions:false, listenAlong:false, listenAlongOffset:0, backgroundMedia:false, backgroundMediaAudio:true, backgroundMediaVideo:true, backgroundMediaSkip:10, voiceSpeed:false, voiceSpeedDefault:1, voiceSpeedRemember:true, voiceSpeedShowSkip:true, voiceSpeedSkip:10, voiceSpeedOnlyActive:false, voiceSpeedMinLength:0, wordFilter:false, wordFilterWords:"[]", wordFilterMode:"blur", wordFilterOwn:false, wordFilterWhole:false, timestampBuilder:false, composerCounter:false, composerCounterLimit:2000, composerCounterAlways:true, persistentDrafts:false, persistentDraftsData:"{}", userTimezones:false, userTimezonesList:"{}", autoMuteNewServers:false, landscapeFull:false, quietRepliesGuilds:true, quietRepliesGroups:true, quietRepliesMentioned:false, compressUploads:false, compressUploadsPhotos:true, compressUploadsVideos:true, compressUploadsAudio:true, hideAnything:false, hideAnythingSpots:"", fakeDeafen:false, fakeDeafenMuteMic:true, showPerms:false, showPermsInvert:false, showPermsOnlyAdmin:false, showPermsAdminAll:true, showPermsDot:true, showPermsCount:true, showPermsOnlyKey:false, markdownBar:false, showMeYourName:false, betterRoleContext:false, customStatusPresets:false, customStatusPresetsList:"[]", textReplace:false, textReplaceRules:"[]", customRpc:false, customRpcList:"[]", quickReplies:false, quickRepliesList:"[]", channelPermissions:false, channelPermissionsVoice:true, channelPermissionsRaw:false, quoteSelection:false, quoteSelectionAction:"ask", quoteSelectionKeepReply:true, quoteSelectionAddQuote:true, quoteSelectionAuthor:false, quoteSelectionStyle:"lines", requestFilter:false, requestFilterAction:"notify", requestFilterDryRun:true, requestFilterNoMutualServers:false, requestFilterMinMutual:0, requestFilterMinAge:0, requestFilterNoMutualFriends:false, requestFilterLog:"[]", autoTranslateOutgoing:false, autoTranslateOutgoingLanguage:"en", autoTranslateOutgoingPreview:true, autoTranslateOutgoingCommands:true, autoTranslateOutgoingProvider:"free", autoTranslateOutgoingKey:"", autoTranslateOutgoingUrl:"", autoTranslateOutgoingRules:"[]", dialectSlang:false, dialectSlangInline:false, dialectSlangLanguage:"both", dialectSlangOnline:false, dialectSlangProvider:"urban", dialectSlangCustom:"[]", textReplaceCode:true, chatExport:false, chatExportPrefs:"{}", radialStatus:false, radialStatusColors:"{}", radialStatusOffline:true, radialStatusChat:true, radialStatusGap:true, radialStatusThick:false, restartButton:false, restartButtonConfirm:true, showToken:false, showTokenConfirm:true, dmCategories:false, dmCategoriesList:"[]", dmCategoriesChip:false, dmCategoriesHeaders:false, showMeYourNameOrder:"custom,friend,server,display,username", showMeYourNameCustom:"{}", showMeYourNameUseCustom:true, showMeYourNameMode:"all", showMeYourNameUseServer:true, showMeYourNameUseFriend:true, showMeYourNameUseDisplay:true, showMeYourNameUseUsername:true, showMeYourNameMessages:true, showMeYourNameReplies:true, showMeYourNameMembers:true, showMeYourNameMentions:true, showMeYourNameTyping:true, showMeYourNameOther:true, language:"auto", hiddenFeatures:"",
         hypeSquad:false, customIdle:false, customIdleMinutes:10, pauseInvites:false, fastDeleteChannels:false, fastDeleteChannelsConfirm:true, fastDeleteChannelsMenu:true, mutualGroupDMs:false, platformSpoof:false, platformSpoofDevice:"desktop" };
     // The settings every feature starts from, for Reset to defaults on the Backup page.
     let DEFAULT_SETTINGS = null;
@@ -132,7 +135,7 @@
             accountSwitcher: false, accountSwitcherYouBar: true, accountSwitcherShare: false, accountSwitcherNotify: true, appIcons: false, nitroThemes: false, customThemes: false, customThemesBackground: true, materialYou: false, materialYouColor: "wallpaper", materialYouTint: "balanced",
             iconPacks: false, iconPacksTheme: true,
             messageHighlight: false, messageHighlightThickness: 2, messageHighlightBrightness: 50, messageHighlightPingColor: "default", serverInfo: false, serverInfoFriends: true, serverEdit: false,
-            fixEmbeds: false, fixEmbedsSites: "", fixEmbedsOptions: "", tenorGifs: false, tenorGifsSource: "both", hideBlocked: false, hideBlockedBlocked: true, hideBlockedIgnored: true, hideBlockedReplies: false, hideBlockedCloseDms: false, bulkDelete: false, bulkDeleteConfirm: true, bulkDeleteIncludeCached: true, experiments: false, noHandsfree: false, voiceOptions: false, voiceOptionsVolume: false, voiceOptionsVolumeLevel: 50, voiceOptionsOutput: "default", voiceOptionsJoinSound: true, voiceOptionsLeaveSound: true, voiceOptionsSoundVolume: 100, voiceOptionsExit: false, voiceOptionsExitSound: "", cleanChannels: false, cleanChannelsEmoji: true, cleanChannelsSymbols: true, cleanChannelsFonts: true, cleanChannelsSpaces: false, anonFiles: false, staffTag: false, staffTagOwner: true, staffTagAdmin: true, staffTagManager: true, staffTagMod: true, staffTagCrown: true, removedAlerts: false, removedAlertsFriends: true, removedAlertsServers: true, removedAlertsClosed: true, removedAlertsPush: false, fullImages: false, fullImagesChat: true, fullImagesViewer: true, fullImagesGifs: false, fullImagesAvatars: true, alwaysTrust: false, alwaysTrustLinks: true, alwaysTrustFiles: true, noConfirmPin: false, clickableMentions: false, expandBar: false, expandBarSending: true, expandBarChats: true, silentLeave: false, silentEdit: false, silentEditNotice: true, silentDelete: false, localEdit: false, localEditMark: true, guildLurk: false, guildLurkIds: "", quietReplies: false, viewRaw: false, viewRawMessages: true, viewRawChannels: true, viewRawServers: true, viewRawPeople: true, viewRawRoles: true, viewRawHideContact: true, viewRawWrap: true, timeoutDuration: false, dndBanners: false, voiceDownload: false, cloneExpressions: false, listenAlong: false, listenAlongOffset: 0, backgroundMedia: false, backgroundMediaAudio: true, backgroundMediaVideo: true, backgroundMediaSkip: 10, voiceSpeed: false, voiceSpeedDefault: 1, voiceSpeedRemember: true, voiceSpeedShowSkip: true, voiceSpeedSkip: 10, voiceSpeedOnlyActive: false, voiceSpeedMinLength: 0, landscapeFull: false, quietRepliesGuilds: true, quietRepliesGroups: true, quietRepliesMentioned: false, compressUploads: false, compressUploadsPhotos: true, compressUploadsVideos: true, compressUploadsAudio: true, hideAnything: false, hideAnythingSpots: "", fakeDeafen: false, fakeDeafenMuteMic: true, showPerms: false, showPermsInvert: false, showPermsOnlyAdmin: false, showPermsAdminAll: true, showPermsDot: true, showPermsCount: true, showPermsOnlyKey: false, markdownBar: false, showMeYourName: false, betterRoleContext: false, customStatusPresets: false, customStatusPresetsList: "[]", textReplace: false, textReplaceRules: "[]", customRpc: false, customRpcList: "[]", quickReplies: false, quickRepliesList: "[]", channelPermissions: false, channelPermissionsVoice: true, channelPermissionsRaw: false, quoteSelection: false, quoteSelectionAction: "ask", quoteSelectionKeepReply: true, quoteSelectionAddQuote: true, quoteSelectionAuthor: false, quoteSelectionStyle: "lines", requestFilter: false, requestFilterAction: "notify", requestFilterDryRun: true, requestFilterNoMutualServers: false, requestFilterMinMutual: 0, requestFilterMinAge: 0, requestFilterNoMutualFriends: false, requestFilterLog: "[]", autoTranslateOutgoing: false, autoTranslateOutgoingLanguage: "en", autoTranslateOutgoingPreview: true, autoTranslateOutgoingCommands: true, autoTranslateOutgoingProvider: "free", autoTranslateOutgoingKey: "", autoTranslateOutgoingUrl: "", autoTranslateOutgoingRules: "[]", dialectSlang: false, dialectSlangInline: false, dialectSlangLanguage: "both", dialectSlangOnline: false, dialectSlangProvider: "urban", dialectSlangCustom: "[]", textReplaceCode: true, chatExport: false, chatExportPrefs: "{}", radialStatus: false, radialStatusColors: "{}", radialStatusOffline: true, radialStatusChat: true, radialStatusGap: true, radialStatusThick: false, restartButton: false, restartButtonConfirm: true, showToken: false, showTokenConfirm: true, dmCategories: false, dmCategoriesList: "[]", dmCategoriesChip: false, dmCategoriesHeaders: false, showMeYourNameOrder: "custom,friend,server,display,username", showMeYourNameCustom: "{}", showMeYourNameUseCustom: true, showMeYourNameMode: "all", showMeYourNameUseServer: true, showMeYourNameUseFriend: true, showMeYourNameUseDisplay: true, showMeYourNameUseUsername: true, showMeYourNameMessages: true, showMeYourNameReplies: true, showMeYourNameMembers: true, showMeYourNameMentions: true, showMeYourNameTyping: true, showMeYourNameOther: true, language: "auto", hiddenFeatures: "",
+            fixEmbeds: false, fixEmbedsSites: "", fixEmbedsOptions: "", tenorGifs: false, tenorGifsSource: "both", hideBlocked: false, hideBlockedBlocked: true, hideBlockedIgnored: true, hideBlockedReplies: false, hideBlockedCloseDms: false, bulkDelete: false, bulkDeleteConfirm: true, bulkDeleteIncludeCached: true, experiments: false, noHandsfree: false, voiceOptions: false, voiceOptionsVolume: false, voiceOptionsVolumeLevel: 50, voiceOptionsOutput: "default", voiceOptionsJoinSound: true, voiceOptionsLeaveSound: true, voiceOptionsSoundVolume: 100, voiceOptionsExit: false, voiceOptionsExitSound: "", cleanChannels: false, cleanChannelsEmoji: true, cleanChannelsSymbols: true, cleanChannelsFonts: true, cleanChannelsSpaces: false, anonFiles: false, staffTag: false, staffTagOwner: true, staffTagAdmin: true, staffTagManager: true, staffTagMod: true, staffTagCrown: true, removedAlerts: false, removedAlertsFriends: true, removedAlertsServers: true, removedAlertsClosed: true, removedAlertsPush: false, fullImages: false, fullImagesChat: true, fullImagesViewer: true, fullImagesGifs: false, fullImagesAvatars: true, alwaysTrust: false, alwaysTrustLinks: true, alwaysTrustFiles: true, noConfirmPin: false, clickableMentions: false, expandBar: false, expandBarSending: true, expandBarChats: true, silentLeave: false, silentEdit: false, silentEditNotice: true, silentDelete: false, localEdit: false, localEditMark: true, guildLurk: false, guildLurkIds: "", quietReplies: false, viewRaw: false, viewRawMessages: true, viewRawChannels: true, viewRawServers: true, viewRawPeople: true, viewRawRoles: true, viewRawHideContact: true, viewRawWrap: true, timeoutDuration: false, dndBanners: false, voiceDownload: false, cloneExpressions: false, listenAlong: false, listenAlongOffset: 0, backgroundMedia: false, backgroundMediaAudio: true, backgroundMediaVideo: true, backgroundMediaSkip: 10, voiceSpeed: false, voiceSpeedDefault: 1, voiceSpeedRemember: true, voiceSpeedShowSkip: true, voiceSpeedSkip: 10, voiceSpeedOnlyActive: false, voiceSpeedMinLength: 0, wordFilter: false, wordFilterWords: "[]", wordFilterMode: "blur", wordFilterOwn: false, wordFilterWhole: false, timestampBuilder: false, composerCounter: false, composerCounterLimit: 2000, composerCounterAlways: true, persistentDrafts: false, persistentDraftsData: "{}", userTimezones: false, userTimezonesList: "{}", autoMuteNewServers: false, landscapeFull: false, quietRepliesGuilds: true, quietRepliesGroups: true, quietRepliesMentioned: false, compressUploads: false, compressUploadsPhotos: true, compressUploadsVideos: true, compressUploadsAudio: true, hideAnything: false, hideAnythingSpots: "", fakeDeafen: false, fakeDeafenMuteMic: true, showPerms: false, showPermsInvert: false, showPermsOnlyAdmin: false, showPermsAdminAll: true, showPermsDot: true, showPermsCount: true, showPermsOnlyKey: false, markdownBar: false, showMeYourName: false, betterRoleContext: false, customStatusPresets: false, customStatusPresetsList: "[]", textReplace: false, textReplaceRules: "[]", customRpc: false, customRpcList: "[]", quickReplies: false, quickRepliesList: "[]", channelPermissions: false, channelPermissionsVoice: true, channelPermissionsRaw: false, quoteSelection: false, quoteSelectionAction: "ask", quoteSelectionKeepReply: true, quoteSelectionAddQuote: true, quoteSelectionAuthor: false, quoteSelectionStyle: "lines", requestFilter: false, requestFilterAction: "notify", requestFilterDryRun: true, requestFilterNoMutualServers: false, requestFilterMinMutual: 0, requestFilterMinAge: 0, requestFilterNoMutualFriends: false, requestFilterLog: "[]", autoTranslateOutgoing: false, autoTranslateOutgoingLanguage: "en", autoTranslateOutgoingPreview: true, autoTranslateOutgoingCommands: true, autoTranslateOutgoingProvider: "free", autoTranslateOutgoingKey: "", autoTranslateOutgoingUrl: "", autoTranslateOutgoingRules: "[]", dialectSlang: false, dialectSlangInline: false, dialectSlangLanguage: "both", dialectSlangOnline: false, dialectSlangProvider: "urban", dialectSlangCustom: "[]", textReplaceCode: true, chatExport: false, chatExportPrefs: "{}", radialStatus: false, radialStatusColors: "{}", radialStatusOffline: true, radialStatusChat: true, radialStatusGap: true, radialStatusThick: false, restartButton: false, restartButtonConfirm: true, showToken: false, showTokenConfirm: true, dmCategories: false, dmCategoriesList: "[]", dmCategoriesChip: false, dmCategoriesHeaders: false, showMeYourNameOrder: "custom,friend,server,display,username", showMeYourNameCustom: "{}", showMeYourNameUseCustom: true, showMeYourNameMode: "all", showMeYourNameUseServer: true, showMeYourNameUseFriend: true, showMeYourNameUseDisplay: true, showMeYourNameUseUsername: true, showMeYourNameMessages: true, showMeYourNameReplies: true, showMeYourNameMembers: true, showMeYourNameMentions: true, showMeYourNameTyping: true, showMeYourNameOther: true, language: "auto", hiddenFeatures: "",
             hypeSquad: false, customIdle: false, customIdleMinutes: 10, pauseInvites: false, fastDeleteChannels: false, fastDeleteChannelsConfirm: true, fastDeleteChannelsMenu: true, mutualGroupDMs: false, platformSpoof: false, platformSpoofDevice: "desktop"
         }));
     }
@@ -210,7 +213,8 @@
     const TENOR_SOURCES = ["both", "tenor"];
     const QS_ACTIONS = ["ask", "quote", "reply"], QS_STYLES = ["lines", "block"];
     const RF_ACTIONS_EARLY = ["notify", "decline"];
-    const VS_NUMS = {voiceSpeedDefault:[1, 1.25, 1.5, 2], voiceSpeedSkip:[5, 10, 15], voiceSpeedMinLength:[0, 10, 20]};
+    const VS_NUMS = {voiceSpeedDefault:[1, 1.25, 1.5, 2], voiceSpeedSkip:[5, 10, 15], voiceSpeedMinLength:[0, 10, 20], composerCounterLimit:[2000, 4000]};
+    const WF_MODES = ["blur", "hide"], WF_MAX = 200, WF_WORD_MAX = 60, PD_MAX = 40, PD_TEXT_MAX = 6000, PD_DAYS = 14, TZ_MAX = 300;
     const ATO_PROVIDERS = ["free", "google", "deepl", "libre"], ATO_MAX_RULES = 100, ATO_KEY_MAX = 200, ATO_URL_MAX = 300;
     const DSE_LANGS = ["both", "ar", "en"], DSE_PROVIDERS = ["urban", "dictionary"], DSE_MAX = 300, DSE_TERM_MAX = 40;
     // Where Use your phone's font / emojis get their look: the phone's own, or a font file you imported.
@@ -474,7 +478,7 @@
         if (key === "readAllMode" && !READ_ALL_MODES.includes(value) || key === "gestureOwn" && !GESTURE_OWN_MODES.includes(value) ||
             key === "translateTarget" && !TRANSLATE_TARGETS.includes(value) || key === "translateLanguage" && !TRANSLATE_LANGUAGES.includes(value) || key === "translateMode" && !TRANSLATE_MODES.includes(value) || key === "translateAsk" && !TRANSLATE_ASKS.includes(value) || key === "tenorGifsSource" && !TENOR_SOURCES.includes(value) || key === "voiceOptionsOutput" && !VOICE_OUTPUTS.includes(value) || key === "voiceOptionsExitSound" && !(value === "" || typeof value === "string" && VOICE_SOUND_ID.test(value)) ||
             (key === "systemFontSource" || key === "systemEmojiSource") && !FONT_SOURCES.includes(value) ||
-            key === "messageHighlightThickness" && !HIGHLIGHT_THICKNESSES.includes(value) || key === "quoteSelectionAction" && !QS_ACTIONS.includes(value) || key === "quoteSelectionStyle" && !QS_STYLES.includes(value) || key === "requestFilterAction" && !RF_ACTIONS_EARLY.includes(value) || key === "autoTranslateOutgoingLanguage" && !TRANSLATE_LANGUAGES.includes(value) || key === "autoTranslateOutgoingProvider" && !ATO_PROVIDERS.includes(value) || key === "dialectSlangLanguage" && !DSE_LANGS.includes(value) || key === "dialectSlangProvider" && !DSE_PROVIDERS.includes(value) || key === "language" && !isLanguage(value)) return undefined;
+            key === "messageHighlightThickness" && !HIGHLIGHT_THICKNESSES.includes(value) || key === "quoteSelectionAction" && !QS_ACTIONS.includes(value) || key === "quoteSelectionStyle" && !QS_STYLES.includes(value) || key === "requestFilterAction" && !RF_ACTIONS_EARLY.includes(value) || key === "autoTranslateOutgoingLanguage" && !TRANSLATE_LANGUAGES.includes(value) || key === "autoTranslateOutgoingProvider" && !ATO_PROVIDERS.includes(value) || key === "dialectSlangLanguage" && !DSE_LANGS.includes(value) || key === "wordFilterMode" && !WF_MODES.includes(value) || key === "dialectSlangProvider" && !DSE_PROVIDERS.includes(value) || key === "language" && !isLanguage(value)) return undefined;
         if (key === "messageHighlightPingColor" || key === "noDeleteColor") return isHighlightColor(value) ? normalizeHighlightColor(value) : undefined;
         if (key === "messageHighlightBrightness" || key === "noDeleteBrightness") return brightness(value);
         if (key === "noDeleteLimit") return deleteLimit(value);
@@ -501,6 +505,9 @@
         if (key === "autoTranslateOutgoingKey") return atoKeyText(value);
         if (key === "autoTranslateOutgoingUrl") return atoUrlText(value);
         if (key === "dialectSlangCustom") return dseText(value);
+        if (key === "wordFilterWords") return wfText(value);
+        if (key === "persistentDraftsData") return pdText(value);
+        if (key === "userTimezonesList") return tzText(value);
         if (key === "requestFilterMinMutual") return Number.isInteger(value) && value >= 0 && value <= 100 ? value : undefined;
         if (key === "requestFilterMinAge") return Number.isInteger(value) && value >= 0 && value <= 3650 ? value : undefined;
         if (key === "radialStatusColors") return rsColorsText(value);
@@ -551,7 +558,7 @@
             settings.readAllMode = value; dirty.add(key); save(); notify(key); return true;
         }
         // Showmeyourname: the order of the four names and how many to show are text settings, not switches.
-        if (key === "showMeYourNameOrder" || key === "showMeYourNameMode" || key === "showMeYourNameCustom" || key === "customStatusPresetsList" || key === "dmCategoriesList" || key === "textReplaceRules" || key === "radialStatusColors" || key === "chatExportPrefs" || key === "customRpcList" || key === "quickRepliesList" || key === "requestFilterLog" || key === "requestFilterMinMutual" || key === "requestFilterMinAge" || key === "requestFilterAction" || key === "autoTranslateOutgoingRules" || key === "autoTranslateOutgoingKey" || key === "autoTranslateOutgoingUrl" || key === "autoTranslateOutgoingLanguage" || key === "autoTranslateOutgoingProvider" || key === "dialectSlangCustom" || key === "dialectSlangLanguage" || key === "dialectSlangProvider") {
+        if (key === "showMeYourNameOrder" || key === "showMeYourNameMode" || key === "showMeYourNameCustom" || key === "customStatusPresetsList" || key === "dmCategoriesList" || key === "textReplaceRules" || key === "radialStatusColors" || key === "chatExportPrefs" || key === "customRpcList" || key === "quickRepliesList" || key === "requestFilterLog" || key === "requestFilterMinMutual" || key === "requestFilterMinAge" || key === "requestFilterAction" || key === "autoTranslateOutgoingRules" || key === "autoTranslateOutgoingKey" || key === "autoTranslateOutgoingUrl" || key === "autoTranslateOutgoingLanguage" || key === "autoTranslateOutgoingProvider" || key === "dialectSlangCustom" || key === "dialectSlangLanguage" || key === "dialectSlangProvider" || key === "wordFilterWords" || key === "persistentDraftsData" || key === "userTimezonesList") {
             const clean = acceptedSetting(key, value);
             if (clean === undefined) return false;
             if (settings[key] === clean && status.storage !== "loading" && status.storage !== "waiting") return true;
@@ -1240,7 +1247,7 @@
     const featureFor = key => {
         const cached = featureTable[key];
         if (cached !== undefined) return cached;
-        return featureTable[key] = key === "reviewWarning" ? "reviewDB" : key === "emojis" || key === "stickers" || key === "hyperlinks" ? "freeNitro" : /^noDelete[A-Z]/.test(key) ? "noDelete" : /^pi[A-Z]/.test(key) ? "platformIndicators" : key === "pastelAll" || key === "pastelContent" ? "pastelize" : key === "readAllMode" ? "readAll" : /^compressUploads[A-Z]/.test(key) ? "compressUploads" : /^quests[A-Z]/.test(key) ? "quests" : /^badges[A-Z]/.test(key) ? "badges" : /^gesture[A-Z]/.test(key) ? "gestures" : /^translate[A-Z]/.test(key) ? "translate" : /^removedAlerts[A-Z]/.test(key) ? "removedAlerts" : /^userNotif[A-Z]/.test(key) ? "userNotif" : /^accountSwitcher[A-Z]/.test(key) ? "accountSwitcher" : /^hiddenChannels[A-Z]/.test(key) ? "hiddenChannels" : /^customThemes[A-Z]/.test(key) ? "customThemes" : /^materialYou[A-Z]/.test(key) ? "materialYou" : /^iconPacks[A-Z]/.test(key) ? "iconPacks" : /^messageHighlight[A-Z]/.test(key) ? "messageHighlight" : /^serverInfo[A-Z]/.test(key) ? "serverInfo" : /^fixEmbeds[A-Z]/.test(key) ? "fixEmbeds" : /^tenorGifs[A-Z]/.test(key) ? "tenorGifs" : /^hideBlocked[A-Z]/.test(key) ? "hideBlocked" : /^bulkDelete[A-Z]/.test(key) ? "bulkDelete" : /^expandBar[A-Z]/.test(key) ? "expandBar" : key === "systemFontSource" ? "systemFont" : key === "systemEmojiSource" ? "systemEmoji" : /^cleanChannels[A-Z]/.test(key) ? "cleanChannels" : /^voiceOptions[A-Z]/.test(key) ? "voiceOptions" : /^anonFiles[A-Z]/.test(key) ? "anonFiles" : /^staffTag[A-Z]/.test(key) ? "staffTag" : /^fullImages[A-Z]/.test(key) ? "fullImages" : /^alwaysTrust[A-Z]/.test(key) ? "alwaysTrust" : /^quietReplies[A-Z]/.test(key) ? "quietReplies" : /^viewRaw[A-Z]/.test(key) ? "viewRaw" : /^hideAnything[A-Z]/.test(key) ? "hideAnything" : /^guildLurk[A-Z]/.test(key) ? "guildLurk" : /^customIdle[A-Z]/.test(key) ? "customIdle" : /^fastDeleteChannels[A-Z]/.test(key) ? "fastDeleteChannels" : /^platformSpoof[A-Z]/.test(key) ? "platformSpoof" : /^silentEdit[A-Z]/.test(key) ? "silentEdit" : /^localEdit[A-Z]/.test(key) ? "localEdit" : /^listenAlong[A-Z]/.test(key) ? "listenAlong" : /^backgroundMedia[A-Z]/.test(key) ? "backgroundMedia" : /^voiceSpeed[A-Z]/.test(key) ? "voiceSpeed" : /^fakeDeafen[A-Z]/.test(key) ? "fakeDeafen" : /^showMeYourName[A-Z]/.test(key) ? "showMeYourName" : /^customStatusPresets[A-Z]/.test(key) ? "customStatusPresets" : /^restartButton[A-Z]/.test(key) ? "restartButton" : /^showToken[A-Z]/.test(key) ? "showToken" : /^dmCategories[A-Z]/.test(key) ? "dmCategories" : /^showPerms[A-Z]/.test(key) ? "showPerms" : /^textReplace[A-Z]/.test(key) ? "textReplace" : /^customRpc[A-Z]/.test(key) ? "customRpc" : /^quickReplies[A-Z]/.test(key) ? "quickReplies" : /^channelPermissions[A-Z]/.test(key) ? "channelPermissions" : /^quoteSelection[A-Z]/.test(key) ? "quoteSelection" : /^requestFilter[A-Z]/.test(key) ? "requestFilter" : /^autoTranslateOutgoing[A-Z]/.test(key) ? "autoTranslateOutgoing" : /^dialectSlang[A-Z]/.test(key) ? "dialectSlang" : /^radialStatus[A-Z]/.test(key) ? "radialStatus" : key;
+        return featureTable[key] = key === "reviewWarning" ? "reviewDB" : key === "emojis" || key === "stickers" || key === "hyperlinks" ? "freeNitro" : /^noDelete[A-Z]/.test(key) ? "noDelete" : /^pi[A-Z]/.test(key) ? "platformIndicators" : key === "pastelAll" || key === "pastelContent" ? "pastelize" : key === "readAllMode" ? "readAll" : /^compressUploads[A-Z]/.test(key) ? "compressUploads" : /^quests[A-Z]/.test(key) ? "quests" : /^badges[A-Z]/.test(key) ? "badges" : /^gesture[A-Z]/.test(key) ? "gestures" : /^translate[A-Z]/.test(key) ? "translate" : /^removedAlerts[A-Z]/.test(key) ? "removedAlerts" : /^userNotif[A-Z]/.test(key) ? "userNotif" : /^accountSwitcher[A-Z]/.test(key) ? "accountSwitcher" : /^hiddenChannels[A-Z]/.test(key) ? "hiddenChannels" : /^customThemes[A-Z]/.test(key) ? "customThemes" : /^materialYou[A-Z]/.test(key) ? "materialYou" : /^iconPacks[A-Z]/.test(key) ? "iconPacks" : /^messageHighlight[A-Z]/.test(key) ? "messageHighlight" : /^wordFilter[A-Z]/.test(key) ? "wordFilter" : /^composerCounter[A-Z]/.test(key) ? "composerCounter" : /^persistentDrafts[A-Z]/.test(key) ? "persistentDrafts" : /^userTimezones[A-Z]/.test(key) ? "userTimezones" : /^serverInfo[A-Z]/.test(key) ? "serverInfo" : /^fixEmbeds[A-Z]/.test(key) ? "fixEmbeds" : /^tenorGifs[A-Z]/.test(key) ? "tenorGifs" : /^hideBlocked[A-Z]/.test(key) ? "hideBlocked" : /^bulkDelete[A-Z]/.test(key) ? "bulkDelete" : /^expandBar[A-Z]/.test(key) ? "expandBar" : key === "systemFontSource" ? "systemFont" : key === "systemEmojiSource" ? "systemEmoji" : /^cleanChannels[A-Z]/.test(key) ? "cleanChannels" : /^voiceOptions[A-Z]/.test(key) ? "voiceOptions" : /^anonFiles[A-Z]/.test(key) ? "anonFiles" : /^staffTag[A-Z]/.test(key) ? "staffTag" : /^fullImages[A-Z]/.test(key) ? "fullImages" : /^alwaysTrust[A-Z]/.test(key) ? "alwaysTrust" : /^quietReplies[A-Z]/.test(key) ? "quietReplies" : /^viewRaw[A-Z]/.test(key) ? "viewRaw" : /^hideAnything[A-Z]/.test(key) ? "hideAnything" : /^guildLurk[A-Z]/.test(key) ? "guildLurk" : /^customIdle[A-Z]/.test(key) ? "customIdle" : /^fastDeleteChannels[A-Z]/.test(key) ? "fastDeleteChannels" : /^platformSpoof[A-Z]/.test(key) ? "platformSpoof" : /^silentEdit[A-Z]/.test(key) ? "silentEdit" : /^localEdit[A-Z]/.test(key) ? "localEdit" : /^listenAlong[A-Z]/.test(key) ? "listenAlong" : /^backgroundMedia[A-Z]/.test(key) ? "backgroundMedia" : /^voiceSpeed[A-Z]/.test(key) ? "voiceSpeed" : /^fakeDeafen[A-Z]/.test(key) ? "fakeDeafen" : /^showMeYourName[A-Z]/.test(key) ? "showMeYourName" : /^customStatusPresets[A-Z]/.test(key) ? "customStatusPresets" : /^restartButton[A-Z]/.test(key) ? "restartButton" : /^showToken[A-Z]/.test(key) ? "showToken" : /^dmCategories[A-Z]/.test(key) ? "dmCategories" : /^showPerms[A-Z]/.test(key) ? "showPerms" : /^textReplace[A-Z]/.test(key) ? "textReplace" : /^customRpc[A-Z]/.test(key) ? "customRpc" : /^quickReplies[A-Z]/.test(key) ? "quickReplies" : /^channelPermissions[A-Z]/.test(key) ? "channelPermissions" : /^quoteSelection[A-Z]/.test(key) ? "quoteSelection" : /^requestFilter[A-Z]/.test(key) ? "requestFilter" : /^autoTranslateOutgoing[A-Z]/.test(key) ? "autoTranslateOutgoing" : /^dialectSlang[A-Z]/.test(key) ? "dialectSlang" : /^radialStatus[A-Z]/.test(key) ? "radialStatus" : key;
     };
     // Section titles are read whenever Discord draws the list, so they follow the language too. "Venus" is a name.
     function section(label, keys) {
@@ -1275,7 +1282,7 @@
         hiddenChannels:[8495, "LockIcon"], systemFont:[16730, "LettersIcon"], systemEmoji:[13827, "ChatSmileIcon"],
         youBarSettings:[7368, "SettingsIcon"], quests:[13929, "QuestsIcon"],
         badges:[9211, "TrophyIcon"], userNotif:[9045, "BellIcon"], accountSwitcher:[8489, "GroupIcon"], appIcons:[8506, "AppsIcon"],
-        compressUploads:[11636, "FileUpIcon"], customThemes:[16412, "EyeDropperIcon"], iconPacks:[11449, "ImageSparkleIcon"], messageHighlight:[17627, "PaintbrushThinIcon"], serverInfo:[5145, "CircleInformationIcon"], serverEdit:[10023, "PencilIcon"], fixEmbeds:[13836, "EmbedIcon"], tenorGifs:[10051, "GifIcon"], nitroThemes:[11733, "SparklesIcon"], materialYou:[16320, "PaintPaletteIcon"], hideBlocked:[11619, "ChatShieldIcon"], bulkDelete:[7144, "CircleCheckIcon"], experiments:[16650, "BeakerIcon"], cleanChannels:[12158, "MagicWandIcon"], noHandsfree:[13214, "HeadphonesIcon"], voiceOptions:[8501, "VoiceNormalIcon"], staffTag:[10563, "CrownIcon"], removedAlerts:[5135, "UserMinusIcon"], hideAnything:[10561, "XLargeIcon"], fullImages:[12328, "ImagesIcon"], alwaysTrust:[10733, "ShieldIcon"], noConfirmPin:[10641, "PinIcon"], clickableMentions:[8490, "AtIcon"], expandBar:[16089, "FullscreenEnterIcon"], quietReplies:[10654, "BellSlashIcon"], viewRaw:[12003, "FileIcon"], timeoutDuration:[5150, "ClockIcon"], dndBanners:[13603, "BellZIcon"], voiceDownload:[5143, "DownloadIcon"], cloneExpressions:[11657, "ImagePlusIcon"], listenAlong:[13214, "HeadphonesIcon"], backgroundMedia:[8674, "PlayIcon"], voiceSpeed:[8674, "PlayIcon"], landscapeFull:[16089, "FullscreenEnterIcon"], silentLeave:[11384, "DoorExitIcon"], guildLurk:[6929, "EyeIcon"], silentEdit:[13745, "PencilSparkleIcon"], silentDelete:[5148, "TrashIcon"], localEdit:[10023, "PencilIcon"],
+        compressUploads:[11636, "FileUpIcon"], wordFilter:[6573, "CircleXIcon"], timestampBuilder:[14205, "UserClockIcon"], composerCounter:[8480, "TextIcon"], persistentDrafts:[5141, "CopyIcon"], userTimezones:[14205, "UserClockIcon"], autoMuteNewServers:[8676, "PauseIcon"], customThemes:[16412, "EyeDropperIcon"], iconPacks:[11449, "ImageSparkleIcon"], messageHighlight:[17627, "PaintbrushThinIcon"], serverInfo:[5145, "CircleInformationIcon"], serverEdit:[10023, "PencilIcon"], fixEmbeds:[13836, "EmbedIcon"], tenorGifs:[10051, "GifIcon"], nitroThemes:[11733, "SparklesIcon"], materialYou:[16320, "PaintPaletteIcon"], hideBlocked:[11619, "ChatShieldIcon"], bulkDelete:[7144, "CircleCheckIcon"], experiments:[16650, "BeakerIcon"], cleanChannels:[12158, "MagicWandIcon"], noHandsfree:[13214, "HeadphonesIcon"], voiceOptions:[8501, "VoiceNormalIcon"], staffTag:[10563, "CrownIcon"], removedAlerts:[5135, "UserMinusIcon"], hideAnything:[10561, "XLargeIcon"], fullImages:[12328, "ImagesIcon"], alwaysTrust:[10733, "ShieldIcon"], noConfirmPin:[10641, "PinIcon"], clickableMentions:[8490, "AtIcon"], expandBar:[16089, "FullscreenEnterIcon"], quietReplies:[10654, "BellSlashIcon"], viewRaw:[12003, "FileIcon"], timeoutDuration:[5150, "ClockIcon"], dndBanners:[13603, "BellZIcon"], voiceDownload:[5143, "DownloadIcon"], cloneExpressions:[11657, "ImagePlusIcon"], listenAlong:[13214, "HeadphonesIcon"], backgroundMedia:[8674, "PlayIcon"], voiceSpeed:[8674, "PlayIcon"], landscapeFull:[16089, "FullscreenEnterIcon"], silentLeave:[11384, "DoorExitIcon"], guildLurk:[6929, "EyeIcon"], silentEdit:[13745, "PencilSparkleIcon"], silentDelete:[5148, "TrashIcon"], localEdit:[10023, "PencilIcon"],
         hypeSquad:[18747, "HomeIcon"], customIdle:[14205, "UserClockIcon"], pauseInvites:[8676, "PauseIcon"], fastDeleteChannels:[18679, "ChannelListIcon"], mutualGroupDMs:[8489, "GroupIcon"], showPerms:[10733, "ShieldIcon"], markdownBar:[8480, "TextIcon"], showMeYourName:[8640, "UserIcon"], betterRoleContext:[8895, "ShieldUserIcon"], customStatusPresets:[9252, "ReactionIcon"], textReplace:[18573, "ArrowsLeftRightIcon"], customRpc:[9514, "GameControllerIcon"], quickReplies:[5141, "CopyIcon"], channelPermissions:[10733, "ShieldIcon"], quoteSelection:[5141, "CopyIcon"], requestFilter:[4910, "FriendsIcon"], autoTranslateOutgoing:[9415, "LanguageIcon"], dialectSlang:[9415, "LanguageIcon"], radialStatus:[7144, "CircleCheckIcon"], chatExport:[12367, "SaveIcon"], platformSpoof:[5133, "UserPlatformIcon"], restartButton:[11632, "RetryIcon"], showToken:[8495, "LockIcon"], dmCategories:[9365, "TagIcon"]};
     const venusIcons = new Map();
     function venusIcon(id, name, fallback) {
@@ -1350,8 +1357,14 @@
         showToken:["Show my token", "Token", "Auth", "Login", "Copy token", "Account", "Password"],
         dmCategories:["DM categories", "Categories", "Folders", "Groups", "Direct messages", "Organize", "Labels", "DMs"],
         betterRoleContext:["Better role menu", "Roles", "Role color", "Copy color", "Role icon", "Role menu", "Hex"],
-        showMeYourName:["Showmeyourname", "Names", "Nickname", "Display name", "Username", "Friend nickname", "Server nickname", "Rename"],
+        showMeYourName:["Custom nickname", "Showmeyourname", "Names", "Nickname", "Display name", "Username", "Friend nickname", "Server nickname", "Rename"],
         markdownBar:["Markdown bar", "Markdown", "Formatting", "Bold", "Italic", "Heading", "Header", "List", "Quote", "Link", "Spoiler", "Code", "Toolbar", "Subtext"],
+        wordFilter:["Word filter", "Filter", "Hide words", "Blur", "Block words", "Spoiler", "Mute words", "Keywords", "Censor"],
+        timestampBuilder:["Timestamp", "Time", "Date", "Discord time", "Schedule", "Clock", "Markdown"],
+        composerCounter:["Counter", "Character count", "Characters", "Limit", "2000", "Length", "Typing"],
+        persistentDrafts:["Drafts", "Unsent", "Saved text", "Lost message", "Restore", "Typing"],
+        userTimezones:["Timezone", "Time zone", "Local time", "Clock", "UTC", "Friends"],
+        autoMuteNewServers:["Mute", "New servers", "Join", "Notifications", "Silence", "Servers"],
         voiceSpeed:["Speed", "Playback", "Voice messages", "Audio", "Skip", "Seek", "Fast forward", "1.5x", "2x", "Podcast"],
         backgroundMedia:["Background", "Picture in picture", "PiP", "Voice messages", "Audio", "Videos", "Lock screen", "Notification", "Screen off", "Skip buttons", "Bluetooth"],
         platformSpoof:["Platform spoof", "Device", "Mobile", "Desktop", "Web", "Console", "Fake platform"],
@@ -1839,6 +1852,12 @@
         withOptions("sending", "compressUploads", "VENUS_COMPRESSUPLOADS", "Compress big files", "Photos, videos and audio over Discord's file size limit are made smaller to fit as you send them, instead of being refused.", "Compress big files", CompressUploadsSettings);
         withOptions("sending", "quietReplies", "VENUS_QUIETREPLIES", "Reply without pinging", "Replies start with the ping off, so nobody gets pinged unless you turn it on.", "Reply without pinging", QuietRepliesSettings);
         toggle("messages", "voiceDownload", "Download voice messages", "A Download button under each voice message saves it to your phone.");
+        withOptions("messages", "wordFilter", "VENUS_WORDFILTER", "Word filter", "Blur or hide messages that contain words you choose.", "Word filter", WordFilterSettings);
+        toggle("sending", "timestampBuilder", "Timestamp builder", "A clock button on the message bar. Pick a date and time and it is inserted so everyone sees it in their own time.");
+        withOptions("sending", "composerCounter", "VENUS_COMPOSERCOUNTER", "Character counter", "Shows how many characters you typed, above the message box.", "Character counter", ComposerCounterSettings);
+        toggle("sending", "persistentDrafts", "Keep unsent drafts", "Saves what you type in each chat and puts it back if Discord lost it.");
+        withOptions("people", "userTimezones", "VENUS_USERTIMEZONES", "User time zones", "Set a person's time zone and see their local time when you hold their message.", "User time zones", UserTimezonesSettings);
+        toggle("servers", "autoMuteNewServers", "Mute new servers", "Every server you join is muted right away.");
         withOptions("messages", "voiceSpeed", "VENUS_VOICESPEED", "Voice message speed", "Change the speed of voice messages and audio (0.5x to 2x, pitch kept) and skip back or forward.", "Voice message speed", VoiceSpeedSettings);
         withOptions("messages", "backgroundMedia", "VENUS_BACKGROUNDMEDIA", "Keep media playing", "Voice messages and audio keep playing when you leave Discord or turn off the screen, and videos pop out into a small window.", "Keep media playing", BackgroundMediaSettings);
         toggle("messages", "dndBanners", "Banners in Do Not Disturb", "New messages still pop up at the top while you're on Do Not Disturb, without a sound.");
@@ -1876,7 +1895,7 @@
         withOptions("messages", "textReplace", "VENUS_TEXTREPLACE", "Text replace", "Swap words or links for others automatically, in messages you send and in messages you read.", "Text replace", TextReplaceSettings);
         withOptions("people", "customStatusPresets", "VENUS_STATUSPRESETS", "Custom status presets", "Save custom statuses as presets and set one with a single tap.", "Custom status presets", CustomStatusPresetsSettings);
         withOptions("people", "dmCategories", "VENUS_DMCATEGORIES", "DM categories", "Sort your DMs into your own categories: hold a chat and tap Set Category.", "DM categories", DmCategoriesSettings);
-        withOptions("people", "showMeYourName", "VENUS_SHOWMEYOURNAME", "Showmeyourname", "Choose which name you see for everyone: username, display name, friend nickname or server nickname, and where.", "Showmeyourname", ShowMeYourNameSettings);
+        withOptions("people", "showMeYourName", "VENUS_SHOWMEYOURNAME", "Custom nickname", "Choose which name you see for everyone: username, display name, friend nickname or server nickname, and where.", "Custom nickname", ShowMeYourNameSettings);
         toggle("people", "silentLeave", "Leave group DMs silently", "Leave group DMs without the \"left the group\" message.");
         withOptions("messages", "silentEdit", "VENUS_SILENTEDIT", "Edit without the (edited) mark", "Only works when your message is the latest in the chat. Others see a new message, not an edit.", "Silent edit", SilentEditSettings);
         toggle("messages", "silentDelete", "Delete without a trace", "Blanks your message before deleting it, so message loggers have nothing to keep.");
@@ -8775,9 +8794,9 @@
             }
         });
     }
-    function messageRow(orig, self, args) { let row = features.localEdit ? localEditRow(args[0]) : args[0]; if (features.textReplace) row = rtrRow(row); if (features.dialectSlang) row = dseRow(row); return messageRowResult(orig.call(self, row), row); }
+    function messageRow(orig, self, args) { let row = features.localEdit ? localEditRow(args[0]) : args[0]; if (features.textReplace) row = rtrRow(row); if (features.dialectSlang) row = dseRow(row); if (features.wordFilter) row = wfRow(row); return messageRowResult(orig.call(self, row), row); }
     // generate(row) is called once per chat row as you scroll: skip the arguments object (2.3x).
-    messageRow.call1 = (orig, self, row) => { if (features.localEdit) row = localEditRow(row); if (features.textReplace) row = rtrRow(row); if (features.dialectSlang) row = dseRow(row); return messageRowResult(orig.call(self, row), row); };
+    messageRow.call1 = (orig, self, row) => { if (features.localEdit) row = localEditRow(row); if (features.textReplace) row = rtrRow(row); if (features.dialectSlang) row = dseRow(row); if (features.wordFilter) row = wfRow(row); return messageRowResult(orig.call(self, row), row); };
     function messageRowResult(result, row) {
         if (!result || !row || row.rowType !== 1 || !result.message) return result;
         const pastelOn = enabled("pastelize"), translateOn = enabled("translate"), noDeleteOn = enabled("noDelete"), highlightOn = enabled("messageHighlight"), bulkOn = features.bulkDelete && bulkDelete.active;
@@ -25482,14 +25501,15 @@
         }
         return wrapped;
     }
+    function chatBarWanted() { return enabled("markdownBar") || enabled("timestampBuilder") || enabled("composerCounter") || enabled("persistentDrafts"); }
     function markdownBarProps(props) {
-        if (!props || !enabled("markdownBar")) return props;
+        if (!props || !chatBarWanted()) return props;
         return Object.assign({}, props, {
             onSelectionOrTextChange:mdBarWrap(props.onSelectionOrTextChange, mdBarSelection, "selection"),
             onBeginFocus:mdBarWrap(props.onBeginFocus, mdBarFocus, "begin"),
             onEndBlur:mdBarWrap(props.onEndBlur, mdBarBlur, "end")});
     }
-    function chatInputProps(props) { return autoTranslateOutgoingProps(quoteSelectionProps(quickRepliesProps(markdownBarProps(clickableMentionsProps(props))))); }
+    function chatInputProps(props) { return autoTranslateOutgoingProps(quoteSelectionProps(quickRepliesProps(persistentDraftsProps(composerCounterProps(markdownBarProps(clickableMentionsProps(props))))))); }
     // The chat input's ref (replaceRange and friends) is made by Discord's useChatInputRefs hook (12848) and handed on inside
     // ChatInput, so it's taken from that hook's result.
     function markdownBarRefs(orig, self, args) {
@@ -25521,13 +25541,13 @@
     // expand button goes), as its last child. It floats above that box, so nothing else in the chat input moves. It is never
     // added to ChatInput's outermost view: its children are counted by the native side, and a stray one crashes Discord.
     const MD_BAR_HEIGHT = 44;
-    function mdBarOpen() { return enabled("markdownBar") && !!mdBar.api; }
+    function mdBarOpen() { return (enabled("markdownBar") || enabled("timestampBuilder")) && !!mdBar.api; }
     function markdownBarChatInput(orig, self, args) {
         const tree = orig.apply(self, args);
         // Redraw the message bar when the bar comes or goes, since the box makes room for it.
         const [, redraw] = React.useReducer(n => n + 1, 0);
         React.useEffect(() => { mdBar.listeners.add(redraw); return () => { mdBar.listeners.delete(redraw); }; }, []);
-        if (!enabled("markdownBar") || !React || !RN || !tree) return tree;
+        if (!chatBarWanted() || !React || !RN || !tree) return tree;
         try {
             const api = mdBarFindApi(args[0]) || (mdBar.api ? null : gestureChatInputRef(null));
             if (api && typeof api.replaceRange === "function") mdBar.api = api;
@@ -25538,7 +25558,7 @@
                 const kids = Array.isArray(props.children) ? props.children : props.children == null ? [] : [props.children];
                 // The box rounds its corners, and a view can clip what sticks out of it, so the bar (which floats above the box)
                 // is given room to show.
-                return Object.assign({}, props, {style:[props.style, {overflow:"visible", zIndex:20}, mdBarOpen() ? {marginBottom:MD_BAR_HEIGHT} : null], children:kids.concat([el(MarkdownBar, {key:"venus-markdown-bar"})])});
+                return Object.assign({}, props, {style:[props.style, {overflow:"visible", zIndex:20}, mdBarOpen() ? {marginBottom:MD_BAR_HEIGHT} : null], children:kids.concat([el(MarkdownBar, {key:"venus-markdown-bar"}), el(ComposerCounter, {key:"venus-counter"}), el(DraftKeeper, {key:"venus-drafts"})])});
             }, 0, () => added);
             if (mdBar.boxFound !== added) { mdBar.boxFound = added; if (settings.debugLog) dlog(added ? "I" : "W", "markdown", added ? "added the bar to the message box" : "the message box wasn't found, so there's no bar"); }
             return next;
@@ -25633,7 +25653,9 @@
         const place = () => { try { api.setSelectedRange(at, 0); } catch (_) {} };
         later(place, 60);
     }
+    const TS_BUTTON = {id:"timestamp", label:"\uD83D\uDD52", timestamp:true};
     function mdBarRun(button) {
+        if (button.timestamp) { haptic("SELECTION"); tsOpen(); return; }
         const api = mdBar.api;
         if (!api || typeof api.replaceRange !== "function") return;
         let text = mdBar.text, a = Math.min(mdBar.start, mdBar.end), b = Math.max(mdBar.start, mdBar.end), cursor = b;
@@ -25672,13 +25694,459 @@
         if (!mdBarOpen() || !RN) return null;
         const Press = RN.Pressable, Scroll = RN.ScrollView;
         if (!Press || !Scroll) return null;
-        const items = MD_BUTTONS.map((button, index) => button ?
+        const buttons = enabled("markdownBar") ? MD_BUTTONS.slice() : [];
+        if (enabled("timestampBuilder")) { if (buttons.length) buttons.push(null); buttons.push(TS_BUTTON); }
+        const items = buttons.map((button, index) => button ?
             el(Press, {key:button.id, onPress:() => mdBarRun(button), accessibilityRole:"button", style:state => [s.button, state && state.pressed ? s.pressed : null]},
                 el(RN.Text, {style:[s.label, button.text]}, button.label)) :
             el(RN.View, {key:"divider" + index, style:s.divider}));
         const logged = event => { if (settings.debugLog && !mdBar.laid) { mdBar.laid = true; try { dlog("I", "markdown", "bar laid out " + JSON.stringify(event.nativeEvent.layout)); } catch (_) {} } };
         return el(RN.View, {onLayout:logged, style:[s.bar, {position:"absolute", left:0, right:0, top:"100%", zIndex:20, elevation:4}]},
             el(Scroll, {horizontal:true, showsHorizontalScrollIndicator:false, keyboardShouldPersistTaps:"always", contentContainerStyle:s.row}, items));
+    }
+    // ---------------------------------------------------------------------------------------------------------------------
+    // Word filter, Timestamp builder, Character counter, Persistent drafts, User timezones and Auto-mute new servers.
+    // The message box ones (timestamp, counter, drafts) share the Markdown bar's hooks: the box's props (what you type), the box's
+    // commands (mdBar.api) and the box's tree (the bar, the counter and the draft keeper are children of its rounded view).
+    // ---------------------------------------------------------------------------------------------------------------------
+    function selectedChannelId() {
+        try {
+            const selected = inspectedExport(2119, "default");
+            return selected && typeof selected.getChannelId === "function" ? selected.getChannelId() || null : null;
+        } catch (_) { return null; }
+    }
+    function nbSave(key, list) { return setSetting(key, JSON.stringify(list)); }
+
+    // ---- Word filter: messages with a word from your list are blurred (a spoiler) or replaced by a short note.
+    // Spelling variants are matched together: diacritics and tatweel are dropped, and hamza forms of alef, alef maqsura and
+    // ta marbuta are folded, so one spelling of a word catches the others.
+    function wfNorm(text) {
+        return String(text).toLowerCase().replace(/[ً-ٰٟـ]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه");
+    }
+    function wfText(value) {
+        let raw = null;
+        try { raw = typeof value === "string" ? JSON.parse(value) : null; } catch (_) {}
+        if (!Array.isArray(raw)) return undefined;
+        const out = [], seen = new Set();
+        raw.forEach(item => {
+            if (out.length >= WF_MAX || typeof item !== "string") return;
+            const word = item.replace(/\s+/g, " ").trim().slice(0, WF_WORD_MAX), key = wfNorm(word);
+            if (!word || seen.has(key)) return;
+            seen.add(key); out.push(word);
+        });
+        return JSON.stringify(out);
+    }
+    const wfCache = {text:null, list:[], norm:[]};
+    function wfList() {
+        if (wfCache.text !== settings.wordFilterWords) {
+            let list = [];
+            try { const parsed = JSON.parse(settings.wordFilterWords); if (Array.isArray(parsed)) list = parsed.filter(word => typeof word === "string" && word); } catch (_) {}
+            wfCache.text = settings.wordFilterWords; wfCache.list = list; wfCache.norm = list.map(wfNorm);
+        }
+        return wfCache.list;
+    }
+    const WF_CHAR = /[0-9a-z_؀-ۿ]/;
+    // The first listed word found in content, or null.
+    function wfHit(content) {
+        wfList();
+        const text = wfNorm(content), words = wfCache.norm, whole = settings.wordFilterWhole;
+        for (let i = 0; i < words.length; i++) {
+            const word = words[i];
+            if (!word) continue;
+            let at = text.indexOf(word);
+            while (at >= 0) {
+                if (!whole) return wfCache.list[i];
+                const before = at > 0 ? text.charAt(at - 1) : "", after = text.charAt(at + word.length);
+                if (!(before && WF_CHAR.test(before)) && !(after && WF_CHAR.test(after))) return wfCache.list[i];
+                at = text.indexOf(word, at + 1);
+            }
+        }
+        return null;
+    }
+    const wfRows = new WeakMap();
+    function wfRow(row) {
+        if (!row || row.rowType !== 1 || !row.message || !enabled("wordFilter")) return row;
+        if (!wfList().length) return row;
+        const stamp = settings.wordFilterWords + "|" + settings.wordFilterMode + "|" + settings.wordFilterOwn + "|" + settings.wordFilterWhole;
+        const seen = wfRows.get(row);
+        if (seen && seen.stamp === stamp) return seen.row;
+        let out = row;
+        try {
+            const message = row.message;
+            if (typeof message.content === "string" && message.content) {
+                const me = currentUser(), mine = !!(me && message.author && message.author.id === me.id);
+                if ((!mine || settings.wordFilterOwn) && wfHit(message.content) !== null) {
+                    const hide = settings.wordFilterMode === "hide";
+                    let next = copyWith(message, "content", hide ? "-# " + tr("Hidden by Word filter") : "||" + message.content.replace(/\|\|/g, "") + "||");
+                    if (Array.isArray(next.embeds) && next.embeds.length) next = copyWith(next, "embeds", []);
+                    if (hide && Array.isArray(next.attachments) && next.attachments.length) next = copyWith(next, "attachments", []);
+                    out = copyWith(row, "message", next);
+                }
+            }
+        } catch (_) { out = row; }
+        wfRows.set(row, {stamp, row:out});
+        return out;
+    }
+    function WordFilterSettings() {
+        ["", "Words", "Mode", "Own", "Whole"].forEach(part => useSettings("wordFilter" + part));
+        const ui = reviewUI();
+        const [draft, setDraft] = React.useState("");
+        if (!React || !RN) return null;
+        const on = enabled("wordFilter"), Group = ui.TableRowGroup || RN.View, Row = ui.TableRow, Switch = ui.TableSwitchRow, list = wfList();
+        const add = () => {
+            const word = draft.replace(/\s+/g, " ").trim();
+            if (!word) return;
+            if (list.length >= WF_MAX) { reviewToast(ui, "The list is full", venusIcon(6573, "CircleXIcon")); return; }
+            if (list.some(item => wfNorm(item) === wfNorm(word))) { reviewToast(ui, "Already on the list", venusIcon(6573, "CircleXIcon")); return; }
+            haptic("SELECTION"); nbSave("wordFilterWords", list.concat([word.slice(0, WF_WORD_MAX)])); setDraft("");
+        };
+        const rows = Row ? list.map(word => el(Row, {key:"w:" + word, label:word, icon:rowIcon(5148, "TrashIcon"), onPress:() => { haptic("SELECTION"); nbSave("wordFilterWords", list.filter(item => item !== word)); }})) : [];
+        return settingsBody(ui, [
+            !on ? offCard("status", venusIcon(6573, "CircleXIcon"), "wordFilter") : null,
+            radioGroup(ui, "mode", "What to do with them", "wordFilterMode", on, [["blur", "Blur the message", "It becomes a spoiler. Tap it to read.", rowIcon(6573, "CircleXIcon")], ["hide", "Hide the message", "Shows a short note instead of the text.", rowIcon(6573, "CircleXIcon")]]),
+            Switch ? el(Group, {key:"options", title:tr("Matching")},
+                switchRow(Switch, "wordFilterWhole", "Whole words only", "A word only counts when it stands alone, so \"ass\" doesn't catch \"class\"."),
+                switchRow(Switch, "wordFilterOwn", "Also my own messages", "Filter what you wrote too. Off: only other people's messages.")) : null,
+            el(RN.View, {key:"add", style:{gap:8}}, groupTitle("addTitle", "Add a word"),
+                el(RN.View, {style:{paddingHorizontal:4}}, rtrField(ui, "input", draft, setDraft, tr("Word or phrase"), WF_WORD_MAX)),
+                Row ? el(Group, {key:"addGroup"}, el(Row, {key:"addRow", label:tr("Add to the list"), icon:rowIcon(10621, "PlusLargeIcon"), disabled:!on || !draft.trim(), onPress:add})) : null),
+            rows.length ? el(Group, {key:"list", title:tr("Filtered words") + " (" + list.length + ")"}, rows) : footnote("none", "No words yet."),
+            footnote("how", "Tap a word to remove it. Arabic spellings are matched together (hamza, ta marbuta, diacritics). Messages already on screen change when you reopen the chat.")]);
+    }
+
+    // ---- Timestamp builder: a clock button on the message bar. Pick a date and time, pick a format, and <t:UNIX:F> goes into the
+    // message. Discord shows it to every reader in their own time.
+    const TS_SHEET = "VenusTimestamp";
+    const TS_FORMATS = [["t", "Short time"], ["T", "Long time"], ["d", "Short date"], ["D", "Long date"], ["f", "Short date and time"], ["F", "Long date and time"], ["R", "Relative"]];
+    function tsPad(n) { return n < 10 ? "0" + n : String(n); }
+    function tsDateText(ms) { const d = new Date(ms); return d.getFullYear() + "-" + tsPad(d.getMonth() + 1) + "-" + tsPad(d.getDate()); }
+    function tsTimeText(ms) { const d = new Date(ms); return tsPad(d.getHours()) + ":" + tsPad(d.getMinutes()); }
+    function tsAdd(ms, days, hours, minutes) {
+        const d = new Date(ms);
+        d.setDate(d.getDate() + days); d.setHours(d.getHours() + hours, d.getMinutes() + minutes);
+        return d.getTime();
+    }
+    function tsLocale(ms, options, fallback) {
+        try { return new Date(ms).toLocaleDateString(undefined, options); } catch (_) { return fallback; }
+    }
+    function tsRelative(ms) {
+        const diff = ms - Date.now(), abs = Math.abs(diff);
+        const units = [[31536000000, "year", "y"], [2592000000, "month", "mo"], [86400000, "day", "d"], [3600000, "hour", "h"], [60000, "minute", "min"]];
+        for (let i = 0; i < units.length; i++) {
+            if (abs < units[i][0]) continue;
+            const n = Math.floor(abs / units[i][0]) * (diff < 0 ? -1 : 1);
+            try { return new Intl.RelativeTimeFormat(undefined, {numeric:"auto"}).format(n, units[i][1]); } catch (_) {}
+            return (n > 0 ? "+" : "") + n + units[i][2];
+        }
+        return "~";
+    }
+    function tsPreview(ms, code) {
+        const clock = tsTimeText(ms), d = new Date(ms), long = tsLocale(ms, {day:"numeric", month:"long", year:"numeric"}, tsDateText(ms));
+        if (code === "t") return clock;
+        if (code === "T") return clock + ":" + tsPad(d.getSeconds());
+        if (code === "d") return tsLocale(ms, {day:"2-digit", month:"2-digit", year:"numeric"}, tsDateText(ms));
+        if (code === "D") return long;
+        if (code === "f") return long + " " + clock;
+        if (code === "F") return tsLocale(ms, {weekday:"long", day:"numeric", month:"long", year:"numeric"}, long) + " " + clock;
+        return tsRelative(ms);
+    }
+    // Puts text where the cursor is in the message box (over the selection), the way a bar button does.
+    function tsInsert(text) {
+        const api = mdBar.api;
+        if (!api || typeof api.replaceRange !== "function") { reviewToast(reviewUI(), "Open the message box first", venusIcon(6573, "CircleXIcon")); return; }
+        const current = mdBar.text;
+        let a = Math.min(mdBar.start, mdBar.end), b = Math.max(mdBar.start, mdBar.end);
+        if (a < 0 || b > current.length) { a = b = current.length; }
+        try {
+            api.replaceRange({location:a, length:b - a, text});
+            const at = a + text.length;
+            mdBar.text = current.slice(0, a) + text + current.slice(b); mdBar.start = mdBar.end = at;
+            if (typeof api.focus === "function") later(() => { try { api.focus(); } catch (_) {} }, 0);
+            mdBarCursor(api, at);
+        } catch (_) {}
+    }
+    function tsOpen() {
+        const ui = reviewUI();
+        if (!enabled("timestampBuilder") || !React || !RN || typeof ui.showSheet !== "function") return;
+        try { ui.showSheet({key:TS_SHEET, content:el(TimestampSheet, {}), stackingBehavior:"stack"}); } catch (_) {}
+    }
+    function TimestampSheet() {
+        useSettings("timestampBuilder");
+        const ui = reviewUI(), Group = ui.TableRowGroup || RN.View, Row = ui.TableRow;
+        const [ms, setMs] = React.useState(() => { const d = new Date(); d.setSeconds(0, 0); return d.getTime(); });
+        const [dateText, setDateText] = React.useState(() => tsDateText(Date.now()));
+        const [timeText, setTimeText] = React.useState(() => tsTimeText(Date.now()));
+        if (!React || !RN) return null;
+        const close = () => hideReviewSheet(ui, TS_SHEET);
+        const apply = value => { setMs(value); setDateText(tsDateText(value)); setTimeText(tsTimeText(value)); };
+        const parse = (dt, tt) => {
+            const m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(dt.trim()), t = /^(\d{1,2}):(\d{2})$/.exec(tt.trim());
+            if (!m || !t || +t[1] > 23 || +t[2] > 59) return null;
+            const d = new Date(+m[1], +m[2] - 1, +m[3], +t[1], +t[2], 0, 0);
+            return isNaN(d.getTime()) || d.getMonth() !== +m[2] - 1 ? null : d.getTime();
+        };
+        const edit = (dt, tt) => { setDateText(dt); setTimeText(tt); const value = parse(dt, tt); if (value !== null) setMs(value); };
+        const bad = parse(dateText, timeText) === null;
+        const nudge = (days, hours, minutes) => { haptic("SELECTION"); apply(tsAdd(ms, days, hours, minutes)); };
+        const insert = code => { haptic("SELECTION"); close(); later(() => tsInsert("<t:" + Math.floor(ms / 1000) + ":" + code + ">"), 150); };
+        const quick = [["Now", () => { const d = new Date(); d.setSeconds(0, 0); haptic("SELECTION"); apply(d.getTime()); }], ["+1 hour", () => nudge(0, 1, 0)], ["-1 hour", () => nudge(0, -1, 0)],
+            ["+1 day", () => nudge(1, 0, 0)], ["-1 day", () => nudge(-1, 0, 0)], ["+1 week", () => nudge(7, 0, 0)]];
+        const body = el(RN.View, {style:{paddingHorizontal:12, paddingBottom:24, gap:20}},
+            footnote("what", "Pick the date and time in your own time zone. Everyone who reads the message sees it in theirs."),
+            el(RN.View, {key:"when", style:{gap:8}}, groupTitle("dateTitle", "Date (year-month-day)"),
+                el(RN.View, {style:{paddingHorizontal:4}}, rtrField(ui, "date", dateText, value => edit(value, timeText), "2026-12-31", 10)),
+                groupTitle("timeTitle", "Time (24 hours)"),
+                el(RN.View, {style:{paddingHorizontal:4}}, rtrField(ui, "time", timeText, value => edit(dateText, value), "18:30", 5)),
+                bad ? footnote("bad", "That date or time isn't valid. Use 2026-12-31 and 18:30.") : null),
+            Row ? el(Group, {key:"quick", title:tr("Change it")}, quick.map(item => el(Row, {key:item[0], label:tr(item[0]), icon:rowIcon(14205, "UserClockIcon"), onPress:item[1]}))) : null,
+            Row ? el(Group, {key:"formats", title:tr("Pick a format to insert")}, TS_FORMATS.map(item => el(Row, {key:item[0], label:bad ? "-" : tsPreview(ms, item[0]), subLabel:tr(item[1]), icon:rowIcon(8480, "TextIcon"), disabled:bad, onPress:() => insert(item[0])}))) : null);
+        return serverEditScroll(ui, ui.Header ? el(ui.Header, {title:tr("Timestamp"), trailing:ui.Close ? el(ui.Close, {onPress:close}) : undefined}) : undefined, body);
+    }
+
+    // ---- Character counter: how much you have typed, above the message box. Red once you pass the limit.
+    const cc = {len:0, listeners:new Set()};
+    function ccSelection(event) {
+        const e = event && event.nativeEvent;
+        if (!e || typeof e.text !== "string" || cc.len === e.text.length) return;
+        cc.len = e.text.length;
+        cc.listeners.forEach(fn => { try { fn(); } catch (_) {} });
+    }
+    function composerCounterProps(props) {
+        if (!props || !enabled("composerCounter")) return props;
+        return Object.assign({}, props, {onSelectionOrTextChange:mdBarWrap(props.onSelectionOrTextChange, ccSelection, "counter")});
+    }
+    function ComposerCounter() {
+        ["", "Limit", "Always"].forEach(part => useSettings("composerCounter" + part));
+        const [, redraw] = React.useReducer(n => n + 1, 0);
+        React.useEffect(() => { cc.listeners.add(redraw); return () => { cc.listeners.delete(redraw); }; }, []);
+        if (!React || !RN || !enabled("composerCounter")) return null;
+        const limit = settings.composerCounterLimit, len = cc.len;
+        if (!len || !settings.composerCounterAlways && len < limit * 0.8) return null;
+        const color = len > limit ? "#f23f43" : len >= limit * 0.9 ? "#f0b232" : "#b5bac1";
+        return el(RN.View, {pointerEvents:"none", style:{position:"absolute", right:14, top:-24, paddingHorizontal:8, paddingVertical:2, borderRadius:10, backgroundColor:"#1e1f22d9"}},
+            el(RN.Text, {style:{color, fontSize:12, fontWeight:"600"}}, len + " / " + limit));
+    }
+    function ComposerCounterSettings() {
+        ["", "Limit", "Always"].forEach(part => useSettings("composerCounter" + part));
+        const ui = reviewUI();
+        if (!React || !RN) return null;
+        const on = enabled("composerCounter"), Group = ui.TableRowGroup || RN.View, Switch = ui.TableSwitchRow;
+        return settingsBody(ui, [
+            !on ? offCard("status", venusIcon(8480, "TextIcon"), "composerCounter") : null,
+            radioGroup(ui, "limit", "Message limit", "composerCounterLimit", on, [[2000, "2000 characters", "Discord's normal limit.", rowIcon(8480, "TextIcon")], [4000, "4000 characters", "The limit with Nitro.", rowIcon(8480, "TextIcon")]]),
+            Switch ? el(Group, {key:"always", title:tr("When to show it")}, switchRow(Switch, "composerCounterAlways", "Always while typing", "Off: the counter appears only when you are close to the limit (80% and up).")) : null,
+            footnote("how", "The counter sits above the right corner of the message box.")]);
+    }
+
+    // ---- Persistent drafts: Discord keeps a draft for each chat, but it can be lost (a crash, the app killed, a chat
+    // reopened). This keeps its own copy of what you type, per chat, and puts it back when the box comes up empty.
+    const pd = {map:null, stamp:null, ch:null, changedAt:0, text:"", timer:undefined, restored:null};
+    function pdText(value) {
+        let raw = null;
+        try { raw = typeof value === "string" ? JSON.parse(value) : null; } catch (_) {}
+        if (!raw || typeof raw !== "object" || Array.isArray(raw)) return undefined;
+        const out = {};
+        Object.keys(raw).slice(0, PD_MAX).forEach(id => {
+            const item = raw[id];
+            if (/^\d{5,25}$/.test(id) && item && typeof item.t === "string" && item.t && Number.isFinite(item.at)) out[id] = {t:item.t.slice(0, PD_TEXT_MAX), at:item.at};
+        });
+        return JSON.stringify(out);
+    }
+    function pdLoad() {
+        if (!pd.map || pd.stamp !== settings.persistentDraftsData) {
+            let raw = {};
+            try { raw = JSON.parse(settings.persistentDraftsData) || {}; } catch (_) {}
+            pd.map = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {}; pd.stamp = settings.persistentDraftsData;
+        }
+        return pd.map;
+    }
+    function pdFlush() {
+        pd.timer = undefined;
+        try {
+            const map = pdLoad(), now = Date.now(), next = {};
+            Object.keys(map).filter(id => map[id] && typeof map[id].t === "string" && map[id].t && now - map[id].at < PD_DAYS * 86400000)
+                .sort((a, b) => map[b].at - map[a].at).slice(0, PD_MAX).forEach(id => { next[id] = map[id]; });
+            pd.map = next;
+            const text = JSON.stringify(next);
+            if (text !== settings.persistentDraftsData && setSetting("persistentDraftsData", text)) pd.stamp = text;
+        } catch (_) {}
+    }
+    function pdSelection(event) {
+        const e = event && event.nativeEvent;
+        if (!e || typeof e.text !== "string" || !enabled("persistentDrafts")) return;
+        const ch = selectedChannelId(), now = Date.now();
+        if (!ch) return;
+        if (ch !== pd.ch) { pd.ch = ch; pd.changedAt = now; pd.text = ""; }
+        // The first moments of a chat are Discord filling the box, not you typing.
+        if (now - pd.changedAt < 500) return;
+        pd.text = e.text;
+        const map = pdLoad();
+        if (e.text.trim()) map[ch] = {t:e.text.slice(0, PD_TEXT_MAX), at:now}; else delete map[ch];
+        if (pd.timer === undefined) pd.timer = later(pdFlush, 1500, false);
+    }
+    function persistentDraftsProps(props) {
+        if (!props || !enabled("persistentDrafts")) return props;
+        return Object.assign({}, props, {onSelectionOrTextChange:mdBarWrap(props.onSelectionOrTextChange, pdSelection, "drafts")});
+    }
+    // Puts the saved draft back, unless Discord still has its own or you have already typed something.
+    function pdRestore(ch) {
+        try {
+            if (!enabled("persistentDrafts") || pd.restored === ch) return;
+            const saved = pdLoad()[ch];
+            if (!saved || !saved.t || Date.now() - saved.at > PD_DAYS * 86400000) { pd.restored = ch; return; }
+            const api = mdBar.api;
+            if (!api || typeof api.replaceRange !== "function") return;
+            const store = inspectedExport(7510, "default"), types = inspectedExport(7510, "DraftType");
+            let own = "";
+            try {
+                const kind = types && types.ChannelMessage !== undefined ? types.ChannelMessage : 0, value = store && typeof store.getDraft === "function" ? store.getDraft(ch, kind) : "";
+                own = typeof value === "string" ? value : "";
+            } catch (_) {}
+            pd.restored = ch;
+            if (own.trim() || pd.text.trim() || mdBar.text.trim()) return;
+            api.replaceRange({location:0, length:0, text:saved.t});
+            mdBar.text = saved.t; mdBar.start = mdBar.end = saved.t.length;
+            if (settings.debugLog) dlog("I", "drafts", "put a saved draft back");
+        } catch (_) {}
+    }
+    function DraftKeeper() {
+        const ch = selectedChannelId();
+        React.useEffect(() => {
+            if (!enabled("persistentDrafts") || !ch) return undefined;
+            if (pd.ch !== ch) { pd.ch = ch; pd.changedAt = Date.now(); pd.text = ""; pd.restored = null; }
+            const first = later(() => pdRestore(ch), 900, false), second = later(() => pdRestore(ch), 2400, false);
+            return () => { if (typeof global.clearTimeout === "function") { global.clearTimeout(first); global.clearTimeout(second); } };
+        }, [ch]);
+        return null;
+    }
+
+    // ---- User timezones: Discord doesn't share where someone is, so you set a UTC offset for a person and Venus shows their time
+    // when you hold one of their messages, and in this plugin's list.
+    const TZ_ZONES = [[-660, "Samoa"], [-600, "Hawaii"], [-540, "Alaska"], [-480, "Los Angeles, Vancouver"], [-420, "Denver, Phoenix"], [-360, "Chicago, Mexico City"],
+        [-300, "New York, Toronto, Bogota"], [-240, "Santiago, Caracas"], [-210, "Newfoundland"], [-180, "Sao Paulo, Buenos Aires"], [-120, ""], [-60, "Azores"],
+        [0, "London, Lisbon, Accra"], [60, "Paris, Berlin, Lagos"], [120, "Cairo, Athens, Johannesburg"], [180, "Baghdad, Riyadh, Istanbul, Moscow"], [210, "Tehran"],
+        [240, "Dubai, Baku"], [270, "Kabul"], [300, "Karachi, Tashkent"], [330, "India"], [345, "Nepal"], [360, "Dhaka, Almaty"], [390, "Yangon"], [420, "Bangkok, Jakarta"],
+        [480, "Beijing, Singapore, Manila"], [540, "Tokyo, Seoul"], [570, "Adelaide"], [600, "Sydney, Vladivostok"], [660, "Solomon Islands"], [720, "Auckland, Fiji"],
+        [780, "Tonga"], [840, ""]];
+    const TZ_SHEET = "VenusTimezone";
+    function tzUtcLabel(min) {
+        const a = Math.abs(min), h = Math.floor(a / 60), m = a % 60;
+        return "UTC" + (min < 0 ? "-" : "+") + h + (m ? ":" + tsPad(m) : "");
+    }
+    function tzZoneLabel(min) {
+        const hit = TZ_ZONES.find(zone => zone[0] === min);
+        return tzUtcLabel(min) + (hit && hit[1] ? " · " + hit[1] : "");
+    }
+    function tzText(value) {
+        let raw = null;
+        try { raw = typeof value === "string" ? JSON.parse(value) : null; } catch (_) {}
+        if (!raw || typeof raw !== "object" || Array.isArray(raw)) return undefined;
+        const out = {};
+        Object.keys(raw).slice(0, TZ_MAX).forEach(id => {
+            const item = raw[id];
+            if (/^\d{5,25}$/.test(id) && item && Number.isInteger(item.o) && item.o >= -840 && item.o <= 840 && item.o % 15 === 0)
+                out[id] = {o:item.o, n:typeof item.n === "string" ? item.n.replace(/\s+/g, " ").trim().slice(0, 40) : ""};
+        });
+        return JSON.stringify(out);
+    }
+    const tzCache = {text:null, map:{}};
+    function tzMap() {
+        if (tzCache.text !== settings.userTimezonesList) {
+            let map = {};
+            try { map = JSON.parse(settings.userTimezonesList) || {}; } catch (_) {}
+            tzCache.text = settings.userTimezonesList; tzCache.map = map && typeof map === "object" && !Array.isArray(map) ? map : {};
+        }
+        return tzCache.map;
+    }
+    // Their time now, as "21:45", with "Tomorrow" or "Yesterday" when their day isn't yours.
+    function tzClock(min) {
+        const now = Date.now(), d = new Date(now + min * 60000);
+        const theirDay = Math.floor((now + min * 60000) / 86400000), myDay = Math.floor((now - new Date(now).getTimezoneOffset() * 60000) / 86400000);
+        const text = tsPad(d.getUTCHours()) + ":" + tsPad(d.getUTCMinutes());
+        return theirDay > myDay ? text + " · " + tr("Tomorrow") : theirDay < myDay ? text + " · " + tr("Yesterday") : text;
+    }
+    function tzName(user) { return user ? String(user.nick || user.globalName || user.global_name || user.username || "").slice(0, 40) : ""; }
+    function tzSet(id, name, min) {
+        const map = Object.assign({}, tzMap());
+        if (min === null) delete map[id]; else map[id] = {o:min, n:name};
+        return nbSave("userTimezonesList", map);
+    }
+    function tzOpen(id, name) {
+        const ui = reviewUI();
+        if (!enabled("userTimezones") || !React || !RN || typeof ui.showSheet !== "function") return;
+        try { ui.showSheet({key:TZ_SHEET, content:el(TimezoneSheet, {id, name}), stackingBehavior:"stack"}); } catch (_) {}
+    }
+    function tzSheetRow(orig, self, args) {
+        const tree = orig.apply(self, args), props = args[0], message = props && props.message;
+        if (!enabled("userTimezones") || !React || !tree || !message || !message.author || !message.author.id) return tree;
+        const author = message.author, entry = tzMap()[author.id];
+        const label = entry ? tr("Their time: {time}", {time:tzClock(entry.o)}) : tr("Set timezone");
+        return sheetAddRow(tree, props, "venus-user-timezone", label, venusIcon(14205, "UserClockIcon"), () => tzOpen(author.id, tzName(author)));
+    }
+    function TimezoneSheet(props) {
+        useSettings("userTimezones");
+        const ui = reviewUI(), Group = ui.TableRowGroup || RN.View, Row = ui.TableRow;
+        const [query, setQuery] = React.useState("");
+        if (!React || !RN) return null;
+        const close = () => hideReviewSheet(ui, TZ_SHEET), entry = tzMap()[props.id];
+        const pick = min => {
+            if (!tzSet(props.id, props.name || (entry && entry.n) || "", min)) return;
+            haptic("SELECTION"); reviewToast(ui, min === null ? "Timezone removed" : "Timezone saved", venusIcon(7144, "CircleCheckIcon")); close();
+        };
+        const mine = -new Date().getTimezoneOffset();
+        const q = query.trim().toLowerCase();
+        const zones = TZ_ZONES.filter(zone => !q || tzZoneLabel(zone[0]).toLowerCase().indexOf(q) >= 0);
+        const body = el(RN.View, {style:{paddingHorizontal:12, paddingBottom:24, gap:20}},
+            entry ? footnote("now", tr("Their time now: {time}", {time:tzClock(entry.o)}) + " (" + tzUtcLabel(entry.o) + ")") : footnote("none", "No timezone set for this person yet."),
+            Row ? el(Group, {key:"quick"},
+                el(Row, {key:"same", label:tr("Same as mine"), subLabel:tzUtcLabel(mine), icon:rowIcon(14205, "UserClockIcon"), onPress:() => pick(mine)}),
+                entry ? el(Row, {key:"remove", label:tr("Remove timezone"), icon:rowIcon(5148, "TrashIcon"), variant:"danger", onPress:() => pick(null)}) : null) : null,
+            el(RN.View, {key:"search", style:{paddingHorizontal:4}}, rtrField(ui, "q", query, setQuery, tr("Search a city or UTC+3"), 40)),
+            Row ? el(Group, {key:"zones", title:tr("Time zone")}, zones.map(zone => el(Row, {key:String(zone[0]), label:tzZoneLabel(zone[0]), icon:entry && entry.o === zone[0] ? rowIcon(7144, "CircleCheckIcon") : rowIcon(14205, "UserClockIcon"), onPress:() => pick(zone[0])}))) : null);
+        return serverEditScroll(ui, ui.Header ? el(ui.Header, {title:props.name || tr("Timezone"), trailing:ui.Close ? el(ui.Close, {onPress:close}) : undefined}) : undefined, body);
+    }
+    function UserTimezonesSettings() {
+        useSettings("userTimezones"); useSettings("userTimezonesList");
+        const ui = reviewUI();
+        if (!React || !RN) return null;
+        const on = enabled("userTimezones"), Group = ui.TableRowGroup || RN.View, Row = ui.TableRow, map = tzMap();
+        const ids = Object.keys(map).sort((a, b) => (map[a].o - map[b].o) || String(map[a].n).localeCompare(String(map[b].n)));
+        const rows = Row ? ids.map(id => el(Row, {key:id, label:map[id].n || id, subLabel:tzClock(map[id].o) + " · " + tzUtcLabel(map[id].o), icon:rowIcon(14205, "UserClockIcon"), onPress:() => { haptic("SELECTION"); tzOpen(id, map[id].n); }})) : [];
+        return settingsBody(ui, [
+            !on ? offCard("status", venusIcon(14205, "UserClockIcon"), "userTimezones") : null,
+            rows.length ? el(Group, {key:"people", title:tr("People") + " (" + ids.length + ")"}, rows) : footnote("none", "Nobody yet. Hold a message and tap Set timezone."),
+            footnote("how", "Discord doesn't share where people are, so you set it yourself. Hold a message and tap Set timezone. The offset is fixed: change it when their clocks change.")]);
+    }
+
+    // ---- Auto-mute new servers: a server you join is muted right away.
+    const ams = {dispatcher:null, seen:new Set()};
+    function amsInit(dispatcher) {
+        if (ams.dispatcher || !dispatcher || typeof dispatcher.subscribe !== "function") return;
+        ams.dispatcher = dispatcher;
+        dispatcher.subscribe("GUILD_CREATE", amsGuild);
+    }
+    // GUILD_CREATE also comes for every server at startup and on reconnect, so only a server you joined in the last two
+    // minutes counts as new.
+    function amsGuild(event) {
+        try {
+            if (!enabled("autoMuteNewServers")) return;
+            const guild = event && (event.guild || event), id = guild && guild.id;
+            if (!id || ams.seen.has(id)) return;
+            const joined = guild.joined_at || guild.joinedAt, at = joined ? new Date(joined).getTime() : NaN;
+            if (!Number.isFinite(at) || Date.now() - at > 120000 || at - Date.now() > 300000) return;
+            ams.seen.add(id);
+            later(() => amsMute(id), 1500);
+        } catch (_) {}
+    }
+    function amsMute(id) {
+        try {
+            const config = {muted:true, mute_config:{selected_time_window:-1, end_time:null}};
+            const actions = inspectedExport(7086, "default"), manager = inspectedExport(7083, "default");
+            if (actions && typeof actions.updateGuildNotificationSettings === "function") actions.updateGuildNotificationSettings(id, config);
+            else if (manager && typeof manager.saveUserGuildSettings === "function") manager.saveUserGuildSettings(id, config);
+            else return;
+            reviewToast(reviewUI(), "Muted the server you just joined", venusIcon(7144, "CircleCheckIcon"));
+        } catch (_) {}
     }
     // Platform spoof: the gateway sign-in (IDENTIFY) carries the client's properties, and Discord decides from them whether
     // you show as mobile, desktop or web. GatewaySocketSingleton (14713) builds the sign-in with socket.handleIdentify.
@@ -27360,6 +27828,7 @@
                 if (features.viewRaw) exports = hookComponent(exports, viewRawMessageSheet);
                 if (features.quoteSelection) exports = hookComponent(exports, qsSheetRow);
                 if (features.dialectSlang) exports = hookComponent(exports, dseSheetRow);
+                if (features.userTimezones) exports = hookComponent(exports, tzSheetRow);
                 return features.bulkDelete ? hookComponent(exports, bulkDeleteSheet) : exports;
             case 9561: return features.splitMessages ? maxLengthModule(exports) : exports;
             case 17538: return (features.youBarSettings || features.accountSwitcher) ? hookComponent(exports, youBarButtons) : exports;
@@ -27367,7 +27836,7 @@
             case 1266: if (features.pastelize) pastelHash = typeof exports === "function" ? exports : exports.default; return exports;
             case 2128: if (features.pastelize) guildMembers = exports.default; if (features.timeoutDuration && exports && exports.default) timeoutTag.members = exports.default; return exports;
             case 8013:
-                if ((features.pastelize || features.noDelete || features.translate || features.messageHighlight || features.bulkDelete || features.textReplace || features.staffTag || features.timeoutDuration || features.voiceDownload || features.localEdit || features.dialectSlang) && exports.default && exports.default.prototype)
+                if ((features.pastelize || features.noDelete || features.translate || features.messageHighlight || features.bulkDelete || features.textReplace || features.staffTag || features.timeoutDuration || features.voiceDownload || features.localEdit || features.dialectSlang || features.wordFilter) && exports.default && exports.default.prototype)
                     hookExport(exports.default.prototype, "generate", messageRow);
                 return exports;
             case 5207: if (features.platformIndicators || features.userNotif || features.radialStatus) { presenceStore = exports.default; if (features.userNotif) userNotifSeedStatuses(); } return exports;
@@ -27537,15 +28006,15 @@
             case 13422: return features.guildLurk ? hookComponent(exports, invitePreviewDetails) : exports;
             case 7290: return features.silentLeave && exports && exports.default ? replaceValue(exports, "default", hookExport(exports.default, "closePrivateChannel", silentLeaveClose)) : exports;
             case 12337: {
-                if ((features.clickableMentions || features.markdownBar || features.quickReplies || features.quoteSelection || features.autoTranslateOutgoing) && exports && exports.default) exports = replaceValue(exports, "default", propsComponent(exports.default, chatInputProps));
+                if ((features.clickableMentions || features.markdownBar || features.timestampBuilder || features.composerCounter || features.persistentDrafts || features.quickReplies || features.quoteSelection || features.autoTranslateOutgoing) && exports && exports.default) exports = replaceValue(exports, "default", propsComponent(exports.default, chatInputProps));
                 return features.expandBar && exports && typeof exports.default === "function" ? replaceValue(exports, "default", expandBarWrap(exports.default)) : exports;
             }
             case 12338: return features.expandBar ? expandBarHeights(exports) : exports;
             case 12887: return features.expandBar ? hookExport(exports, "default", expandBarHeightHook) : exports;
-            case 12848: return features.markdownBar || features.quickReplies || features.quoteSelection || features.autoTranslateOutgoing ? hookExport(exports, "default", markdownBarRefs) : exports;
+            case 12848: return features.markdownBar || features.timestampBuilder || features.composerCounter || features.persistentDrafts || features.quickReplies || features.quoteSelection || features.autoTranslateOutgoing ? hookExport(exports, "default", markdownBarRefs) : exports;
             case 12818:
                 if (features.expandBar) exports = hookComponent(exports, expandBarPill);
-                return features.markdownBar ? hookComponent(exports, markdownBarChatInput) : exports;
+                return features.markdownBar || features.timestampBuilder || features.composerCounter || features.persistentDrafts ? hookComponent(exports, markdownBarChatInput) : exports;
             case 7293: return features.removedAlerts ? hookRemovedMine(exports, ["removeFriend", "removeRelationship"]) : exports;
             case 6377: return features.removedAlerts ? hookRemovedMine(exports, ["deleteGuild"]) : exports;
             case 8910: return features.removedAlerts ? hookRemovedMine(exports, ["leaveGuild", "deleteGuild"]) : exports;
@@ -27554,6 +28023,7 @@
                 if (features.removedAlerts && exports && exports.default) removedInit(exports.default);
                 if (features.hideBlocked && exports && exports.default) hideBlockedInit(exports.default);
                 if (features.requestFilter && exports && exports.default) rfInit(exports.default);
+                if (features.autoMuteNewServers && exports && exports.default) amsInit(exports.default);
                 if (features.translate && exports && exports.default) translateInit(exports.default);
                 if (features.validUser && exports && exports.default) validInit(exports.default);
                 if (features.quests) questsInit(exports.default);
