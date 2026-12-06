@@ -558,7 +558,7 @@
             settings.readAllMode = value; dirty.add(key); save(); notify(key); return true;
         }
         // Showmeyourname: the order of the four names and how many to show are text settings, not switches.
-        if (key === "showMeYourNameOrder" || key === "showMeYourNameMode" || key === "showMeYourNameCustom" || key === "customStatusPresetsList" || key === "dmCategoriesList" || key === "textReplaceRules" || key === "radialStatusColors" || key === "chatExportPrefs" || key === "customRpcList" || key === "quickRepliesList" || key === "requestFilterLog" || key === "requestFilterMinMutual" || key === "requestFilterMinAge" || key === "requestFilterAction" || key === "autoTranslateOutgoingRules" || key === "autoTranslateOutgoingKey" || key === "autoTranslateOutgoingUrl" || key === "autoTranslateOutgoingLanguage" || key === "autoTranslateOutgoingProvider" || key === "dialectSlangCustom" || key === "dialectSlangLanguage" || key === "dialectSlangProvider" || key === "wordFilterWords" || key === "persistentDraftsData" || key === "userTimezonesList") {
+        if (key === "showMeYourNameOrder" || key === "showMeYourNameMode" || key === "showMeYourNameCustom" || key === "customStatusPresetsList" || key === "dmCategoriesList" || key === "textReplaceRules" || key === "radialStatusColors" || key === "chatExportPrefs" || key === "customRpcList" || key === "quickRepliesList" || key === "requestFilterLog" || key === "requestFilterMinMutual" || key === "requestFilterMinAge" || key === "requestFilterAction" || key === "autoTranslateOutgoingRules" || key === "autoTranslateOutgoingKey" || key === "autoTranslateOutgoingUrl" || key === "autoTranslateOutgoingLanguage" || key === "autoTranslateOutgoingProvider" || key === "dialectSlangCustom" || key === "dialectSlangLanguage" || key === "dialectSlangProvider" || key === "wordFilterMode" || key === "wordFilterWords" || key === "persistentDraftsData" || key === "userTimezonesList") {
             const clean = acceptedSetting(key, value);
             if (clean === undefined) return false;
             if (settings[key] === clean && status.storage !== "loading" && status.storage !== "waiting") return true;
@@ -767,6 +767,7 @@
         if (features.messageHighlight && key === "messageHighlight") later(messageHighlightRedraw, 0);
         if (features.hideBlocked && featureFor(key) === "hideBlocked") hideBlockedChanged();
         if (features.staffTag && featureFor(key) === "staffTag") later(staffTagChanged, 0);
+        if (features.wordFilter && featureFor(key) === "wordFilter") { wfCache.text = null; later(staffTagChanged, 0); }
         if (features.bulkDelete && key === "bulkDelete" && !value) bulkDeleteCancel();
         if (features.bulkDelete && (key === "bulkDeleteIncludeCached" || key === "noDelete") && bulkDelete.active) { bulkDeletePruneKept(); bulkDeleteRedrawAll(); }
         if (features.experiments && key === "experiments") { if (value) experimentsEnable(); else if (experiments.unlocked && !backup.restoring) later(experimentsAskReopen, 0); }
@@ -25695,7 +25696,7 @@
         const Press = RN.Pressable, Scroll = RN.ScrollView;
         if (!Press || !Scroll) return null;
         const buttons = enabled("markdownBar") ? MD_BUTTONS.slice() : [];
-        if (enabled("timestampBuilder")) { if (buttons.length) buttons.push(null); buttons.push(TS_BUTTON); }
+        if (enabled("timestampBuilder")) { if (buttons.length) buttons.unshift(TS_BUTTON, null); else buttons.push(TS_BUTTON); }
         const items = buttons.map((button, index) => button ?
             el(Press, {key:button.id, onPress:() => mdBarRun(button), accessibilityRole:"button", style:state => [s.button, state && state.pressed ? s.pressed : null]},
                 el(RN.Text, {style:[s.label, button.text]}, button.label)) :
@@ -25811,7 +25812,7 @@
                 el(RN.View, {style:{paddingHorizontal:4}}, rtrField(ui, "input", draft, setDraft, tr("Word or phrase"), WF_WORD_MAX)),
                 Row ? el(Group, {key:"addGroup"}, el(Row, {key:"addRow", label:tr("Add to the list"), icon:rowIcon(10621, "PlusLargeIcon"), disabled:!on || !draft.trim(), onPress:add})) : null),
             rows.length ? el(Group, {key:"list", title:tr("Filtered words") + " (" + list.length + ")"}, rows) : footnote("none", "No words yet."),
-            footnote("how", "Tap a word to remove it. Arabic spellings are matched together (hamza, ta marbuta, diacritics). Messages already on screen change when you reopen the chat.")]);
+            footnote("how", "Tap a word to remove it. Arabic spellings are matched together (hamza, ta marbuta, diacritics). Changes apply to the open chat right away.")]);
     }
 
     // ---- Timestamp builder: a clock button on the message bar. Pick a date and time, pick a format, and <t:UNIX:F> goes into the
