@@ -1956,7 +1956,7 @@
     "Tap a preset to use it. Hold one to remove it. Hold Save to keep this status.": "اضغط على قالب حتى تستخدمه. اضغط مطولاً حتى تحذفه. اضغط مطولاً على Save حتى تحفظ هاي الحالة.",
     "Tap a row to copy the person's ID. The last 100 are kept.": "اضغط على صف حتى تنسخ الـ ID. ينحفظ آخر 100.",
     "Tap a site to pick its service, post style, translation and tracking.": "اضغط على موقع لاختيار خدمته وشكل المنشور والترجمة والتتبع.",
-    "Tap a word to remove it. Arabic spellings are matched together (hamza, ta marbuta, diacritics). Messages already on screen change when you reopen the chat.": "اضغط على كلمة حتى تحذفها. الإملاءات العربية تنطابق مع بعض (الهمزة، التاء المربوطة، التشكيل). الرسائل الظاهرة هسه تتغير لما تعيد فتح المحادثة.",
+    "Tap a word to remove it. Arabic spellings are matched together (hamza, ta marbuta, diacritics). Changes apply to the open chat right away.": "اضغط على كلمة حتى تحذفها. الإملاءات العربية تنطابق مع بعض (الهمزة، التاء المربوطة، التشكيل). التغييرات تنطبق على المحادثة المفتوحة مباشرة.",
     "Tap an @mention in the message bar to see who it is.": "اضغط على إشارة @ في شريط الرسالة لمعرفة من هو.",
     "Tap any icon pack below to try it live.": "اضغط على أي حزمة أيقونات أدناه لتجربتها مباشرة.",
     "Tap gestures": "إيماءات النقر",
