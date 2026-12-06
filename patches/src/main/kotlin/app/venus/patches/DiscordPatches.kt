@@ -76,7 +76,7 @@ private val runtimeAssets = rawResourcePatch {
             "{picker:$pickerSelected,voice:$voiceSelected,copyBios:$copyBiosSelected," +
                 "favouriteAnything:$favouriteAnythingSelected,freeNitro:$freeNitroSelected," +
                 listOf("noTyping", "quickDelete", "noDelete", "jumpToTop", "hiddenChannels", "pastelize", "platformIndicators", "reviewDB", "readAll", "quests", "badges", "systemFont",
-                    "systemEmoji", "gestures", "validUser", "youBarSettings", "splitMessages", "translate", "userNotif", "accountSwitcher", "appIcons", "nitroThemes", "customThemes", "materialYou", "iconPacks", "messageHighlight", "serverInfo", "serverEdit", "fixEmbeds", "tenorGifs", "hideBlocked", "bulkDelete", "experiments", "cleanChannels", "noHandsfree", "voiceOptions", "anonFiles", "staffTag", "removedAlerts", "fullImages", "hideAnything", "alwaysTrust", "noConfirmPin", "clickableMentions", "expandBar", "quietReplies", "silentLeave", "guildLurk", "compressUploads", "timeoutDuration", "dndBanners", "landscapeFull", "voiceDownload", "cloneExpressions", "listenAlong", "silentEdit", "silentDelete", "localEdit", "hypeSquad", "customIdle", "mutualGroupDMs", "fastDeleteChannels", "pauseInvites", "platformSpoof", "backgroundMedia", "voiceSpeed", "viewRaw", "fakeDeafen", "showPerms", "markdownBar", "showMeYourName", "betterRoleContext", "customStatusPresets", "textReplace", "quickReplies", "channelPermissions", "quoteSelection", "requestFilter", "autoTranslateOutgoing", "dialectSlang", "customRpc", "radialStatus", "chatExport", "restartButton", "showToken", "dmCategories")
+                    "systemEmoji", "gestures", "validUser", "youBarSettings", "splitMessages", "translate", "userNotif", "accountSwitcher", "appIcons", "nitroThemes", "customThemes", "materialYou", "iconPacks", "messageHighlight", "serverInfo", "serverEdit", "fixEmbeds", "tenorGifs", "hideBlocked", "bulkDelete", "experiments", "cleanChannels", "noHandsfree", "voiceOptions", "anonFiles", "staffTag", "removedAlerts", "fullImages", "hideAnything", "alwaysTrust", "noConfirmPin", "clickableMentions", "expandBar", "quietReplies", "silentLeave", "guildLurk", "compressUploads", "timeoutDuration", "dndBanners", "landscapeFull", "voiceDownload", "cloneExpressions", "listenAlong", "silentEdit", "silentDelete", "localEdit", "hypeSquad", "customIdle", "mutualGroupDMs", "fastDeleteChannels", "pauseInvites", "platformSpoof", "backgroundMedia", "voiceSpeed", "viewRaw", "fakeDeafen", "showPerms", "markdownBar", "showMeYourName", "betterRoleContext", "customStatusPresets", "textReplace", "quickReplies", "channelPermissions", "quoteSelection", "requestFilter", "autoTranslateOutgoing", "dialectSlang", "wordFilter", "timestampBuilder", "composerCounter", "persistentDrafts", "userTimezones", "autoMuteNewServers", "customRpc", "radialStatus", "chatExport", "restartButton", "showToken", "dmCategories")
                     .joinToString(",") { "$it:${it in additionalSelections}" } + "}"
         )
         asset.writeText(selected)
@@ -418,7 +418,7 @@ val betterRoleContext = bundledPlugin("betterRoleContext", "Better role menu",
     "Hold a role on a profile to copy its color or open its icon.")
 
 @Suppress("unused")
-val showMeYourName = bundledPlugin("showMeYourName", "Showmeyourname",
+val showMeYourName = bundledPlugin("showMeYourName", "Custom nickname",
     "Choose which name you see for everyone: username, display name, friend nickname or server nickname, and where.")
 
 @Suppress("unused")
@@ -616,6 +616,30 @@ internal fun requireUnpatched(method: app.morphe.patcher.util.proxy.mutableTypes
 }
 
 // Each feature is its own selectable patch, bundled offline in the Venus runtime.
+@Suppress("unused")
+val wordFilter = bundledPlugin("wordFilter", "Word filter",
+    "Blur or hide messages that contain words you choose.")
+
+@Suppress("unused")
+val timestampBuilder = bundledPlugin("timestampBuilder", "Timestamp builder",
+    "A clock button on the message bar. Pick a date and time and it is inserted so everyone sees it in their own time.")
+
+@Suppress("unused")
+val composerCounter = bundledPlugin("composerCounter", "Character counter",
+    "Shows how many characters you typed, above the message box.")
+
+@Suppress("unused")
+val persistentDrafts = bundledPlugin("persistentDrafts", "Keep unsent drafts",
+    "Saves what you type in each chat and puts it back if Discord lost it.")
+
+@Suppress("unused")
+val userTimezones = bundledPlugin("userTimezones", "User time zones",
+    "Set a person's time zone and see their local time when you hold their message.")
+
+@Suppress("unused")
+val autoMuteNewServers = bundledPlugin("autoMuteNewServers", "Mute new servers",
+    "Every server you join is muted right away.")
+
 private fun bundledPlugin(key: String, title: String, summary: String) = rawResourcePatch(
     name = title,
     description = summary
