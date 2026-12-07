@@ -24,6 +24,21 @@ object BulkDeleteDrawer {
         strokeJoin = Paint.Join.ROUND
     }
     private val checkPath = Path()
+    @Volatile private var cachedDensity = 0f
+    @Volatile private var cachedGutterPx = 0
+
+    @JvmStatic
+    fun gutterWidthPx(view: View, dimenId: Int, mult: Int): Int {
+        if (mult <= 0) return 0
+        val density = view.resources.displayMetrics.density
+        var base = cachedGutterPx
+        if (base <= 0 || cachedDensity != density) {
+            base = view.resources.getDimensionPixelSize(dimenId)
+            cachedDensity = density
+            cachedGutterPx = base
+        }
+        return base * mult
+    }
 
     @JvmStatic
     fun drawCircle(canvas: Canvas, child: View, code: Int): Int {
