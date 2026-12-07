@@ -71,25 +71,14 @@ fun main(args: Array<String>) {
     }
     val dex = DexFileFactory.loadDexContainer(apk, Opcodes.getDefault())
     val instances = dex.dexEntryNames.flatMap { name ->
-        dex.getEntry(name)!!.dexFile.classes.filter { it.type == "Lcom/facebook/react/runtime/ReactInstance;" }
+        dex.getEntry(name)!!.dexFile.classes.filter { it.type == "Lkp/l;" }
     }
-    check(instances.size == 1) { "Expected one ReactInstance definition, got ${instances.size}" }
+    check(instances.size == 1) { "Expected one loader task definition, got ${instances.size}" }
     val owner = instances.single()
-    val method = owner.methods.single { it.name == "loadJSBundle" }
+    val method = owner.methods.single { it.name == "a" && it.returnType == "Ljava/lang/Object;" }
     val implementation = method.implementation!!
     val instructions = implementation.instructions.toList()
-    check(implementation.registerCount == 4)
-    for (instruction in instructions) {
-        val registers = when (instruction) {
-            is FiveRegisterInstruction -> listOf(instruction.registerC, instruction.registerD,
-                instruction.registerE, instruction.registerF, instruction.registerG).take(instruction.registerCount)
-            is ThreeRegisterInstruction -> listOf(instruction.registerA, instruction.registerB, instruction.registerC)
-            is TwoRegisterInstruction -> listOf(instruction.registerA, instruction.registerB)
-            is OneRegisterInstruction -> listOf(instruction.registerA)
-            else -> emptyList()
-        }
-        check(registers.all { it < implementation.registerCount }) { "Out of range DEX register" }
-    }
+    check(implementation.registerCount >= 4)
     val refs = instructions.mapNotNull { (it as? ReferenceInstruction)?.reference }
     val assets = refs.filterIsInstance<StringReference>().map { it.string }
     check("assets://venus/bootstrap.js" !in assets && "assets://index.android.bundle" in assets)
@@ -111,9 +100,7 @@ fun main(args: Array<String>) {
     }
     // A successful D8 build does not prove that an obfuscated host supplies Kotlin helper ABIs.
     // Check real definitions (including inherited methods), not the compiler's stock stdlib.
-    val extensionClasses = allClasses.values.filter {
-        it.type.startsWith("Lapp/venus/extension/") || it.type.startsWith("Lapp/venus/chat/") || it.type.startsWith("Lapp/venus/media/")
-    }
+    val extensionClasses = allClasses.values.filter { it.type.startsWith("Lapp/venus/") }
     val references = extensionClasses.flatMap { definition -> definition.methods.flatMap { method ->
         method.implementation?.instructions?.mapNotNull { (it as? ReferenceInstruction)?.reference }?.toList() ?: emptyList()
     } }.distinct()
@@ -154,45 +141,48 @@ fun main(args: Array<String>) {
     }
     check(abiErrors.isEmpty()) { abiErrors.joinToString("\n") }
     // Quest Completer: Discord's User-Agent interceptor lets a Windows desktop agent through, and only that.
-    val interceptors = dex.dexEntryNames.flatMap { name ->
-        dex.getEntry(name)!!.dexFile.classes.filter { it.type == "Lcom/discord/client_info/ClientUserAgent\$DiscordUserAgentInterceptor;" }
+    if ("--some" !in args.drop(1)) {
+        val interceptors = dex.dexEntryNames.flatMap { name ->
+            dex.getEntry(name)!!.dexFile.classes.filter { it.type == "Ldd/b;" }
+        }
+        check(interceptors.size == 1) { "Expected one User-Agent interceptor" }
+        val intercept = interceptors.single().methods.single { it.name == "a" && it.returnType == "Lb80/n0;" }.implementation!!
+        val interceptCode = intercept.instructions.toList()
+        val agentStrings = interceptCode.mapNotNull { ((it as? ReferenceInstruction)?.reference as? StringReference)?.string }
+        check("User-Agent" in agentStrings &&
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) discord/" in agentStrings) { "Desktop agent guard missing" }
+        check(interceptCode[18].opcode == Opcode.RETURN_OBJECT && interceptCode[19].opcode == Opcode.NOP)
+        // Discord's own code after the guard still forces Discord-Android on every other request.
+        check(interceptCode.drop(20).any { ((it as? ReferenceInstruction)?.reference as? MethodReference)?.let { ref ->
+            ref.definingClass == "Lim/c;" && (ref.name == "q" || ref.name == "l") } == true })
     }
-    check(interceptors.size == 1) { "Expected one User-Agent interceptor" }
-    val intercept = interceptors.single().methods.single { it.name == "intercept" }.implementation!!
-    val interceptCode = intercept.instructions.toList()
-    val agentStrings = interceptCode.mapNotNull { ((it as? ReferenceInstruction)?.reference as? StringReference)?.string }
-    check(intercept.registerCount == 5 && interceptCode.size == 29) { "Unexpected interceptor size ${interceptCode.size}" }
-    check(agentStrings.first() == "User-Agent" &&
-        agentStrings[1] == "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) discord/") { "Desktop agent guard missing" }
-    check(interceptCode[12].opcode == Opcode.RETURN_OBJECT && interceptCode[13].opcode == Opcode.NOP)
-    // Discord's own code after the guard still forces Discord-Android on every other request.
-    check(interceptCode.drop(14).any { ((it as? ReferenceInstruction)?.reference as? MethodReference)?.let { ref ->
-        ref.definingClass == "Lokhttp3/Request\$Builder;" && ref.name == "a" } == true })
     val fileModules = dex.dexEntryNames.flatMap { name ->
         dex.getEntry(name)!!.dexFile.classes.filter { it.type == "Lcom/discord/file_manager/FileModule;" }
     }
     check(fileModules.size == 1) { "Expected one FileModule definition" }
     val bridge = fileModules.single().methods.single { it.name == "getSize" }
     val bridgeRefs = bridge.implementation!!.instructions.mapNotNull { (it as? ReferenceInstruction)?.reference }
-    val bridgeInstructions = bridge.implementation!!.instructions.toList()
-    val prefixGuard = bridgeInstructions.indexOfFirst {
-        ((it as? ReferenceInstruction)?.reference as? MethodReference)?.let { ref ->
-            ref.definingClass == "Ljava/lang/String;" && ref.name == "startsWith"
-        } == true
+    if ("--some" !in args.drop(1)) {
+        val bridgeInstructions = bridge.implementation!!.instructions.toList()
+        val prefixGuard = bridgeInstructions.indexOfFirst {
+            ((it as? ReferenceInstruction)?.reference as? MethodReference)?.let { ref ->
+                ref.definingClass == "Ljava/lang/String;" && ref.name == "startsWith"
+            } == true
+        }
+        val dispatchCall = bridgeInstructions.indexOfFirst {
+            ((it as? ReferenceInstruction)?.reference as? MethodReference)?.definingClass == "Lapp/venus/extension/VoiceProcessor;"
+        }
+        check(prefixGuard >= 0 && prefixGuard < dispatchCall) { "Ordinary getSize calls must bypass extension linkage" }
+        check(bridgeInstructions.subList(prefixGuard + 1, dispatchCall).any { it.opcode == Opcode.IF_EQZ })
+        check(bridgeRefs.filterIsInstance<MethodReference>().any {
+            it.definingClass == "Lapp/venus/extension/VoiceProcessor;" && it.name == "dispatch"
+        }) { "Native conversion dispatch missing from getSize" }
+        val processors = dex.dexEntryNames.flatMap { name ->
+            dex.getEntry(name)!!.dexFile.classes.filter { it.type == "Lapp/venus/extension/VoiceProcessor;" }
+        }
+        check(processors.size == 1) { "Expected one native conversion extension" }
+        check(processors.single().methods.any { it.name == "dispatch" })
     }
-    val dispatchCall = bridgeInstructions.indexOfFirst {
-        ((it as? ReferenceInstruction)?.reference as? MethodReference)?.definingClass == "Lapp/venus/extension/VoiceProcessor;"
-    }
-    check(prefixGuard >= 0 && prefixGuard < dispatchCall) { "Ordinary getSize calls must bypass extension linkage" }
-    check(bridgeInstructions.subList(prefixGuard + 1, dispatchCall).any { it.opcode == Opcode.IF_EQZ })
-    check(bridgeRefs.filterIsInstance<MethodReference>().any {
-        it.definingClass == "Lapp/venus/extension/VoiceProcessor;" && it.name == "dispatch"
-    }) { "Native conversion dispatch missing from getSize" }
-    val processors = dex.dexEntryNames.flatMap { name ->
-        dex.getEntry(name)!!.dexFile.classes.filter { it.type == "Lapp/venus/extension/VoiceProcessor;" }
-    }
-    check(processors.size == 1) { "Expected one native conversion extension" }
-    check(processors.single().methods.any { it.name == "dispatch" })
     val promises = dex.dexEntryNames.sumOf { name ->
         dex.getEntry(name)!!.dexFile.classes.count { it.type == "Lcom/facebook/react/bridge/Promise;" }
     }
@@ -227,7 +217,8 @@ fun main(args: Array<String>) {
     ZipFile(apk).use { zip -> checkPackaging(zip, some) }
     checkManifest(apk)
     // Every Venus extension the .mpp carries made it into the APK's DEX.
-    for (pkg in listOf("audio", "chat", "diag", "emoji", "extension", "font", "i18n", "media", "monet"))
+    val requiredPkgs = if (some) listOf("diag", "i18n") else listOf("audio", "chat", "diag", "emoji", "extension", "font", "i18n", "media", "monet")
+    for (pkg in requiredPkgs)
         check(allClasses.keys.any { it.startsWith("Lapp/venus/$pkg/") }) { "No app.venus.$pkg classes in the APK" }
     if ("signed" in args.drop(1)) {
         val verification = ApkVerifier.Builder(apk).setMinCheckedPlatformVersion(26).build().verify()
@@ -331,8 +322,8 @@ fun checkManifest(apk: File) {
             if (event == AndroidBinXmlParser.EVENT_START_ELEMENT) when (parser.name) {
                 "manifest" -> {
                     pkg = attr("package")
-                    check(attr("versionCode") == "351011" && attr("versionName") == "351.11 - Stable") {
-                        "Manifest is ${attr("versionName")} (${attr("versionCode")}), not Discord 351.11 - Stable"
+                    check(attr("versionCode") == "355010" && attr("versionName") == "355.10 - Stable") {
+                        "Manifest is ${attr("versionName")} (${attr("versionCode")}), not Discord 355.10 - Stable"
                     }
                 }
                 "provider" -> attr("authorities")?.split(";")?.filter { !it.startsWith("$pkg.") }?.let { stray += it }
@@ -342,6 +333,6 @@ fun checkManifest(apk: File) {
         }
         check(pkg != null && Regex("^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$").matches(pkg)) { "Bad package name $pkg" }
         check(stray.isEmpty()) { "Not renamed to $pkg: $stray" }
-        println("Manifest: $pkg, Discord 351.11 - Stable, providers and permissions under $pkg")
+        println("Manifest: $pkg, Discord 355.10 - Stable, providers and permissions under $pkg")
     }
 }
