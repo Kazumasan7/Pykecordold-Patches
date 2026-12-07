@@ -3,7 +3,7 @@ import sys, os, hashlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from hbc import Bundle
 
-# Each tuple is (module_path_or_None, function_id_in_351_11, function_name, promise)
+# Each tuple is (module_path_or_None, function_id_in_355_10, function_name, promise)
 # When porting to a new Discord build, pass --locate to resolve functions by (module_path, function_name)
 # automatically instead of hardcoded function IDs.
 G = {
@@ -31,7 +31,6 @@ G = {
         ('Clickstream.tsx', 42469, 'isClickstreamEnabled', False),
         ('ClickstreamExperiment.tsx', 42472, 'clickstreamExperimentEnabled', False),
         ('useTrackImpression.tsx', 50084, 'trackImpression', False),
-        ('useTrackImpression.tsx', 50085, 'useTrackImpression', False),
         ('useTrackImpression.tsx', 50086, 'useTrackImpression', False),
         ('modules/search/native/tracking/Tracking.tsx', 63072, 'trackSearchOpened', False),
         ('modules/search/native/tracking/Tracking.tsx', 63073, 'trackSearchStarted', False),
@@ -85,9 +84,9 @@ G = {
         ('trackHttpRequest.tsx', 80134, 'trackHttpRequest', False),
         ('JankSessionManager.android.tsx', 80619, '_initialize', False),
         ('JankSessionManager.android.tsx', 80622, 'deliverPendingSessions', False),
-        ('JankNavigationReporter.android.tsx', 80624, 'attach', False),
-        ('JankNavigationReporter.android.tsx', 80625, 'handleDispatch', False),
-        ('JankNavigationReporter.android.tsx', 80626, 'handleStateSettled', False),
+        ('JankNavigationReporter.native.tsx', 80624, 'attach', False),
+        ('JankNavigationReporter.native.tsx', 80625, 'handleDispatch', False),
+        ('JankNavigationReporter.native.tsx', 80626, 'handleStateSettled', False),
         ('JankStatsManager.android.tsx', 80633, 'handleAppStateUpdate', False),
         ('JankStatsManager.android.tsx', 80634, 'handleConnectionOpenSupplemental', False),
         ('JankStatsManager.android.tsx', 80635, 'scheduleReport', False),
@@ -98,8 +97,8 @@ G = {
         ('modules/libdiscore/timerUtils.tsx', 82493, 'setupLibdiscoreTimersMonitor', False),
     ],
     'crash': [
-        (None, 84727, 'send', True),
-        (None, 113271, 'send', True),
+        (None, 82539, 'send', True),
+        (None, 99234, 'send', True),
         ('SentryInitUtils.tsx', 24481, 'initSentry', False),
         ('addSentryBreadcrumb.native.tsx', 21453, 'addSentryBreadcrumb', False),
         ('SentryUtils.native.tsx', 24462, 'setUser', False),
@@ -125,8 +124,8 @@ def main():
     b = h.b
     path_to_mid = {}
     for mid, p in B.paths().items():
-        path_to_mid[p] = mid
-        path_to_mid[os.path.basename(p)] = mid
+        path_to_mid.setdefault(p, []).append(mid)
+        path_to_mid.setdefault(os.path.basename(p), []).append(mid)
 
     # Hermes deduplicates identical bytecode; a stub on a shared body also replaces the other functions (#93).
     owners = {}
@@ -136,18 +135,25 @@ def main():
     for g, ts in G.items():
         print(f"    val {g} = listOf(")
         for mod, i, n, p in ts:
-            if locate and mod and (i >= h.h['functionCount'] or h.fname(i) != n or not h.func(i)['expanded'] or (h.func(i)['flags'] & 0xc8 != 0)):
-                mid = path_to_mid.get(mod) or path_to_mid.get(os.path.basename(mod))
+            if locate and mod:
+                mids = path_to_mid.get(mod) or path_to_mid.get(os.path.basename(mod)) or []
+                mid = mids[0] if mids else None
+                valid = i < h.h['functionCount'] and h.fname(i) == n and (h.func(i)['flags'] & 0xc8 == 0)
                 if mid is not None:
-                    matches = [f for f in B.tree(mid) if h.fname(f) == n and h.func(f)['expanded'] and (h.func(f)['flags'] & 0xc8 == 0)]
-                    if len(matches) == 1:
-                        i = matches[0]
+                    matches = [f for m in mids for f in B.tree(m) if h.fname(f) == n and (h.func(f)['flags'] & 0xc8 == 0)]
+                    # Prefer the expanded-header function; a compact (small) one is used only when it is the sole match.
+                    exp = [f for f in matches if h.func(f)['expanded']]
+                    pick = exp if exp else matches
+                    if len(pick) == 1:
+                        i = pick[0]
+                    elif not valid:
+                        raise SystemExit(f"cannot locate {mod}:{n} ({len(pick)} candidates)")
             f = h.func(i)
-            assert h.fname(i) == n and f['expanded'], (i, n, h.fname(i))
+            assert h.fname(i) == n, (i, n, h.fname(i))
             assert f['flags'] & 0xc8 == 0, f"#{i} ({n}) has exception handler or non-normal flags: 0x{f['flags']:02x}"
             assert owners[f['offset']] == 1, f"#{i} ({n}) shares its body with {owners[f['offset']] - 1} other function(s)"
             body = hashlib.sha256(b[f['offset']:f['offset'] + f['size']]).hexdigest()
-            exp = hashlib.sha256(b[f['header']:f['header'] + 40]).hexdigest()
+            exp = hashlib.sha256(b[f['header']:f['header'] + (40 if f['expanded'] else 12)]).hexdigest()  # compact headers hash the 12-byte entry
             print(f'        Target({i}, "{n}", {f["offset"]}, {f["size"]}, "{b[128+i*12:140+i*12].hex()}", "{body}", {"true" if p else "false"}, "{exp}"),')
         print("    )")
 
