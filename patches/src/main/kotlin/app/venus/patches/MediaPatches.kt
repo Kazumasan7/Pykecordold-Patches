@@ -14,12 +14,12 @@ import org.w3c.dom.Element
 internal const val BACKGROUND_MEDIA = "Lapp/venus/media/BackgroundMedia;"
 internal const val MEDIA_SERVICE = "app.venus.media.MediaService"
 private const val MAIN_ACTIVITY = "Lcom/discord/main/MainActivity;"
-private const val REACT_ACTIVITY = "Lcom/discord/react_activities/ReactActivity;"
-private const val AUDIO_PLAYER_MANAGER = "Lcom/discord/chat/presentation/message/view/voicemessages/AudioPlayerManager;"
+private const val REACT_ACTIVITY = "Lsn/g;"
+private const val AUDIO_PLAYER_MANAGER = "Lcom/discord/chat/presentation/message/view/voicemessages/AudioPlayerModule;"
 private const val VOICE_SPEED = "Lapp/venus/media/VoiceSpeed;"
 private const val AUDIO_PLAYER_VIEW = "Lcom/discord/chat/presentation/message/view/voicemessages/AudioPlayerView;"
 private const val MEDIA_VIEW = "Lcom/discord/chat/presentation/message/view/MediaView;"
-private const val MEDIA_VIEW_LIFECYCLE = "Lcom/discord/chat/presentation/message/view/MediaView\$lifecycleListener\$1;"
+private const val MEDIA_VIEW_LIFECYCLE = "Lfc/g1;"
 private const val MEDIA_PLAYBACK_PERMISSION = "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
 
 /**
@@ -66,7 +66,8 @@ internal fun afterSuper(method: MutableMethod): Int {
 /** Fails the patch if the method has fewer than [count] registers left over after its parameters. */
 private fun requireLocals(method: MutableMethod, count: Int) {
     val implementation = method.implementation ?: throw PatchException("${method.name} has no code")
-    val ins = 1 + method.parameterTypes.sumOf { val t = it.toString(); if (t == "J" || t == "D") 2.toInt() else 1.toInt() }
+    val isStatic = method.accessFlags and 8 != 0
+    val ins = (if (isStatic) 0 else 1) + method.parameterTypes.sumOf { val t = it.toString(); if (t == "J" || t == "D") 2.toInt() else 1.toInt() }
     if (implementation.registerCount - ins < count)
         throw PatchException("${method.definingClass}->${method.name} no longer has $count free registers")
 }
@@ -93,8 +94,9 @@ internal fun keepAudioPlaying(method: MutableMethod) {
     requireLocals(method, 1)
     requireLowRegisters(method)
     requireUnpatched(method, "venus-")
+    val argReg = if (method.accessFlags and 8 != 0) "p0" else "p1"
     method.addInstructions(0, """
-        invoke-static {p1}, $BACKGROUND_MEDIA->keepAudio(Z)Z
+        invoke-static {$argReg}, $BACKGROUND_MEDIA->keepAudio(Z)Z
         move-result v0
         if-eqz v0, :venus_pause_audio
         return-void
@@ -111,11 +113,14 @@ internal fun keepAudioPlaying(method: MutableMethod) {
  */
 internal fun keepVideoPlaying(method: MutableMethod) {
     if (method.parameterTypes.isNotEmpty() || method.returnType != "V") throw PatchException("MediaView onHostPause ABI changed")
-    requireLocals(method, 1)
+    requireLocals(method, 2)
     requireUnpatched(method, "venus-")
     method.addInstructions(0, """
         move-object/from16 v0, p0
-        iget-object v0, v0, $MEDIA_VIEW_LIFECYCLE->this${'$'}0:$MEDIA_VIEW
+        iget-object v0, v0, $MEDIA_VIEW_LIFECYCLE->e:Ljava/lang/Object;
+        instance-of v1, v0, $MEDIA_VIEW
+        if-eqz v1, :venus_pause_video
+        check-cast v0, $MEDIA_VIEW
         invoke-static {v0}, $BACKGROUND_MEDIA->keepVideo(Landroid/view/View;)Z
         move-result v0
         if-eqz v0, :venus_pause_video
@@ -228,7 +233,7 @@ val keepMediaPlaying = bytecodePatch(
     extendWith("extensions/media.mpe")
     execute {
         selectRuntimeFeature("backgroundMedia")
-        keepAudioPlaying(Fingerprint(definingClass = AUDIO_PLAYER_MANAGER, name = "pauseCurrentPlayer", returnType = "V",
+        keepAudioPlaying(Fingerprint(definingClass = AUDIO_PLAYER_MANAGER, name = "pauseCurrentPlayer\$lambda\$0", returnType = "V",
             parameters = listOf("Z")).method)
         keepVideoPlaying(Fingerprint(definingClass = MEDIA_VIEW_LIFECYCLE, name = "onHostPause", returnType = "V",
             parameters = listOf()).method)
@@ -251,8 +256,7 @@ val keepMediaPlaying = bytecodePatch(
             parameters = listOf("Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", PROMISE)).method)
         val onCreate = Fingerprint(definingClass = "Lcom/discord/MainApplication;", name = "onCreate", returnType = "V",
             parameters = listOf()).method
-        if (afterSuper(onCreate) != 1) throw PatchException("MainApplication.onCreate no longer starts with super.onCreate()")
-        onCreate.addInstructions(1, "invoke-static {p0}, $BACKGROUND_MEDIA->init(Landroid/content/Context;)V")
+        insertAfterAppInit(onCreate, "invoke-static {p0}, $BACKGROUND_MEDIA->init(Landroid/content/Context;)V")
     }
 }
 
@@ -275,7 +279,7 @@ val voiceMessageSpeed = bytecodePatch(
     extendWith("extensions/media.mpe")
     execute {
         selectRuntimeFeature("voiceSpeed")
-        voiceSpeedAttach(Fingerprint(definingClass = AUDIO_PLAYER_VIEW, name = "setState", returnType = "V",
-            parameters = listOf("Lcom/discord/chat/presentation/message/view/voicemessages/AudioPlayerViewState;", "Z")).method)
+        voiceSpeedAttach(Fingerprint(definingClass = AUDIO_PLAYER_VIEW, name = "o", returnType = "V",
+            parameters = listOf("Lsc/k;", "Z")).method)
     }
 }
