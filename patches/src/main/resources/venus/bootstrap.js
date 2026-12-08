@@ -3,7 +3,7 @@
     "use strict";
     if (global.__venusPatches) return;
     const features = /*__FEATURES__*/;
-    // Inspected Metro IDs for the SHA-256-pinned 351.11 bundle; never scan or eagerly require modules.
+    // Inspected Metro IDs for the SHA-256-pinned 355.10 bundle; never scan or eagerly require modules.
     // Metro IDs Venus wraps, as a dense table: decorateDefine checks it for all ~17.7k modules at startup, and an
     // indexed read is ~3x cheaper than Set.has on Hermes. 120 is RN's initializer.
     // IDs past the end read as undefined, so a module added in a later bundle is simply left alone.
@@ -4365,6 +4365,7 @@
             const result = importer.apply(this,arguments);
             if (!result || arguments[0] !== 5155 && arguments[0] !== 5238) return result;
             const real = result.default || result;
+            if (!real || (typeof real !== "object" && typeof real !== "function")) return result;
             if (arguments[0] === 5155) {
                 const methods=new Map();
                 const facade=new Proxy(real,{get(target,key) {
@@ -4407,6 +4408,7 @@
             if (result && id === 5177 && features.serverEdit) return serverEditRealResult(result);
             if (!result || id !== 5238 && id !== 5236) return result;
             const real = result.default || result;
+            if (!real || (typeof real !== "object" && typeof real !== "function")) return result;
             let facade = null;
             if (id === 5238 && permissionsCanOrig) {
                 if (!realPermissions || Object.getPrototypeOf(realPermissions) !== real) {
@@ -14149,15 +14151,17 @@
         return function () {
             const result = importer.apply(this, arguments);
             if (arguments[0] !== 11157 || !result || typeof result !== "object") return result;
-            if (splitRealSource !== result) {
-                splitRealSource = result;
-                // Read at call time: the hooks on 9561 are only added once Discord's environment is ready.
-                splitRealFacade = Object.create(result, {
-                    default:{enumerable:true, value:function () { return splitRealLength(result.default.apply(this, arguments)); }},
-                    getMaxMessageLength:{enumerable:true, value:function () { return splitRealLength(result.getMaxMessageLength.apply(this, arguments)); }}
-                });
-            }
-            return splitRealFacade;
+            try {
+                if (splitRealSource !== result) {
+                    splitRealSource = result;
+                    // Read at call time: the hooks on 9561 are only added once Discord's environment is ready.
+                    splitRealFacade = Object.create(result, {
+                        default:{enumerable:true, value:function () { return splitRealLength(result.default.apply(this, arguments)); }},
+                        getMaxMessageLength:{enumerable:true, value:function () { return splitRealLength(result.getMaxMessageLength.apply(this, arguments)); }}
+                    });
+                }
+                return splitRealFacade;
+            } catch (_) { return result; }
         };
     }
     // Constants (1087): DraftStore (7239) and useMessageMaxLength (9561) both read MAX_MESSAGE_LENGTH and
@@ -21165,7 +21169,7 @@
         const shown = text.length > RAW_SHOWN ? text.slice(0, RAW_SHOWN) : text, wrap = !!settings.viewRawWrap;
         // The sheet scrolls through react-native-gesture-handler, which takes every pan from React Native's own ScrollView,
         // so with wrapping off the lines couldn't be scrolled sideways (#145). Gesture handler's ScrollView takes part.
-        const SideScroll = inspectedExport(5713, "LegacyScrollView") || RN.ScrollView;
+        const SideScroll = inspectedExport(5588, "LegacyScrollView") || RN.ScrollView;
         const copy = () => { if (showContent) serverCopy(snap.content, "Raw content copied"); else serverCopy(snap.json, "Raw data copied"); };
         const copyLabel = showContent ? tr("Copy raw content") : tr("Copy raw data"), empty = showContent && !snap.content;
         const Icon = venusIcon(snap.kind.icon[0], snap.kind.icon[1]);
@@ -28306,16 +28310,24 @@
                 // read GuildStore without Edit servers locally, so a local name or icon can never be saved to the real server.
                 if (features.hiddenChannels && (id === 8731 || id === 7015 || id === 7060 || id === 16402 || id === 16215 || id === 18786 || id === 10205) ||
                     features.serverEdit && (id === 8404 || id === 8405 || id === 20438)) {
-                    const factoryArgs = Array.from(arguments);
-                    factoryArgs[1] = listImport(factoryArgs[1], id);
-                    factoryArgs[2] = listImport(factoryArgs[2], id);
-                    factoryArgs[3] = listImport(factoryArgs[3], id);
+                    let factoryArgs = arguments;
+                    try {
+                        const wrapped = Array.from(arguments);
+                        wrapped[1] = listImport(wrapped[1], id);
+                        wrapped[2] = listImport(wrapped[2], id);
+                        wrapped[3] = listImport(wrapped[3], id);
+                        factoryArgs = wrapped;
+                    } catch (_) { void _; }
                     result = factory.apply(this, factoryArgs);
                 } else if (features.splitMessages && (id === 11156 || id === 15662)) {
-                    const factoryArgs = Array.from(arguments);
-                    factoryArgs[1] = splitRealImport(factoryArgs[1]);
-                    factoryArgs[2] = splitRealImport(factoryArgs[2]);
-                    factoryArgs[3] = splitRealImport(factoryArgs[3]);
+                    let factoryArgs = arguments;
+                    try {
+                        const wrapped = Array.from(arguments);
+                        wrapped[1] = splitRealImport(wrapped[1]);
+                        wrapped[2] = splitRealImport(wrapped[2]);
+                        wrapped[3] = splitRealImport(wrapped[3]);
+                        factoryArgs = wrapped;
+                    } catch (_) { void _; }
                     result = factory.apply(this, factoryArgs);
                 } else {
                     result = factory.apply(this, arguments);
